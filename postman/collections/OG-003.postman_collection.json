@@ -1,0 +1,278 @@
+{
+  "info": {
+    "_postman_id": "156250a5-a6eb-427f-9a48-232edd86e283",
+    "name": "OG-003",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Search",
+      "id": "2bef70bb-ec33-4c39-a8c8-4fe501221ca6",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "application/json, text/plain, */*"
+          },
+          {
+            "key": "accept-language",
+            "value": "vi,en;q=0.9,en-GB;q=0.8,en-US;q=0.7"
+          },
+          {
+            "key": "authorization",
+            "value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICItbUoxSlhjRWNrQnNsLVUyc1lkUnFvTzFVOGFObWtQeXY5MHNNVFo4MWwwIn0.eyJleHAiOjE3NjcwMjQ5MTEsImlhdCI6MTc2Njk5NjExNywianRpIjoiZTQwMThlNDQtMjQwZC00ODJiLTg1YzEtZjAwODlkNWQ2NDUzIiwiaXNzIjoiaHR0cDovLzE3Mi4xOC4zMC44Njo4MDIwL2F1dGgvcmVhbG1zL1ZOUE9TVCIsImF1ZCI6ImFjY291bnQiLCJzdWIiOiJhNjU2ZTUxMi0yZGMzLTRlMDAtYWFjNS1iNzhkMjIwMjVjNDAiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJQUF9TREsiLCJzZXNzaW9uX3N0YXRlIjoiOWViZWFjNDItYzRiMS00NDk1LWI5N2EtNzUzMmIyMjU0ODlhIiwiYWNyIjoiMSIsInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJRVF9EVCIsIlRDVF9RVCIsIkFkbWluaXN0cmF0b3IiLCJCRFRfUVQiLCJkZWZhdWx0LXJvbGVzLXZucG9zdCIsIlZOUF9TVVBQT1JUXzAwMSIsIkJESF9RVCJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoicHJvZmlsZSBlbWFpbCIsInNpZCI6IjllYmVhYzQyLWM0YjEtNDQ5NS1iOTdhLTc1MzJiMjI1NDg5YSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwibmFtZSI6IsSQ4bq3bmcgVGjhu4sgVGh1IEjhurFuZyIsInByZWZlcnJlZF91c2VybmFtZSI6InRjdF9oYW5nZHR0IiwiZ2l2ZW5fbmFtZSI6IsSQ4bq3bmcgVGjhu4sgVGh1IEjhurFuZyIsImVtYWlsIjoiaGFuZ2R0dEB2bnBvc3Qudm4iLCJzdGFmZklkIjoxMDYwfQ.A1og9_MapuwQjfWRZxrRHt4kR-LjHrVKkwPHsTY_JYZz2F7r3QGtn2QcSjj-7SZARh4fdy1a8cEHbEJQcsFOZRty3s3Ly6ddW8rX1fPzQGwZ3Dt9QM-6Fo6JuFzPyC0HNDxLtgrD-i2Y0RThFUGn00Idu401QQs9VSRnDQDhIIQJtVey9E16-L8WwHbymvHC-shtmcedR4WiBYHebiVizdl-DXINkLLliDY-4KU54vFom1qGIpLZB7koL3UwESmIq-nx1LmhfEzYhuKUCAg-3NWKEuD-cUJfYRQXnP_ftLtuYZMhJ-tqxknbvM3f7dLPtSsVBCIDebpLJiYn768PwQ"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          },
+          {
+            "key": "origin",
+            "value": "https://qtbdvn-dev.postpay.vn"
+          },
+          {
+            "key": "priority",
+            "value": "u=1, i"
+          },
+          {
+            "key": "referer",
+            "value": "https://qtbdvn-dev.postpay.vn/"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Microsoft Edge\";v=\"143\", \"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "key": "sec-fetch-dest",
+            "value": "empty"
+          },
+          {
+            "key": "sec-fetch-mode",
+            "value": "cors"
+          },
+          {
+            "key": "sec-fetch-site",
+            "value": "same-site"
+          },
+          {
+            "key": "user-agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0"
+          },
+          {
+            "key": "staffId",
+            "value": "123",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"searchTransSdi\": {\r\n        \"requestId\": \"\",\r\n        \"id\": \"\",\r\n        \"type\": \"\",\r\n        \"transType\": \"\",\r\n        \"service\": \"\",\r\n        \"business\": \"\",\r\n        \"businessDetail\": \"\",\r\n        \"partnerId\": \"\",\r\n        \"status\": \"\",\r\n        \"transId\": \"\",\r\n        \"va\": \"\",\r\n        \"fromDate\": \"29/12/2025\",\r\n        \"toDate\": \"29/12/2025\"\r\n    },\r\n    \"pageInfo\": {\r\n        \"currentPage\": 1,\r\n        \"pageSize\": 15\r\n    }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:5030/trans/v1/search",
+          "host": [
+            "localhost"
+          ],
+          "port": "5030",
+          "path": [
+            "trans",
+            "v1",
+            "search"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Detail",
+      "id": "86d2f414-a284-44cd-8ef5-c180d6fbe0ff",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "accept",
+            "value": "application/json, text/plain, */*"
+          },
+          {
+            "key": "accept-language",
+            "value": "vi,en;q=0.9,en-GB;q=0.8,en-US;q=0.7"
+          },
+          {
+            "key": "authorization",
+            "value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICItbUoxSlhjRWNrQnNsLVUyc1lkUnFvTzFVOGFObWtQeXY5MHNNVFo4MWwwIn0.eyJleHAiOjE3NjcwMjQ5MTEsImlhdCI6MTc2Njk5NjExNywianRpIjoiZTQwMThlNDQtMjQwZC00ODJiLTg1YzEtZjAwODlkNWQ2NDUzIiwiaXNzIjoiaHR0cDovLzE3Mi4xOC4zMC44Njo4MDIwL2F1dGgvcmVhbG1zL1ZOUE9TVCIsImF1ZCI6ImFjY291bnQiLCJzdWIiOiJhNjU2ZTUxMi0yZGMzLTRlMDAtYWFjNS1iNzhkMjIwMjVjNDAiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJQUF9TREsiLCJzZXNzaW9uX3N0YXRlIjoiOWViZWFjNDItYzRiMS00NDk1LWI5N2EtNzUzMmIyMjU0ODlhIiwiYWNyIjoiMSIsInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJRVF9EVCIsIlRDVF9RVCIsIkFkbWluaXN0cmF0b3IiLCJCRFRfUVQiLCJkZWZhdWx0LXJvbGVzLXZucG9zdCIsIlZOUF9TVVBQT1JUXzAwMSIsIkJESF9RVCJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoicHJvZmlsZSBlbWFpbCIsInNpZCI6IjllYmVhYzQyLWM0YjEtNDQ5NS1iOTdhLTc1MzJiMjI1NDg5YSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwibmFtZSI6IsSQ4bq3bmcgVGjhu4sgVGh1IEjhurFuZyIsInByZWZlcnJlZF91c2VybmFtZSI6InRjdF9oYW5nZHR0IiwiZ2l2ZW5fbmFtZSI6IsSQ4bq3bmcgVGjhu4sgVGh1IEjhurFuZyIsImVtYWlsIjoiaGFuZ2R0dEB2bnBvc3Qudm4iLCJzdGFmZklkIjoxMDYwfQ.A1og9_MapuwQjfWRZxrRHt4kR-LjHrVKkwPHsTY_JYZz2F7r3QGtn2QcSjj-7SZARh4fdy1a8cEHbEJQcsFOZRty3s3Ly6ddW8rX1fPzQGwZ3Dt9QM-6Fo6JuFzPyC0HNDxLtgrD-i2Y0RThFUGn00Idu401QQs9VSRnDQDhIIQJtVey9E16-L8WwHbymvHC-shtmcedR4WiBYHebiVizdl-DXINkLLliDY-4KU54vFom1qGIpLZB7koL3UwESmIq-nx1LmhfEzYhuKUCAg-3NWKEuD-cUJfYRQXnP_ftLtuYZMhJ-tqxknbvM3f7dLPtSsVBCIDebpLJiYn768PwQ"
+          },
+          {
+            "key": "origin",
+            "value": "https://qtbdvn-dev.postpay.vn"
+          },
+          {
+            "key": "priority",
+            "value": "u=1, i"
+          },
+          {
+            "key": "referer",
+            "value": "https://qtbdvn-dev.postpay.vn/"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Microsoft Edge\";v=\"143\", \"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "key": "sec-fetch-dest",
+            "value": "empty"
+          },
+          {
+            "key": "sec-fetch-mode",
+            "value": "cors"
+          },
+          {
+            "key": "sec-fetch-site",
+            "value": "same-site"
+          },
+          {
+            "key": "user-agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0"
+          },
+          {
+            "key": "staffId",
+            "value": "123",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "localhost:5030/trans/v1/detail?id=1000008509",
+          "host": [
+            "localhost"
+          ],
+          "port": "5030",
+          "path": [
+            "trans",
+            "v1",
+            "detail"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "1000008509"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "export",
+      "id": "4ab9771c-7ece-40fb-9d77-b18c730520c3",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "application/json, text/plain, */*"
+          },
+          {
+            "key": "accept-language",
+            "value": "vi,en;q=0.9,en-GB;q=0.8,en-US;q=0.7"
+          },
+          {
+            "key": "authorization",
+            "value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICItbUoxSlhjRWNrQnNsLVUyc1lkUnFvTzFVOGFObWtQeXY5MHNNVFo4MWwwIn0.eyJleHAiOjE3NjcwMjQ5MTEsImlhdCI6MTc2Njk5NjExNywianRpIjoiZTQwMThlNDQtMjQwZC00ODJiLTg1YzEtZjAwODlkNWQ2NDUzIiwiaXNzIjoiaHR0cDovLzE3Mi4xOC4zMC44Njo4MDIwL2F1dGgvcmVhbG1zL1ZOUE9TVCIsImF1ZCI6ImFjY291bnQiLCJzdWIiOiJhNjU2ZTUxMi0yZGMzLTRlMDAtYWFjNS1iNzhkMjIwMjVjNDAiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJQUF9TREsiLCJzZXNzaW9uX3N0YXRlIjoiOWViZWFjNDItYzRiMS00NDk1LWI5N2EtNzUzMmIyMjU0ODlhIiwiYWNyIjoiMSIsInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJRVF9EVCIsIlRDVF9RVCIsIkFkbWluaXN0cmF0b3IiLCJCRFRfUVQiLCJkZWZhdWx0LXJvbGVzLXZucG9zdCIsIlZOUF9TVVBQT1JUXzAwMSIsIkJESF9RVCJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoicHJvZmlsZSBlbWFpbCIsInNpZCI6IjllYmVhYzQyLWM0YjEtNDQ5NS1iOTdhLTc1MzJiMjI1NDg5YSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwibmFtZSI6IsSQ4bq3bmcgVGjhu4sgVGh1IEjhurFuZyIsInByZWZlcnJlZF91c2VybmFtZSI6InRjdF9oYW5nZHR0IiwiZ2l2ZW5fbmFtZSI6IsSQ4bq3bmcgVGjhu4sgVGh1IEjhurFuZyIsImVtYWlsIjoiaGFuZ2R0dEB2bnBvc3Qudm4iLCJzdGFmZklkIjoxMDYwfQ.A1og9_MapuwQjfWRZxrRHt4kR-LjHrVKkwPHsTY_JYZz2F7r3QGtn2QcSjj-7SZARh4fdy1a8cEHbEJQcsFOZRty3s3Ly6ddW8rX1fPzQGwZ3Dt9QM-6Fo6JuFzPyC0HNDxLtgrD-i2Y0RThFUGn00Idu401QQs9VSRnDQDhIIQJtVey9E16-L8WwHbymvHC-shtmcedR4WiBYHebiVizdl-DXINkLLliDY-4KU54vFom1qGIpLZB7koL3UwESmIq-nx1LmhfEzYhuKUCAg-3NWKEuD-cUJfYRQXnP_ftLtuYZMhJ-tqxknbvM3f7dLPtSsVBCIDebpLJiYn768PwQ"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          },
+          {
+            "key": "origin",
+            "value": "https://qtbdvn-dev.postpay.vn"
+          },
+          {
+            "key": "priority",
+            "value": "u=1, i"
+          },
+          {
+            "key": "referer",
+            "value": "https://qtbdvn-dev.postpay.vn/"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Microsoft Edge\";v=\"143\", \"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "key": "sec-fetch-dest",
+            "value": "empty"
+          },
+          {
+            "key": "sec-fetch-mode",
+            "value": "cors"
+          },
+          {
+            "key": "sec-fetch-site",
+            "value": "same-site"
+          },
+          {
+            "key": "user-agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0"
+          },
+          {
+            "key": "staffId",
+            "value": "123222",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"searchTransSdi\": {\r\n        \"requestId\": \"\",\r\n        \"id\": \"\",\r\n        \"type\": \"\",\r\n        \"transType\": \"\",\r\n        \"service\": \"\",\r\n        \"business\": \"\",\r\n        \"businessDetail\": \"\",\r\n        \"partnerId\": \"\",\r\n        \"status\": \"\",\r\n        \"transId\": \"\",\r\n        \"va\": \"\",\r\n        \"fromDate\": \"29/12/2025\",\r\n        \"toDate\": \"29/12/2025\"\r\n    },\r\n    \"pageInfo\": {\r\n        \"currentPage\": 1,\r\n        \"pageSize\": 15\r\n    }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:5030/trans/v1/export",
+          "host": [
+            "localhost"
+          ],
+          "port": "5030",
+          "path": [
+            "trans",
+            "v1",
+            "export"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

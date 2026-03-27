@@ -1,0 +1,1380 @@
+{
+  "info": {
+    "_postman_id": "119a6493-827a-40b6-ae3b-0ff6a9e8c7a1",
+    "name": "Partner",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "8beb3a11-25bb-403b-b6c4-e8bb051d7e1c",
+            "exec": [
+              "// Load pmlib (jsrsasign) from global\r",
+              "if (typeof pmlib === \"undefined\") {\r",
+              "  const libCode = pm.globals.get(\"pmlib_code\");\r",
+              "  if (!libCode) {\r",
+              "    throw new Error(\"Missing global `pmlib_code`. Run request 'Lib install' first.\");\r",
+              "  }\r",
+              "  eval(libCode); // defines `pmlib`\r",
+              "}\r",
+              "\r",
+              "const CryptoJS = require(\"crypto-js\");\r",
+              "\r",
+              "// PRIVATE KEY\r",
+              "const privateKey = `-----BEGIN PRIVATE KEY-----\r",
+              "MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCrRfO6gCQ4XbJYAvKanafL63I0yJpWPtpZZ3Xk9WE33CfVarIaXl1HZUc7VC1Hp0LLrMa4+L4BeTf3FcSghQX0myz77+d2YQOc4x1gAcSgLUavJZVK9OecQTk6ZrVyPj9hyn8oPbnmLQjZRxAW7GtN4cve37SD6m8riD13aX8dFSv+55yrvMYhLew1VbSQgiYOSvEEO5mMX3uCkA7Y2+at1+EbLKqxA4MiSIaVJk0GkQnxpzHyUZ4lpKsDAFABIBHqSpzpuqHHNZowkmq0hQVpD3Wu4Q05QEyBTb0ACy2wjxd/M9nO3Ra/O5BeS8JUH0wajv6y8DL2Fowv3tovZ4r1AgMBAAECggEAGJQwVvpeuEwR9PlvUWsAko4WVKbZJzlb4mqri5D/Q6HvgXwPVSNnpYBOSaBZ4yeIuWvxFMh1lAaOVoIkNpkAcsr2GK2j/OQNPa2GIKoASrBUrXvqQdiFiHH/wXbN4Tg3plQGDYNWM0cRNwUwtOl2uLWHqVNXN3skOw4RLBrSqByOLDaZoMMHuEQQkWokD48Ydl9sPhbw1QXM/rzFb5243471D9WcuFv/x/1CzRWo5JJ59AlAJMYonLLYcLO5V3IPqWdNk5KbT9XYv2KznWR05JdtUvym0cvMt/9YqHXdvtxqYu2wgSuQeTxYXFW/T0zPoKzKawLjaZv1KFQI209L3QKBgQDsGf26FxGolkP4Aq5QdkiFFiu2DvUBhwwflgt1AyVp2qW4/3tuiKZl2HhC8dfS5pl5+3LdAqzkAaFqJ19gAS2WwttBvGndHqWLz6p1fvgXDVhFIuBJ5QZdEUXxydhM1N3zpOWWRAteMQ6wCLqhyRNXGrrnm9udO9obcKDpJI1ukwKBgQC5tUIinlc2KxRkysq8fhblYu9Hp9u7YUiGdBPoPmwVTSTpPJUaIk0o8EmId39rHt5C1bLe4loijw4HTQVZaqMNLKKHjFx5yujUnL/q+NlUIYLuLKBUUMCoe1MlnPcuJFYqYEdBsfWGO1nhmFVjzSjktXQHooSU86jH14Q+otCNVwKBgFjAvHyDx4OUWSCWAWkFzeUZnHznyno0hf4prUzjTeEo7DtK7t9yRvrqEOs5dmQ1g2Qzfc5O/ycG5eK9wkCYsMaHoVxos3MH3jtcaTuZ6zDfN1tl7OJaUbYSlDR8J+9Z5cV9K0D9eziBQIA0B9Rhff+0cKY4FKpaoXbHM/XwY6o5AoGAERKZ3ubhq6gwOsft9YA+CJ6c0uCasdJSwZGgVuSOOTMbZpncN0faAh59FB+wRh/TXR+aTyVOFglCx+cLy9mi3c4xrvZ3dfbyisFSX367NCHUkKLnpni6DYMw9K9GhiZvCXxKcL60jL+eFsBTcVZmIQiRfzYwrCTualjk3oFHXQcCgYEAhTSpXfRXoYfMfZ9zwpmVSB92tykraW7dxJMV03WtazjcynA18/urRK95/rzssZ3in98WF3uRWobAvv7jO58C99lrhfl5ibW9CukdQ9R3LM5cbPem3Ir/SrhnkkqAapSfMN8CBckSYBKOOe4bkfp/2S3odvRSiWDUcpc1NVxJpvg=\r",
+              "-----END PRIVATE KEY-----`;\r",
+              "\r",
+              "// ---- helpers ----\r",
+              "function readBodyJson() {\r",
+              "  const rawBody = pm.request.body && pm.request.body.raw ? pm.request.body.raw : \"\";\r",
+              "  if (!rawBody) throw new Error(\"Request body is empty\");\r",
+              "  try {\r",
+              "    return JSON.parse(rawBody);\r",
+              "  } catch (e) {\r",
+              "    throw new Error(\"Request body is not valid JSON: \" + e.message);\r",
+              "  }\r",
+              "}\r",
+              "\r",
+              "function buildRawData(bodyJson) {\r",
+              "  const partnerCode  = bodyJson.partnerCode  || \"\";\r",
+              "  const requestId    = bodyJson.requestId    || \"\";\r",
+              "  const username     = bodyJson.username     || \"\";\r",
+              "  const password     = bodyJson.password     || \"\";\r",
+              "  const serviceCode  = bodyJson.serviceCode  || \"\";\r",
+              "  const partnerAccNo = bodyJson.partnerAccNo || \"\";\r",
+              "\r",
+              "  return [partnerCode, requestId, username, password, serviceCode, partnerAccNo].join(\"|\");\r",
+              "}\r",
+              "\r",
+              "function signDataRsaSha256ToBase64(data, keyPem) {\r",
+              "  const sig = new pmlib.rs.KJUR.crypto.Signature({ alg: \"SHA256withRSA\" });\r",
+              "  sig.init(keyPem);\r",
+              "\r",
+              "  // jsrsasign returns signature hex\r",
+              "  const signatureHex = sig.signString(data);\r",
+              "\r",
+              "  // convert hex -> base64\r",
+              "  return CryptoJS.enc.Base64.stringify(CryptoJS.enc.Hex.parse(signatureHex));\r",
+              "}\r",
+              "\r",
+              "// ---- main ----\r",
+              "try {\r",
+              "  const bodyJson = readBodyJson();\r",
+              "  const rawData = buildRawData(bodyJson);\r",
+              "\r",
+              "  // debug (optional)\r",
+              "  console.log(\"rawData to sign:\", rawData);\r",
+              "\r",
+              "  const signature = signDataRsaSha256ToBase64(rawData, privateKey);\r",
+              "  console.log(\"signature (base64):\", signature);\r",
+              "\r",
+              "  // put signature into body (Auth API)\r",
+              "  bodyJson.signature = signature;\r",
+              "\r",
+              "  // update request body\r",
+              "  pm.request.body.update(JSON.stringify(bodyJson));\r",
+              "} catch (err) {\r",
+              "  console.error(\"Error in signature generation:\", err.message);\r",
+              "  throw err;\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "id": "e95609f4-fb9c-4fcd-9331-ac7336e51b72",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "bed36058-a82d-4ec9-bfa7-79c93e120680",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"POCode\": \"180000\",\n    \"partnerAccNo\": \"0687041020972\",\n    \"partnerCode\": \"VLP\",\n    \"password\": \"1yh2RgkiKIDqexT\",\n    \"requestId\": \"PPSDK-requestId-evcnlttm5o72sss\",\n    \"username\": \"test001\",\n    \"serviceCode\": \"VLP001\",\n    \"signature\": \"ffrlevfBUJxggU4CP/5CpT9Fe04+6lRwmbEywQkCWzSgAArAJsJNKeYWA5LETnli4dvEjJsd1OaaDxrcfpi/VkRbyytoDmLQSgUIDQbgdOnUWResXDbweONHD6YwMV4tJlktaz0QkrIamIXFjAudOSrOF1spjzhlJ5RNnehQ8kOFRueEA99iDDHAk+4RAmxnZX0FA65qm9BFiCSUR0x+UUDYbZhdCHaQCIq4iOUe2hKmKlWARq346fy09svuapH4k/H9c97DZXyRdSFsgjGl5o8qPc6HE144klu+hI4fJVzKVm7kgIU7iGmD23x4wMzaESf3OWGJ7GrwDk7gNPL6XA==\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-bdvn-dev.postpay.vn/og-001/partner/v1/auth",
+          "protocol": "https",
+          "host": [
+            "api-bdvn-dev",
+            "postpay",
+            "vn"
+          ],
+          "path": [
+            "og-001",
+            "partner",
+            "v1",
+            "auth"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Pay",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "90d7ce92-3a67-4add-8330-24704fb18e1f",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "c4a29274-0e1f-4b4d-b1fe-a241810a5cd7",
+            "exec": [
+              "// Load pmlib (jsrsasign) from global\r",
+              "if (typeof pmlib === \"undefined\") {\r",
+              "  const libCode = pm.globals.get(\"pmlib_code\");\r",
+              "  if (!libCode) {\r",
+              "    throw new Error(\"Missing global `pmlib_code`. Run request 'Lib install' first.\");\r",
+              "  }\r",
+              "  eval(libCode); // defines `pmlib`\r",
+              "}\r",
+              "\r",
+              "const CryptoJS = require(\"crypto-js\");\r",
+              "\r",
+              "// PRIVATE KEY\r",
+              "const privateKey = `-----BEGIN PRIVATE KEY-----\r",
+              "MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCrRfO6gCQ4XbJYAvKanafL63I0yJpWPtpZZ3Xk9WE33CfVarIaXl1HZUc7VC1Hp0LLrMa4+L4BeTf3FcSghQX0myz77+d2YQOc4x1gAcSgLUavJZVK9OecQTk6ZrVyPj9hyn8oPbnmLQjZRxAW7GtN4cve37SD6m8riD13aX8dFSv+55yrvMYhLew1VbSQgiYOSvEEO5mMX3uCkA7Y2+at1+EbLKqxA4MiSIaVJk0GkQnxpzHyUZ4lpKsDAFABIBHqSpzpuqHHNZowkmq0hQVpD3Wu4Q05QEyBTb0ACy2wjxd/M9nO3Ra/O5BeS8JUH0wajv6y8DL2Fowv3tovZ4r1AgMBAAECggEAGJQwVvpeuEwR9PlvUWsAko4WVKbZJzlb4mqri5D/Q6HvgXwPVSNnpYBOSaBZ4yeIuWvxFMh1lAaOVoIkNpkAcsr2GK2j/OQNPa2GIKoASrBUrXvqQdiFiHH/wXbN4Tg3plQGDYNWM0cRNwUwtOl2uLWHqVNXN3skOw4RLBrSqByOLDaZoMMHuEQQkWokD48Ydl9sPhbw1QXM/rzFb5243471D9WcuFv/x/1CzRWo5JJ59AlAJMYonLLYcLO5V3IPqWdNk5KbT9XYv2KznWR05JdtUvym0cvMt/9YqHXdvtxqYu2wgSuQeTxYXFW/T0zPoKzKawLjaZv1KFQI209L3QKBgQDsGf26FxGolkP4Aq5QdkiFFiu2DvUBhwwflgt1AyVp2qW4/3tuiKZl2HhC8dfS5pl5+3LdAqzkAaFqJ19gAS2WwttBvGndHqWLz6p1fvgXDVhFIuBJ5QZdEUXxydhM1N3zpOWWRAteMQ6wCLqhyRNXGrrnm9udO9obcKDpJI1ukwKBgQC5tUIinlc2KxRkysq8fhblYu9Hp9u7YUiGdBPoPmwVTSTpPJUaIk0o8EmId39rHt5C1bLe4loijw4HTQVZaqMNLKKHjFx5yujUnL/q+NlUIYLuLKBUUMCoe1MlnPcuJFYqYEdBsfWGO1nhmFVjzSjktXQHooSU86jH14Q+otCNVwKBgFjAvHyDx4OUWSCWAWkFzeUZnHznyno0hf4prUzjTeEo7DtK7t9yRvrqEOs5dmQ1g2Qzfc5O/ycG5eK9wkCYsMaHoVxos3MH3jtcaTuZ6zDfN1tl7OJaUbYSlDR8J+9Z5cV9K0D9eziBQIA0B9Rhff+0cKY4FKpaoXbHM/XwY6o5AoGAERKZ3ubhq6gwOsft9YA+CJ6c0uCasdJSwZGgVuSOOTMbZpncN0faAh59FB+wRh/TXR+aTyVOFglCx+cLy9mi3c4xrvZ3dfbyisFSX367NCHUkKLnpni6DYMw9K9GhiZvCXxKcL60jL+eFsBTcVZmIQiRfzYwrCTualjk3oFHXQcCgYEAhTSpXfRXoYfMfZ9zwpmVSB92tykraW7dxJMV03WtazjcynA18/urRK95/rzssZ3in98WF3uRWobAvv7jO58C99lrhfl5ibW9CukdQ9R3LM5cbPem3Ir/SrhnkkqAapSfMN8CBckSYBKOOe4bkfp/2S3odvRSiWDUcpc1NVxJpvg=\r",
+              "-----END PRIVATE KEY-----`;\r",
+              "\r",
+              "// ---- helpers ----\r",
+              "function readBodyJson() {\r",
+              "  const rawBody = pm.request.body && pm.request.body.raw ? pm.request.body.raw : \"\";\r",
+              "  if (!rawBody) throw new Error(\"Request body is empty\");\r",
+              "  try {\r",
+              "    return JSON.parse(rawBody);\r",
+              "  } catch (e) {\r",
+              "    throw new Error(\"Request body is not valid JSON: \" + e.message);\r",
+              "  }\r",
+              "}\r",
+              "\r",
+              "function buildRawData(bodyJson) {\r",
+              "    const requestId = String(bodyJson.requestId || \"\").trim();\r",
+              "\r",
+              "    // đảm bảo type là số nguyên\r",
+              "    const type = (bodyJson.type === undefined || bodyJson.type === null) ? \"\" : String(parseInt(bodyJson.type, 10));\r",
+              "\r",
+              "    // đảm bảo amount là số nguyên (Long)\r",
+              "    const amount = (bodyJson.amount === undefined || bodyJson.amount === null) ? \"\" : String(parseInt(bodyJson.amount, 10));\r",
+              "\r",
+              "    return [requestId, type, amount].join(\"|\");\r",
+              "}\r",
+              "\r",
+              "function signDataRsaSha256ToBase64(data, keyPem) {\r",
+              "  const sig = new pmlib.rs.KJUR.crypto.Signature({ alg: \"SHA256withRSA\" });\r",
+              "  sig.init(keyPem);\r",
+              "\r",
+              "  // jsrsasign returns signature hex\r",
+              "  const signatureHex = sig.signString(data);\r",
+              "\r",
+              "  // convert hex -> base64\r",
+              "  return CryptoJS.enc.Base64.stringify(CryptoJS.enc.Hex.parse(signatureHex));\r",
+              "}\r",
+              "\r",
+              "// ---- main ----\r",
+              "try {\r",
+              "  const bodyJson = readBodyJson();\r",
+              "  const rawData = buildRawData(bodyJson);\r",
+              "\r",
+              "  // debug (optional)\r",
+              "  console.log(\"rawData to sign:\", rawData);\r",
+              "\r",
+              "  const signature = signDataRsaSha256ToBase64(rawData, privateKey);\r",
+              "  console.log(\"signature (base64):\", signature);\r",
+              "\r",
+              "  // put signature into body (Auth API)\r",
+              "  bodyJson.signature = signature;\r",
+              "\r",
+              "  // update request body\r",
+              "  pm.request.body.update(JSON.stringify(bodyJson));\r",
+              "} catch (err) {\r",
+              "  console.error(\"Error in signature generation:\", err.message);\r",
+              "  throw err;\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "9f552eaf-b40a-4010-a14b-8c8bf16c15e1",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "accept-language",
+            "value": "vi,en;q=0.9,en-GB;q=0.8,en-US;q=0.7"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          },
+          {
+            "key": "origin",
+            "value": "https://vnpostpayment-dev.postpay.vn"
+          },
+          {
+            "key": "priority",
+            "value": "u=1, i"
+          },
+          {
+            "key": "referer",
+            "value": "https://vnpostpayment-dev.postpay.vn/"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Not:A-Brand\";v=\"99\", \"Microsoft Edge\";v=\"145\", \"Chromium\";v=\"145\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "key": "sec-fetch-dest",
+            "value": "empty"
+          },
+          {
+            "key": "sec-fetch-mode",
+            "value": "cors"
+          },
+          {
+            "key": "sec-fetch-site",
+            "value": "same-site"
+          },
+          {
+            "key": "user-agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json",
+            "type": "text",
+            "uuid": "8c0ffdfb-55d6-4e75-9229-0a9240997375"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"requestId\": \"REQ202602270001q\",\r\n  \"signature\": \"abc123xyz789signature\",\r\n  \"token\": \"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMDAwMDMiLCJpYXQiOjE3NzI0MjIyNjksInBhcnRuZXJJbmZvIjoie1wicGFydG5lckNvZGVcIjpcIlZMUFwiLFwicGFydG5lckFjY05vXCI6XCIwNjg3MDQxMDIwOTcyXCIsXCJwcm9kdWN0SWRcIjoyMzQsXCJwYXJ0bmVyT2dJZFwiOjEwMDAwMyxcInBvQ29kZVwiOlwiMTgwMDAwXCJ9IiwiZXhwIjoxNzcyNDIzMTY5fQ.__uw--KBgkW61Dg9m7XEbI7jeQRlpCXQwJ0w32k1C8M\",\r\n  \"type\": 4,\r\n  \"amount\": 50000,\r\n  \"note\": \"Thanh toan don hang DH001\",\r\n  \"dateTime\": \"\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:5010/partner/v1/pob/payment",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "partner",
+            "v1",
+            "pob",
+            "payment"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Status",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "31b7cfd1-993b-4c25-a9a1-e2367a10c235",
+            "exec": [
+              "// Load pmlib (jsrsasign) from global\r",
+              "if (typeof pmlib === \"undefined\") {\r",
+              "  const libCode = pm.globals.get(\"pmlib_code\");\r",
+              "  if (!libCode) {\r",
+              "    throw new Error(\"Missing global `pmlib_code`. Run request 'Lib install' first.\");\r",
+              "  }\r",
+              "  eval(libCode); // defines `pmlib`\r",
+              "}\r",
+              "\r",
+              "const CryptoJS = require(\"crypto-js\");\r",
+              "\r",
+              "// PRIVATE KEY\r",
+              "const privateKey = `-----BEGIN PRIVATE KEY-----\r",
+              "MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCrRfO6gCQ4XbJYAvKanafL63I0yJpWPtpZZ3Xk9WE33CfVarIaXl1HZUc7VC1Hp0LLrMa4+L4BeTf3FcSghQX0myz77+d2YQOc4x1gAcSgLUavJZVK9OecQTk6ZrVyPj9hyn8oPbnmLQjZRxAW7GtN4cve37SD6m8riD13aX8dFSv+55yrvMYhLew1VbSQgiYOSvEEO5mMX3uCkA7Y2+at1+EbLKqxA4MiSIaVJk0GkQnxpzHyUZ4lpKsDAFABIBHqSpzpuqHHNZowkmq0hQVpD3Wu4Q05QEyBTb0ACy2wjxd/M9nO3Ra/O5BeS8JUH0wajv6y8DL2Fowv3tovZ4r1AgMBAAECggEAGJQwVvpeuEwR9PlvUWsAko4WVKbZJzlb4mqri5D/Q6HvgXwPVSNnpYBOSaBZ4yeIuWvxFMh1lAaOVoIkNpkAcsr2GK2j/OQNPa2GIKoASrBUrXvqQdiFiHH/wXbN4Tg3plQGDYNWM0cRNwUwtOl2uLWHqVNXN3skOw4RLBrSqByOLDaZoMMHuEQQkWokD48Ydl9sPhbw1QXM/rzFb5243471D9WcuFv/x/1CzRWo5JJ59AlAJMYonLLYcLO5V3IPqWdNk5KbT9XYv2KznWR05JdtUvym0cvMt/9YqHXdvtxqYu2wgSuQeTxYXFW/T0zPoKzKawLjaZv1KFQI209L3QKBgQDsGf26FxGolkP4Aq5QdkiFFiu2DvUBhwwflgt1AyVp2qW4/3tuiKZl2HhC8dfS5pl5+3LdAqzkAaFqJ19gAS2WwttBvGndHqWLz6p1fvgXDVhFIuBJ5QZdEUXxydhM1N3zpOWWRAteMQ6wCLqhyRNXGrrnm9udO9obcKDpJI1ukwKBgQC5tUIinlc2KxRkysq8fhblYu9Hp9u7YUiGdBPoPmwVTSTpPJUaIk0o8EmId39rHt5C1bLe4loijw4HTQVZaqMNLKKHjFx5yujUnL/q+NlUIYLuLKBUUMCoe1MlnPcuJFYqYEdBsfWGO1nhmFVjzSjktXQHooSU86jH14Q+otCNVwKBgFjAvHyDx4OUWSCWAWkFzeUZnHznyno0hf4prUzjTeEo7DtK7t9yRvrqEOs5dmQ1g2Qzfc5O/ycG5eK9wkCYsMaHoVxos3MH3jtcaTuZ6zDfN1tl7OJaUbYSlDR8J+9Z5cV9K0D9eziBQIA0B9Rhff+0cKY4FKpaoXbHM/XwY6o5AoGAERKZ3ubhq6gwOsft9YA+CJ6c0uCasdJSwZGgVuSOOTMbZpncN0faAh59FB+wRh/TXR+aTyVOFglCx+cLy9mi3c4xrvZ3dfbyisFSX367NCHUkKLnpni6DYMw9K9GhiZvCXxKcL60jL+eFsBTcVZmIQiRfzYwrCTualjk3oFHXQcCgYEAhTSpXfRXoYfMfZ9zwpmVSB92tykraW7dxJMV03WtazjcynA18/urRK95/rzssZ3in98WF3uRWobAvv7jO58C99lrhfl5ibW9CukdQ9R3LM5cbPem3Ir/SrhnkkqAapSfMN8CBckSYBKOOe4bkfp/2S3odvRSiWDUcpc1NVxJpvg=\r",
+              "-----END PRIVATE KEY-----`;\r",
+              "\r",
+              "// ---- helpers ----\r",
+              "function readBodyJson() {\r",
+              "  const rawBody = pm.request.body && pm.request.body.raw ? pm.request.body.raw : \"\";\r",
+              "  if (!rawBody) throw new Error(\"Request body is empty\");\r",
+              "  try {\r",
+              "    return JSON.parse(rawBody);\r",
+              "  } catch (e) {\r",
+              "    throw new Error(\"Request body is not valid JSON: \" + e.message);\r",
+              "  }\r",
+              "}\r",
+              "\r",
+              "function buildRawData(bodyJson) {\r",
+              "    const partnerCode = String(bodyJson.partnerCode || \"\").trim();\r",
+              "    const requestId = String(bodyJson.requestId || \"\").trim();\r",
+              "    const referenceId = String(bodyJson.referenceId || \"\").trim();\r",
+              "\r",
+              "    if (!partnerCode) throw new Error(\"partnerCode is missing\");\r",
+              "    if (!requestId) throw new Error(\"requestId is missing\");\r",
+              "    if (!referenceId) throw new Error(\"referenceId is missing\");\r",
+              "\r",
+              "    return [partnerCode, requestId, referenceId].join(\"|\");\r",
+              "}\r",
+              "\r",
+              "function signDataRsaSha256ToBase64(data, keyPem) {\r",
+              "  const sig = new pmlib.rs.KJUR.crypto.Signature({ alg: \"SHA256withRSA\" });\r",
+              "  sig.init(keyPem);\r",
+              "\r",
+              "  // jsrsasign returns signature hex\r",
+              "  const signatureHex = sig.signString(data);\r",
+              "\r",
+              "  // convert hex -> base64\r",
+              "  return CryptoJS.enc.Base64.stringify(CryptoJS.enc.Hex.parse(signatureHex));\r",
+              "}\r",
+              "\r",
+              "// ---- main ----\r",
+              "try {\r",
+              "  const bodyJson = readBodyJson();\r",
+              "  const rawData = buildRawData(bodyJson);\r",
+              "\r",
+              "  // debug (optional)\r",
+              "  console.log(\"rawData to sign:\", rawData);\r",
+              "\r",
+              "  const signature = signDataRsaSha256ToBase64(rawData, privateKey);\r",
+              "  console.log(\"signature (base64):\", signature);\r",
+              "\r",
+              "  // put signature into body (Auth API)\r",
+              "  bodyJson.signature = signature;\r",
+              "\r",
+              "  // update request body\r",
+              "  pm.request.body.update(JSON.stringify(bodyJson));\r",
+              "} catch (err) {\r",
+              "  console.error(\"Error in signature generation:\", err.message);\r",
+              "  throw err;\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "id": "728ee2e3-e07a-4ad4-9276-00fc7110ed00",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "8cdd0d15-daff-454b-a740-a084149eab6e",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "content-type",
+            "value": "application/json",
+            "type": "text",
+            "uuid": "ed0a26d5-190f-4c05-b7f5-8ac2a0bfbfd8"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"referenceId\":\"VNPE260109000000004\",\r\n    \"partnerCode\":\"VLP\",\r\n    \"requestId\":\"VNPE260109000000004\",\r\n    \"signature\":\"\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-bdvn-dev.postpay.vn/og-001/partner/payment/v1/status",
+          "protocol": "https",
+          "host": [
+            "api-bdvn-dev",
+            "postpay",
+            "vn"
+          ],
+          "path": [
+            "og-001",
+            "partner",
+            "payment",
+            "v1",
+            "status"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Callback",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "22108b33-ddb7-4e27-b984-816f9f5b0556",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "c37843b9-a0ee-41af-a570-a21a0540d96e",
+            "exec": [
+              "// Load pmlib (jsrsasign) from global\r",
+              "if (typeof pmlib === \"undefined\") {\r",
+              "  const libCode = pm.globals.get(\"pmlib_code\");\r",
+              "  if (!libCode) {\r",
+              "    throw new Error(\"Missing global `pmlib_code`. Run request 'Lib install' first.\");\r",
+              "  }\r",
+              "  eval(libCode); // defines `pmlib`\r",
+              "}\r",
+              "\r",
+              "const CryptoJS = require(\"crypto-js\");\r",
+              "\r",
+              "// PRIVATE KEY\r",
+              "const privateKey = `-----BEGIN PRIVATE KEY-----\r",
+              "MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCrRfO6gCQ4XbJYAvKanafL63I0yJpWPtpZZ3Xk9WE33CfVarIaXl1HZUc7VC1Hp0LLrMa4+L4BeTf3FcSghQX0myz77+d2YQOc4x1gAcSgLUavJZVK9OecQTk6ZrVyPj9hyn8oPbnmLQjZRxAW7GtN4cve37SD6m8riD13aX8dFSv+55yrvMYhLew1VbSQgiYOSvEEO5mMX3uCkA7Y2+at1+EbLKqxA4MiSIaVJk0GkQnxpzHyUZ4lpKsDAFABIBHqSpzpuqHHNZowkmq0hQVpD3Wu4Q05QEyBTb0ACy2wjxd/M9nO3Ra/O5BeS8JUH0wajv6y8DL2Fowv3tovZ4r1AgMBAAECggEAGJQwVvpeuEwR9PlvUWsAko4WVKbZJzlb4mqri5D/Q6HvgXwPVSNnpYBOSaBZ4yeIuWvxFMh1lAaOVoIkNpkAcsr2GK2j/OQNPa2GIKoASrBUrXvqQdiFiHH/wXbN4Tg3plQGDYNWM0cRNwUwtOl2uLWHqVNXN3skOw4RLBrSqByOLDaZoMMHuEQQkWokD48Ydl9sPhbw1QXM/rzFb5243471D9WcuFv/x/1CzRWo5JJ59AlAJMYonLLYcLO5V3IPqWdNk5KbT9XYv2KznWR05JdtUvym0cvMt/9YqHXdvtxqYu2wgSuQeTxYXFW/T0zPoKzKawLjaZv1KFQI209L3QKBgQDsGf26FxGolkP4Aq5QdkiFFiu2DvUBhwwflgt1AyVp2qW4/3tuiKZl2HhC8dfS5pl5+3LdAqzkAaFqJ19gAS2WwttBvGndHqWLz6p1fvgXDVhFIuBJ5QZdEUXxydhM1N3zpOWWRAteMQ6wCLqhyRNXGrrnm9udO9obcKDpJI1ukwKBgQC5tUIinlc2KxRkysq8fhblYu9Hp9u7YUiGdBPoPmwVTSTpPJUaIk0o8EmId39rHt5C1bLe4loijw4HTQVZaqMNLKKHjFx5yujUnL/q+NlUIYLuLKBUUMCoe1MlnPcuJFYqYEdBsfWGO1nhmFVjzSjktXQHooSU86jH14Q+otCNVwKBgFjAvHyDx4OUWSCWAWkFzeUZnHznyno0hf4prUzjTeEo7DtK7t9yRvrqEOs5dmQ1g2Qzfc5O/ycG5eK9wkCYsMaHoVxos3MH3jtcaTuZ6zDfN1tl7OJaUbYSlDR8J+9Z5cV9K0D9eziBQIA0B9Rhff+0cKY4FKpaoXbHM/XwY6o5AoGAERKZ3ubhq6gwOsft9YA+CJ6c0uCasdJSwZGgVuSOOTMbZpncN0faAh59FB+wRh/TXR+aTyVOFglCx+cLy9mi3c4xrvZ3dfbyisFSX367NCHUkKLnpni6DYMw9K9GhiZvCXxKcL60jL+eFsBTcVZmIQiRfzYwrCTualjk3oFHXQcCgYEAhTSpXfRXoYfMfZ9zwpmVSB92tykraW7dxJMV03WtazjcynA18/urRK95/rzssZ3in98WF3uRWobAvv7jO58C99lrhfl5ibW9CukdQ9R3LM5cbPem3Ir/SrhnkkqAapSfMN8CBckSYBKOOe4bkfp/2S3odvRSiWDUcpc1NVxJpvg=\r",
+              "-----END PRIVATE KEY-----`;\r",
+              "\r",
+              "// ---- helpers ----\r",
+              "function readBodyJson() {\r",
+              "  const rawBody = pm.request.body && pm.request.body.raw ? pm.request.body.raw : \"\";\r",
+              "  if (!rawBody) throw new Error(\"Request body is empty\");\r",
+              "  try {\r",
+              "    return JSON.parse(rawBody);\r",
+              "  } catch (e) {\r",
+              "    throw new Error(\"Request body is not valid JSON: \" + e.message);\r",
+              "  }\r",
+              "}\r",
+              "\r",
+              "function buildRawData(bodyJson) {\r",
+              "    const transId = String(bodyJson.transId || \"\").trim();\r",
+              "    const referenceId = String(bodyJson.referenceId || \"\").trim();\r",
+              "\r",
+              "    // amount ép về số nguyên (Long)\r",
+              "    const amount = (bodyJson.amount === undefined || bodyJson.amount === null)\r",
+              "        ? \"\"\r",
+              "        : String(parseInt(bodyJson.amount, 10));\r",
+              "\r",
+              "    // type ép về số nguyên\r",
+              "    const type = (bodyJson.type === undefined || bodyJson.type === null)\r",
+              "        ? \"\"\r",
+              "        : String(parseInt(bodyJson.type, 10));\r",
+              "\r",
+              "    const transDate = String(bodyJson.transDate || \"\").trim();\r",
+              "    const transNote = String(bodyJson.transNote || \"\").trim();\r",
+              "\r",
+              "    if (!transId) throw new Error(\"transId is missing\");\r",
+              "    if (!referenceId) throw new Error(\"referenceId is missing\");\r",
+              "    if (!amount) throw new Error(\"amount is missing\");\r",
+              "    if (!type) throw new Error(\"type is missing\");\r",
+              "    if (!transDate) throw new Error(\"transDate is missing\");\r",
+              "    if (!transNote) throw new Error(\"transNote is missing\");\r",
+              "\r",
+              "    return [transId, referenceId, amount, type, transDate, transNote].join(\"|\");\r",
+              "}\r",
+              "\r",
+              "function signDataRsaSha256ToBase64(data, keyPem) {\r",
+              "  const sig = new pmlib.rs.KJUR.crypto.Signature({ alg: \"SHA256withRSA\" });\r",
+              "  sig.init(keyPem);\r",
+              "\r",
+              "  // jsrsasign returns signature hex\r",
+              "  const signatureHex = sig.signString(data);\r",
+              "\r",
+              "  // convert hex -> base64\r",
+              "  return CryptoJS.enc.Base64.stringify(CryptoJS.enc.Hex.parse(signatureHex));\r",
+              "}\r",
+              "\r",
+              "// ---- main ----\r",
+              "try {\r",
+              "  const bodyJson = readBodyJson();\r",
+              "  const rawData = buildRawData(bodyJson);\r",
+              "\r",
+              "  // debug (optional)\r",
+              "  console.log(\"rawData to sign:\", rawData);\r",
+              "\r",
+              "  const signature = signDataRsaSha256ToBase64(rawData, privateKey);\r",
+              "  console.log(\"signature (base64):\", signature);\r",
+              "\r",
+              "  // put signature into body (Auth API)\r",
+              "  bodyJson.signature = signature;\r",
+              "\r",
+              "  // update request body\r",
+              "  pm.request.body.update(JSON.stringify(bodyJson));\r",
+              "} catch (err) {\r",
+              "  console.error(\"Error in signature generation:\", err.message);\r",
+              "  throw err;\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "94b498b0-8969-4392-b81c-3b2864f39b0e",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "content-type",
+            "value": "application/json",
+            "type": "text",
+            "uuid": "a76600dd-4e34-4a47-8fc5-856d03017da3"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"transId\": \"1000009358\",\r\n  \"referenceId\": \"REQ202602270001q\",\r\n  \"amount\": 1000,\r\n  \"type\": \"2\",\r\n  \"transDate\": \"13/01/2026 15:45:10\",\r\n  \"transNote\": \"1\",\r\n  \"partnerCode\": \"VLP\",\r\n  \"requestId\": \"REQ202602270001q\",\r\n  \"signature\": \"AIEqkbQ4D1H1QSssMcRUqBY6OvYZcirWLa9mmXnv+H5x7KebeyuZNsPBuvNRNDrljePMPZb0i8feCqEQ36Q5G7ADNqsXCbMkvlXC7yKOX8vOR2AYEL2Rgho291O0z57HmJdM8QDeJnvCvFx8zeViXd6fDhGjdO0cQyvxNR7ImnjL2lq9cjEh8oYw/gDUSMqiTmXYzq/MwIcDUC6ioSgdt6ZFm1H3Tv7evFgBG8zjWLAHPAgQKPxNBYSe73CGlkC8usdZnq7FN20tKYps/X3+rw7DuSqEiaglA9wrBWBV/iXXfWVxl9NAZ4fCLx3ZgLhxyX6jTSGAZpvz0m1GK94qNg==\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://vnp-edi-test.cainiao.com/platform/ppc/pay/v1/callback",
+          "protocol": "http",
+          "host": [
+            "vnp-edi-test",
+            "cainiao",
+            "com"
+          ],
+          "path": [
+            "platform",
+            "ppc",
+            "pay",
+            "v1",
+            "callback"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Lấy danh sách danh mục theo mã",
+      "id": "d29a5983-ae1d-40be-85be-ad7efe479cc4",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-bdvn-dev.postpay.vn/og-001/partner/type/v1/search",
+          "protocol": "https",
+          "host": [
+            "api-bdvn-dev",
+            "postpay",
+            "vn"
+          ],
+          "path": [
+            "og-001",
+            "partner",
+            "type",
+            "v1",
+            "search"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Refund",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "ac59a8d5-cd05-49ad-916e-189f6b5e5426",
+            "exec": [
+              "// Load pmlib (jsrsasign) from global\r",
+              "if (typeof pmlib === \"undefined\") {\r",
+              "  const libCode = pm.globals.get(\"pmlib_code\");\r",
+              "  if (!libCode) {\r",
+              "    throw new Error(\"Missing global `pmlib_code`. Run request 'Lib install' first.\");\r",
+              "  }\r",
+              "  eval(libCode); // defines `pmlib`\r",
+              "}\r",
+              "\r",
+              "const CryptoJS = require(\"crypto-js\");\r",
+              "\r",
+              "// PRIVATE KEY\r",
+              "const privateKey = `-----BEGIN PRIVATE KEY-----\r",
+              "MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCrRfO6gCQ4XbJYAvKanafL63I0yJpWPtpZZ3Xk9WE33CfVarIaXl1HZUc7VC1Hp0LLrMa4+L4BeTf3FcSghQX0myz77+d2YQOc4x1gAcSgLUavJZVK9OecQTk6ZrVyPj9hyn8oPbnmLQjZRxAW7GtN4cve37SD6m8riD13aX8dFSv+55yrvMYhLew1VbSQgiYOSvEEO5mMX3uCkA7Y2+at1+EbLKqxA4MiSIaVJk0GkQnxpzHyUZ4lpKsDAFABIBHqSpzpuqHHNZowkmq0hQVpD3Wu4Q05QEyBTb0ACy2wjxd/M9nO3Ra/O5BeS8JUH0wajv6y8DL2Fowv3tovZ4r1AgMBAAECggEAGJQwVvpeuEwR9PlvUWsAko4WVKbZJzlb4mqri5D/Q6HvgXwPVSNnpYBOSaBZ4yeIuWvxFMh1lAaOVoIkNpkAcsr2GK2j/OQNPa2GIKoASrBUrXvqQdiFiHH/wXbN4Tg3plQGDYNWM0cRNwUwtOl2uLWHqVNXN3skOw4RLBrSqByOLDaZoMMHuEQQkWokD48Ydl9sPhbw1QXM/rzFb5243471D9WcuFv/x/1CzRWo5JJ59AlAJMYonLLYcLO5V3IPqWdNk5KbT9XYv2KznWR05JdtUvym0cvMt/9YqHXdvtxqYu2wgSuQeTxYXFW/T0zPoKzKawLjaZv1KFQI209L3QKBgQDsGf26FxGolkP4Aq5QdkiFFiu2DvUBhwwflgt1AyVp2qW4/3tuiKZl2HhC8dfS5pl5+3LdAqzkAaFqJ19gAS2WwttBvGndHqWLz6p1fvgXDVhFIuBJ5QZdEUXxydhM1N3zpOWWRAteMQ6wCLqhyRNXGrrnm9udO9obcKDpJI1ukwKBgQC5tUIinlc2KxRkysq8fhblYu9Hp9u7YUiGdBPoPmwVTSTpPJUaIk0o8EmId39rHt5C1bLe4loijw4HTQVZaqMNLKKHjFx5yujUnL/q+NlUIYLuLKBUUMCoe1MlnPcuJFYqYEdBsfWGO1nhmFVjzSjktXQHooSU86jH14Q+otCNVwKBgFjAvHyDx4OUWSCWAWkFzeUZnHznyno0hf4prUzjTeEo7DtK7t9yRvrqEOs5dmQ1g2Qzfc5O/ycG5eK9wkCYsMaHoVxos3MH3jtcaTuZ6zDfN1tl7OJaUbYSlDR8J+9Z5cV9K0D9eziBQIA0B9Rhff+0cKY4FKpaoXbHM/XwY6o5AoGAERKZ3ubhq6gwOsft9YA+CJ6c0uCasdJSwZGgVuSOOTMbZpncN0faAh59FB+wRh/TXR+aTyVOFglCx+cLy9mi3c4xrvZ3dfbyisFSX367NCHUkKLnpni6DYMw9K9GhiZvCXxKcL60jL+eFsBTcVZmIQiRfzYwrCTualjk3oFHXQcCgYEAhTSpXfRXoYfMfZ9zwpmVSB92tykraW7dxJMV03WtazjcynA18/urRK95/rzssZ3in98WF3uRWobAvv7jO58C99lrhfl5ibW9CukdQ9R3LM5cbPem3Ir/SrhnkkqAapSfMN8CBckSYBKOOe4bkfp/2S3odvRSiWDUcpc1NVxJpvg=\r",
+              "-----END PRIVATE KEY-----`;\r",
+              "\r",
+              "// ---- helpers ----\r",
+              "function readBodyJson() {\r",
+              "  const rawBody = pm.request.body && pm.request.body.raw ? pm.request.body.raw : \"\";\r",
+              "  if (!rawBody) throw new Error(\"Request body is empty\");\r",
+              "  try {\r",
+              "    return JSON.parse(rawBody);\r",
+              "  } catch (e) {\r",
+              "    throw new Error(\"Request body is not valid JSON: \" + e.message);\r",
+              "  }\r",
+              "}\r",
+              "\r",
+              "function safeToString(value) {\r",
+              "    return (value === undefined || value === null) ? \"\" : String(value).trim();\r",
+              "}\r",
+              "\r",
+              "function buildRawData(bodyJson) {\r",
+              "    const requestId = String(bodyJson.requestId || \"\").trim();\r",
+              "\r",
+              "    const type = (bodyJson.type === undefined || bodyJson.type === null)\r",
+              "        ? \"\"\r",
+              "        : String(parseInt(bodyJson.type, 10));\r",
+              "\r",
+              "    const amount = (bodyJson.amount === undefined || bodyJson.amount === null)\r",
+              "        ? \"\"\r",
+              "        : String(parseInt(bodyJson.amount, 10));\r",
+              "\r",
+              "    const phoneNub = String(bodyJson.phoneNub || \"\").trim();\r",
+              "\r",
+              "    const bankCode = safeToString(bodyJson.bankCode);\r",
+              "    const taxCode = safeToString(bodyJson.taxCode);\r",
+              "    const accountNum = safeToString(bodyJson.accountNum);\r",
+              "    const referenceId = safeToString(bodyJson.referenceId);\r",
+              "\r",
+              "    if (!requestId) throw new Error(\"requestId is missing\");\r",
+              "    if (!type) throw new Error(\"type is missing\");\r",
+              "    if (!amount) throw new Error(\"amount is missing\");\r",
+              "    if (!phoneNub) throw new Error(\"phoneNub is missing\");\r",
+              "\r",
+              "    return [\r",
+              "        requestId,\r",
+              "        type,\r",
+              "        amount,\r",
+              "        phoneNub,\r",
+              "        bankCode,\r",
+              "        taxCode,\r",
+              "        accountNum,\r",
+              "        referenceId\r",
+              "    ].join(\"|\");\r",
+              "}\r",
+              "\r",
+              "function signDataRsaSha256ToBase64(data, keyPem) {\r",
+              "  const sig = new pmlib.rs.KJUR.crypto.Signature({ alg: \"SHA256withRSA\" });\r",
+              "  sig.init(keyPem);\r",
+              "\r",
+              "  // jsrsasign returns signature hex\r",
+              "  const signatureHex = sig.signString(data);\r",
+              "\r",
+              "  // convert hex -> base64\r",
+              "  return CryptoJS.enc.Base64.stringify(CryptoJS.enc.Hex.parse(signatureHex));\r",
+              "}\r",
+              "\r",
+              "// ---- main ----\r",
+              "try {\r",
+              "  const bodyJson = readBodyJson();\r",
+              "  const rawData = buildRawData(bodyJson);\r",
+              "\r",
+              "  // debug (optional)\r",
+              "  console.log(\"rawData to sign:\", rawData);\r",
+              "\r",
+              "  const signature = signDataRsaSha256ToBase64(rawData, privateKey);\r",
+              "  console.log(\"signature (base64):\", signature);\r",
+              "\r",
+              "  // put signature into body (Auth API)\r",
+              "  bodyJson.signature = signature;\r",
+              "\r",
+              "  // update request body\r",
+              "  pm.request.body.update(JSON.stringify(bodyJson));\r",
+              "} catch (err) {\r",
+              "  console.error(\"Error in signature generation:\", err.message);\r",
+              "  throw err;\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "id": "460f715b-5bea-4e55-b357-4af3a24b2ba6",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "8c226cb7-2219-4050-b4f2-8754d5cfcfc3",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"REQ20260227000122244445\",\n  \"token\": \"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMDAwMDMiLCJpYXQiOjE3NzQ0MjIyNDEsInBhcnRuZXJJbmZvIjoie1wicGFydG5lckNvZGVcIjpcIlZMUFwiLFwicGFydG5lckFjY05vXCI6XCIwNjg3MDQxMDIwOTcyXCIsXCJwcm9kdWN0SWRcIjoyMzQsXCJwYXJ0bmVyT2dJZFwiOjEwMDAwMyxcInBvQ29kZVwiOlwiMTgwMDAwXCJ9IiwiZXhwIjoxNzc0NDIzMTQxfQ.TFTZkTMp44PHHYfPaj4W0UJ3JlJp5NyFQJcgLVpO3-E\",\n  \"amount\": 1000,\n  \"type\": 6,\n  \"phoneNub\": \"string\",\n  \"bankCode\": \"string\",\n  \"taxCode\": \"string\",\n  \"description\": \"string\",\n  \"accountNum\": \"string\",\n  \"referenceId\": \"1000011341\",\n  \"signature\": \"string\",\n  \"Extend_1\": \"string\",\n  \"Extend_2\": \"string\",\n  \"Extend_3\": \"string\",\n  \"Extend_4\": \"string\",\n  \"Extend_5\": \"string\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:5010/partner/v1/refund",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "partner",
+            "v1",
+            "refund"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Kiểm tra trạng thái đơn hàng",
+      "id": "01f7ef54-4255-46bc-9773-1f8fc7ef1a64",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept-Language",
+            "value": "vi,en;q=0.9,en-GB;q=0.8,en-US;q=0.7"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Origin",
+            "value": "http://172.18.30.45:5010"
+          },
+          {
+            "key": "Referer",
+            "value": "http://172.18.30.45:5010/swagger-ui/index.html?configUrl=%2Fv3%2Fapi-docs%2Fswagger-config"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0"
+          },
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cookie",
+            "value": "perf_dv6Tr4n=1"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"amount\": 0,\n    \"currency\": \"string\",\n    \"merchant_id\": \"string\",\n    \"order_reference\": \"1000009358\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:5010/partner/payment/v1/check-order",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "partner",
+            "payment",
+            "v1",
+            "check-order"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "IPN nhận kết Quả GD QR",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "ed45d1b8-21f9-455b-9ef2-8d9c8d1f4a5c",
+            "exec": [
+              "// Load pmlib (jsrsasign) from global\r",
+              "if (typeof pmlib === \"undefined\") {\r",
+              "  const libCode = pm.globals.get(\"pmlib_code\");\r",
+              "  if (!libCode) {\r",
+              "    throw new Error(\"Missing global `pmlib_code`. Run request 'Lib install' first.\");\r",
+              "  }\r",
+              "  eval(libCode); // defines `pmlib`\r",
+              "}\r",
+              "\r",
+              "const CryptoJS = require(\"crypto-js\");\r",
+              "\r",
+              "// PRIVATE KEY\r",
+              "const privateKey = `-----BEGIN PRIVATE KEY-----\r",
+              "MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCrRfO6gCQ4XbJYAvKanafL63I0yJpWPtpZZ3Xk9WE33CfVarIaXl1HZUc7VC1Hp0LLrMa4+L4BeTf3FcSghQX0myz77+d2YQOc4x1gAcSgLUavJZVK9OecQTk6ZrVyPj9hyn8oPbnmLQjZRxAW7GtN4cve37SD6m8riD13aX8dFSv+55yrvMYhLew1VbSQgiYOSvEEO5mMX3uCkA7Y2+at1+EbLKqxA4MiSIaVJk0GkQnxpzHyUZ4lpKsDAFABIBHqSpzpuqHHNZowkmq0hQVpD3Wu4Q05QEyBTb0ACy2wjxd/M9nO3Ra/O5BeS8JUH0wajv6y8DL2Fowv3tovZ4r1AgMBAAECggEAGJQwVvpeuEwR9PlvUWsAko4WVKbZJzlb4mqri5D/Q6HvgXwPVSNnpYBOSaBZ4yeIuWvxFMh1lAaOVoIkNpkAcsr2GK2j/OQNPa2GIKoASrBUrXvqQdiFiHH/wXbN4Tg3plQGDYNWM0cRNwUwtOl2uLWHqVNXN3skOw4RLBrSqByOLDaZoMMHuEQQkWokD48Ydl9sPhbw1QXM/rzFb5243471D9WcuFv/x/1CzRWo5JJ59AlAJMYonLLYcLO5V3IPqWdNk5KbT9XYv2KznWR05JdtUvym0cvMt/9YqHXdvtxqYu2wgSuQeTxYXFW/T0zPoKzKawLjaZv1KFQI209L3QKBgQDsGf26FxGolkP4Aq5QdkiFFiu2DvUBhwwflgt1AyVp2qW4/3tuiKZl2HhC8dfS5pl5+3LdAqzkAaFqJ19gAS2WwttBvGndHqWLz6p1fvgXDVhFIuBJ5QZdEUXxydhM1N3zpOWWRAteMQ6wCLqhyRNXGrrnm9udO9obcKDpJI1ukwKBgQC5tUIinlc2KxRkysq8fhblYu9Hp9u7YUiGdBPoPmwVTSTpPJUaIk0o8EmId39rHt5C1bLe4loijw4HTQVZaqMNLKKHjFx5yujUnL/q+NlUIYLuLKBUUMCoe1MlnPcuJFYqYEdBsfWGO1nhmFVjzSjktXQHooSU86jH14Q+otCNVwKBgFjAvHyDx4OUWSCWAWkFzeUZnHznyno0hf4prUzjTeEo7DtK7t9yRvrqEOs5dmQ1g2Qzfc5O/ycG5eK9wkCYsMaHoVxos3MH3jtcaTuZ6zDfN1tl7OJaUbYSlDR8J+9Z5cV9K0D9eziBQIA0B9Rhff+0cKY4FKpaoXbHM/XwY6o5AoGAERKZ3ubhq6gwOsft9YA+CJ6c0uCasdJSwZGgVuSOOTMbZpncN0faAh59FB+wRh/TXR+aTyVOFglCx+cLy9mi3c4xrvZ3dfbyisFSX367NCHUkKLnpni6DYMw9K9GhiZvCXxKcL60jL+eFsBTcVZmIQiRfzYwrCTualjk3oFHXQcCgYEAhTSpXfRXoYfMfZ9zwpmVSB92tykraW7dxJMV03WtazjcynA18/urRK95/rzssZ3in98WF3uRWobAvv7jO58C99lrhfl5ibW9CukdQ9R3LM5cbPem3Ir/SrhnkkqAapSfMN8CBckSYBKOOe4bkfp/2S3odvRSiWDUcpc1NVxJpvg=\r",
+              "-----END PRIVATE KEY-----`;\r",
+              "\r",
+              "// ---- helpers ----\r",
+              "function readBodyJson() {\r",
+              "  const rawBody = pm.request.body && pm.request.body.raw ? pm.request.body.raw : \"\";\r",
+              "  if (!rawBody) throw new Error(\"Request body is empty\");\r",
+              "  try {\r",
+              "    return JSON.parse(rawBody);\r",
+              "  } catch (e) {\r",
+              "    throw new Error(\"Request body is not valid JSON: \" + e.message);\r",
+              "  }\r",
+              "}\r",
+              "\r",
+              "function buildRawData(bodyJson) {\r",
+              "    const safe = (v) => (v === null || v === undefined ? \"\" : String(v).trim());\r",
+              "\r",
+              "    const partnerCode    = safe(bodyJson.partnerCode);\r",
+              "    const requestId      = safe(bodyJson.requestId);\r",
+              "\r",
+              "    if (!partnerCode) throw new Error(\"partnerCode is missing\");\r",
+              "    if (!requestId) throw new Error(\"requestId is missing\");\r",
+              "\r",
+              "    return [\r",
+              "        partnerCode,\r",
+              "        requestId,\r",
+              "        safe(bodyJson.transId),\r",
+              "        safe(bodyJson.accNo),\r",
+              "        safe(bodyJson.ccy),\r",
+              "        safe(bodyJson.amount),\r",
+              "        safe(bodyJson.transDate), // PHẢI đúng format DATE_TIME_FORMAT2\r",
+              "        safe(bodyJson.relatedAccNo),\r",
+              "        safe(bodyJson.relatedAccName),\r",
+              "        safe(bodyJson.transNote),\r",
+              "        safe(bodyJson.fromAccNo),\r",
+              "        safe(bodyJson.fromAccName),\r",
+              "        safe(bodyJson.fromBankCode),\r",
+              "        safe(bodyJson.fromBankName)\r",
+              "    ].join(\"|\");\r",
+              "}\r",
+              "\r",
+              "function signDataRsaSha256ToBase64(data, keyPem) {\r",
+              "  const sig = new pmlib.rs.KJUR.crypto.Signature({ alg: \"SHA256withRSA\" });\r",
+              "  sig.init(keyPem);\r",
+              "\r",
+              "  // jsrsasign returns signature hex\r",
+              "  const signatureHex = sig.signString(data);\r",
+              "\r",
+              "  // convert hex -> base64\r",
+              "  return CryptoJS.enc.Base64.stringify(CryptoJS.enc.Hex.parse(signatureHex));\r",
+              "}\r",
+              "\r",
+              "// ---- main ----\r",
+              "try {\r",
+              "  const bodyJson = readBodyJson();\r",
+              "  const rawData = buildRawData(bodyJson);\r",
+              "\r",
+              "  // debug (optional)\r",
+              "  console.log(\"rawData to sign:\", rawData);\r",
+              "\r",
+              "  const signature = signDataRsaSha256ToBase64(rawData, privateKey);\r",
+              "  console.log(\"signature (base64):\", signature);\r",
+              "\r",
+              "  // put signature into body (Auth API)\r",
+              "  bodyJson.signature = signature;\r",
+              "\r",
+              "  // update request body\r",
+              "  pm.request.body.update(JSON.stringify(bodyJson));\r",
+              "} catch (err) {\r",
+              "  console.error(\"Error in signature generation:\", err.message);\r",
+              "  throw err;\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "id": "737dde44-4411-4e0e-b2b0-74f8fe0ec808",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "511a0f50-8741-4fb2-b22b-5811ee7ec689",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"partnerCode\": \"string\",\n  \"requestId\": \"1000009358\",\n  \"signature\": \"string\",\n  \"transId\": \"1000009358\",\n  \"accNo\": \"string\",\n  \"ccy\": \"string\",\n  \"amount\": \"string\",\n  \"transDate\": \"03/03/2026 16:45:30\",\n  \"status\": 0,\n  \"relatedAccNo\": \"string\",\n  \"relatedAccName\": \"string\",\n  \"transNote\": \"string\",\n  \"fromAccNo\": \"string\",\n  \"fromAccName\": \"string\",\n  \"fromBankCode\": \"string\",\n  \"fromBankName\": \"string\",\n  \"pnTrnRefNo\": \"string\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-bdvn-dev.postpay.vn/og-001/partner/payment/v1/ipn",
+          "protocol": "https",
+          "host": [
+            "api-bdvn-dev",
+            "postpay",
+            "vn"
+          ],
+          "path": [
+            "og-001",
+            "partner",
+            "payment",
+            "v1",
+            "ipn"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Hủy đơn hàng",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "327ceedb-9c35-4608-8388-49882551b793",
+            "exec": [
+              "// Load pmlib (jsrsasign) from global\r",
+              "if (typeof pmlib === \"undefined\") {\r",
+              "  const libCode = pm.globals.get(\"pmlib_code\");\r",
+              "  if (!libCode) {\r",
+              "    throw new Error(\"Missing global `pmlib_code`. Run request 'Lib install' first.\");\r",
+              "  }\r",
+              "  eval(libCode); // defines `pmlib`\r",
+              "}\r",
+              "\r",
+              "const CryptoJS = require(\"crypto-js\");\r",
+              "\r",
+              "// PRIVATE KEY\r",
+              "const privateKey = `-----BEGIN PRIVATE KEY-----\r",
+              "MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCrRfO6gCQ4XbJYAvKanafL63I0yJpWPtpZZ3Xk9WE33CfVarIaXl1HZUc7VC1Hp0LLrMa4+L4BeTf3FcSghQX0myz77+d2YQOc4x1gAcSgLUavJZVK9OecQTk6ZrVyPj9hyn8oPbnmLQjZRxAW7GtN4cve37SD6m8riD13aX8dFSv+55yrvMYhLew1VbSQgiYOSvEEO5mMX3uCkA7Y2+at1+EbLKqxA4MiSIaVJk0GkQnxpzHyUZ4lpKsDAFABIBHqSpzpuqHHNZowkmq0hQVpD3Wu4Q05QEyBTb0ACy2wjxd/M9nO3Ra/O5BeS8JUH0wajv6y8DL2Fowv3tovZ4r1AgMBAAECggEAGJQwVvpeuEwR9PlvUWsAko4WVKbZJzlb4mqri5D/Q6HvgXwPVSNnpYBOSaBZ4yeIuWvxFMh1lAaOVoIkNpkAcsr2GK2j/OQNPa2GIKoASrBUrXvqQdiFiHH/wXbN4Tg3plQGDYNWM0cRNwUwtOl2uLWHqVNXN3skOw4RLBrSqByOLDaZoMMHuEQQkWokD48Ydl9sPhbw1QXM/rzFb5243471D9WcuFv/x/1CzRWo5JJ59AlAJMYonLLYcLO5V3IPqWdNk5KbT9XYv2KznWR05JdtUvym0cvMt/9YqHXdvtxqYu2wgSuQeTxYXFW/T0zPoKzKawLjaZv1KFQI209L3QKBgQDsGf26FxGolkP4Aq5QdkiFFiu2DvUBhwwflgt1AyVp2qW4/3tuiKZl2HhC8dfS5pl5+3LdAqzkAaFqJ19gAS2WwttBvGndHqWLz6p1fvgXDVhFIuBJ5QZdEUXxydhM1N3zpOWWRAteMQ6wCLqhyRNXGrrnm9udO9obcKDpJI1ukwKBgQC5tUIinlc2KxRkysq8fhblYu9Hp9u7YUiGdBPoPmwVTSTpPJUaIk0o8EmId39rHt5C1bLe4loijw4HTQVZaqMNLKKHjFx5yujUnL/q+NlUIYLuLKBUUMCoe1MlnPcuJFYqYEdBsfWGO1nhmFVjzSjktXQHooSU86jH14Q+otCNVwKBgFjAvHyDx4OUWSCWAWkFzeUZnHznyno0hf4prUzjTeEo7DtK7t9yRvrqEOs5dmQ1g2Qzfc5O/ycG5eK9wkCYsMaHoVxos3MH3jtcaTuZ6zDfN1tl7OJaUbYSlDR8J+9Z5cV9K0D9eziBQIA0B9Rhff+0cKY4FKpaoXbHM/XwY6o5AoGAERKZ3ubhq6gwOsft9YA+CJ6c0uCasdJSwZGgVuSOOTMbZpncN0faAh59FB+wRh/TXR+aTyVOFglCx+cLy9mi3c4xrvZ3dfbyisFSX367NCHUkKLnpni6DYMw9K9GhiZvCXxKcL60jL+eFsBTcVZmIQiRfzYwrCTualjk3oFHXQcCgYEAhTSpXfRXoYfMfZ9zwpmVSB92tykraW7dxJMV03WtazjcynA18/urRK95/rzssZ3in98WF3uRWobAvv7jO58C99lrhfl5ibW9CukdQ9R3LM5cbPem3Ir/SrhnkkqAapSfMN8CBckSYBKOOe4bkfp/2S3odvRSiWDUcpc1NVxJpvg=\r",
+              "-----END PRIVATE KEY-----`;\r",
+              "\r",
+              "// ---- helpers ----\r",
+              "function readBodyJson() {\r",
+              "  const rawBody = pm.request.body && pm.request.body.raw ? pm.request.body.raw : \"\";\r",
+              "  if (!rawBody) throw new Error(\"Request body is empty\");\r",
+              "  try {\r",
+              "    return JSON.parse(rawBody);\r",
+              "  } catch (e) {\r",
+              "    throw new Error(\"Request body is not valid JSON: \" + e.message);\r",
+              "  }\r",
+              "}\r",
+              "\r",
+              "function buildRawData(bodyJson) {\r",
+              "    const partnerCode = String(bodyJson.partnerCode || \"\").trim();\r",
+              "    const requestId   = String(bodyJson.requestId || \"\").trim();\r",
+              "    const transId     = String(bodyJson.transId || \"\").trim(); // đổi từ referenceId -> transId\r",
+              "\r",
+              "    if (!partnerCode) throw new Error(\"partnerCode is missing\");\r",
+              "    if (!requestId) throw new Error(\"requestId is missing\");\r",
+              "    if (!transId) throw new Error(\"transId is missing\");\r",
+              "\r",
+              "    return [partnerCode, requestId, transId].join(\"|\");\r",
+              "}\r",
+              "\r",
+              "function signDataRsaSha256ToBase64(data, keyPem) {\r",
+              "  const sig = new pmlib.rs.KJUR.crypto.Signature({ alg: \"SHA256withRSA\" });\r",
+              "  sig.init(keyPem);\r",
+              "\r",
+              "  // jsrsasign returns signature hex\r",
+              "  const signatureHex = sig.signString(data);\r",
+              "\r",
+              "  // convert hex -> base64\r",
+              "  return CryptoJS.enc.Base64.stringify(CryptoJS.enc.Hex.parse(signatureHex));\r",
+              "}\r",
+              "\r",
+              "// ---- main ----\r",
+              "try {\r",
+              "  const bodyJson = readBodyJson();\r",
+              "  const rawData = buildRawData(bodyJson);\r",
+              "\r",
+              "  // debug (optional)\r",
+              "  console.log(\"rawData to sign:\", rawData);\r",
+              "\r",
+              "  const signature = signDataRsaSha256ToBase64(rawData, privateKey);\r",
+              "  console.log(\"signature (base64):\", signature);\r",
+              "\r",
+              "  // put signature into body (Auth API)\r",
+              "  bodyJson.signature = signature;\r",
+              "\r",
+              "  // update request body\r",
+              "  pm.request.body.update(JSON.stringify(bodyJson));\r",
+              "} catch (err) {\r",
+              "  console.error(\"Error in signature generation:\", err.message);\r",
+              "  throw err;\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "id": "9e9da970-874e-4833-a19e-22e3abc9f3dd",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "b2742e78-cccf-4740-a8ed-c6a68d118d2a",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"partnerCode\": \"VLP\",\n  \"requestId\": \"REQ202602270001p\",\n  \"signature\": \"string\",\n  \"transId\": 1000009358\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:5010/partner/payment/v1/cancel",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "partner",
+            "payment",
+            "v1",
+            "cancel"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Callback Copy",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "22108b33-ddb7-4e27-b984-816f9f5b0556",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "c37843b9-a0ee-41af-a570-a21a0540d96e",
+            "exec": [
+              "// Load pmlib (jsrsasign) from global\r",
+              "if (typeof pmlib === \"undefined\") {\r",
+              "  const libCode = pm.globals.get(\"pmlib_code\");\r",
+              "  if (!libCode) {\r",
+              "    throw new Error(\"Missing global `pmlib_code`. Run request 'Lib install' first.\");\r",
+              "  }\r",
+              "  eval(libCode); // defines `pmlib`\r",
+              "}\r",
+              "\r",
+              "const CryptoJS = require(\"crypto-js\");\r",
+              "\r",
+              "// PRIVATE KEY\r",
+              "const privateKey = `-----BEGIN PRIVATE KEY-----\r",
+              "MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCrRfO6gCQ4XbJYAvKanafL63I0yJpWPtpZZ3Xk9WE33CfVarIaXl1HZUc7VC1Hp0LLrMa4+L4BeTf3FcSghQX0myz77+d2YQOc4x1gAcSgLUavJZVK9OecQTk6ZrVyPj9hyn8oPbnmLQjZRxAW7GtN4cve37SD6m8riD13aX8dFSv+55yrvMYhLew1VbSQgiYOSvEEO5mMX3uCkA7Y2+at1+EbLKqxA4MiSIaVJk0GkQnxpzHyUZ4lpKsDAFABIBHqSpzpuqHHNZowkmq0hQVpD3Wu4Q05QEyBTb0ACy2wjxd/M9nO3Ra/O5BeS8JUH0wajv6y8DL2Fowv3tovZ4r1AgMBAAECggEAGJQwVvpeuEwR9PlvUWsAko4WVKbZJzlb4mqri5D/Q6HvgXwPVSNnpYBOSaBZ4yeIuWvxFMh1lAaOVoIkNpkAcsr2GK2j/OQNPa2GIKoASrBUrXvqQdiFiHH/wXbN4Tg3plQGDYNWM0cRNwUwtOl2uLWHqVNXN3skOw4RLBrSqByOLDaZoMMHuEQQkWokD48Ydl9sPhbw1QXM/rzFb5243471D9WcuFv/x/1CzRWo5JJ59AlAJMYonLLYcLO5V3IPqWdNk5KbT9XYv2KznWR05JdtUvym0cvMt/9YqHXdvtxqYu2wgSuQeTxYXFW/T0zPoKzKawLjaZv1KFQI209L3QKBgQDsGf26FxGolkP4Aq5QdkiFFiu2DvUBhwwflgt1AyVp2qW4/3tuiKZl2HhC8dfS5pl5+3LdAqzkAaFqJ19gAS2WwttBvGndHqWLz6p1fvgXDVhFIuBJ5QZdEUXxydhM1N3zpOWWRAteMQ6wCLqhyRNXGrrnm9udO9obcKDpJI1ukwKBgQC5tUIinlc2KxRkysq8fhblYu9Hp9u7YUiGdBPoPmwVTSTpPJUaIk0o8EmId39rHt5C1bLe4loijw4HTQVZaqMNLKKHjFx5yujUnL/q+NlUIYLuLKBUUMCoe1MlnPcuJFYqYEdBsfWGO1nhmFVjzSjktXQHooSU86jH14Q+otCNVwKBgFjAvHyDx4OUWSCWAWkFzeUZnHznyno0hf4prUzjTeEo7DtK7t9yRvrqEOs5dmQ1g2Qzfc5O/ycG5eK9wkCYsMaHoVxos3MH3jtcaTuZ6zDfN1tl7OJaUbYSlDR8J+9Z5cV9K0D9eziBQIA0B9Rhff+0cKY4FKpaoXbHM/XwY6o5AoGAERKZ3ubhq6gwOsft9YA+CJ6c0uCasdJSwZGgVuSOOTMbZpncN0faAh59FB+wRh/TXR+aTyVOFglCx+cLy9mi3c4xrvZ3dfbyisFSX367NCHUkKLnpni6DYMw9K9GhiZvCXxKcL60jL+eFsBTcVZmIQiRfzYwrCTualjk3oFHXQcCgYEAhTSpXfRXoYfMfZ9zwpmVSB92tykraW7dxJMV03WtazjcynA18/urRK95/rzssZ3in98WF3uRWobAvv7jO58C99lrhfl5ibW9CukdQ9R3LM5cbPem3Ir/SrhnkkqAapSfMN8CBckSYBKOOe4bkfp/2S3odvRSiWDUcpc1NVxJpvg=\r",
+              "-----END PRIVATE KEY-----`;\r",
+              "\r",
+              "// ---- helpers ----\r",
+              "function readBodyJson() {\r",
+              "  const rawBody = pm.request.body && pm.request.body.raw ? pm.request.body.raw : \"\";\r",
+              "  if (!rawBody) throw new Error(\"Request body is empty\");\r",
+              "  try {\r",
+              "    return JSON.parse(rawBody);\r",
+              "  } catch (e) {\r",
+              "    throw new Error(\"Request body is not valid JSON: \" + e.message);\r",
+              "  }\r",
+              "}\r",
+              "\r",
+              "function buildRawData(bodyJson) {\r",
+              "    const transId = String(bodyJson.transId || \"\").trim();\r",
+              "    const referenceId = String(bodyJson.referenceId || \"\").trim();\r",
+              "\r",
+              "    // amount ép về số nguyên (Long)\r",
+              "    const amount = (bodyJson.amount === undefined || bodyJson.amount === null)\r",
+              "        ? \"\"\r",
+              "        : String(parseInt(bodyJson.amount, 10));\r",
+              "\r",
+              "    // type ép về số nguyên\r",
+              "    const type = (bodyJson.type === undefined || bodyJson.type === null)\r",
+              "        ? \"\"\r",
+              "        : String(parseInt(bodyJson.type, 10));\r",
+              "\r",
+              "    const transDate = String(bodyJson.transDate || \"\").trim();\r",
+              "    const transNote = String(bodyJson.transNote || \"\").trim();\r",
+              "\r",
+              "    if (!transId) throw new Error(\"transId is missing\");\r",
+              "    if (!referenceId) throw new Error(\"referenceId is missing\");\r",
+              "    if (!amount) throw new Error(\"amount is missing\");\r",
+              "    if (!type) throw new Error(\"type is missing\");\r",
+              "    if (!transDate) throw new Error(\"transDate is missing\");\r",
+              "    if (!transNote) throw new Error(\"transNote is missing\");\r",
+              "\r",
+              "    return [transId, referenceId, amount, type, transDate, transNote].join(\"|\");\r",
+              "}\r",
+              "\r",
+              "function signDataRsaSha256ToBase64(data, keyPem) {\r",
+              "  const sig = new pmlib.rs.KJUR.crypto.Signature({ alg: \"SHA256withRSA\" });\r",
+              "  sig.init(keyPem);\r",
+              "\r",
+              "  // jsrsasign returns signature hex\r",
+              "  const signatureHex = sig.signString(data);\r",
+              "\r",
+              "  // convert hex -> base64\r",
+              "  return CryptoJS.enc.Base64.stringify(CryptoJS.enc.Hex.parse(signatureHex));\r",
+              "}\r",
+              "\r",
+              "// ---- main ----\r",
+              "try {\r",
+              "  const bodyJson = readBodyJson();\r",
+              "  const rawData = buildRawData(bodyJson);\r",
+              "\r",
+              "  // debug (optional)\r",
+              "  console.log(\"rawData to sign:\", rawData);\r",
+              "\r",
+              "  const signature = signDataRsaSha256ToBase64(rawData, privateKey);\r",
+              "  console.log(\"signature (base64):\", signature);\r",
+              "\r",
+              "  // put signature into body (Auth API)\r",
+              "  bodyJson.signature = signature;\r",
+              "\r",
+              "  // update request body\r",
+              "  pm.request.body.update(JSON.stringify(bodyJson));\r",
+              "} catch (err) {\r",
+              "  console.error(\"Error in signature generation:\", err.message);\r",
+              "  throw err;\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "ef4e76f8-3397-4a1c-b4da-d8aaa6783760",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "content-type",
+            "value": "application/json",
+            "type": "text",
+            "uuid": "a76600dd-4e34-4a47-8fc5-856d03017da3"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"amount\": 0,\r\n  \"referenceId\": \"KvKtKEjezp4jMl6yJN3tPqIZ1R8DNriH\",\r\n  \"signature\": \"SRO5AqdBDtqnZlS2+kfqPgelv0pK5z8PlYmIjKx5Q2CCwJ1K7FOhN6enT3E2POrFw1bWt68JH9CLCs7cCXSsBlSU4OQz2IpkvFpkfp5BDLOza06GMbjaWMYR8xZ9LH2w08I8jkJVIDKf3kd3Pxc2omWYPC10YyMSQDt7u/6QR1O6e6FjuhDEJ/Oa0epk8/Mb4SK3HqUkFn99vdJagHA9N/VwWE06drXHloqtsIBYegR0SqbeDrTIo4vgFf8r6xzCLfEbJnfpoBMY3VVJLu23uz7f/irME3qjuZuGYMaQbU7kaFgeFMMr0jXb+J2iZwVRxV4/GoZxQvNBMM42MNsl4Q==\",\r\n  \"status\": 0,\r\n  \"transDate\": \"19/03/2026 20:25:01\",\r\n  \"transId\": \"1000010817\",\r\n  \"transNote\": \"payment\",\r\n  \"type\": 6\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://vnp-edi-test.cainiao.com/platform/ppc/pay/v1/callback",
+          "protocol": "http",
+          "host": [
+            "vnp-edi-test",
+            "cainiao",
+            "com"
+          ],
+          "path": [
+            "platform",
+            "ppc",
+            "pay",
+            "v1",
+            "callback"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "f5f87504-cd58-4e3a-8f26-5510d6f8f4a4",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"amount\": 55000,\n    \"isTest\": false,\n    \"referenceId\": \"008f5c36da8a4be18bcdf875f5214d32\",\n    \"signature\": \"U2E4mP8nJnHKEncEstPftf+J4X6VtMPQb21TlhCsw7LZKEh4qxuhiLPc5EbxUEw6kiHuo9ZTMx1Trjd8fumNHlNocen41x1FqJj0tlWj1BL1/O5LocU7zbOYh30cWLOcrJPPyKK6YyWXXoKSmw8j4Xz/Ija025w84eWawM9ObxbVQ66/iH/V+k68GAt5/9bIeXdZtOWQzRLu+CrPWObGvqll/SHK0q0tF/J+m8XlboWIaBiXD7wZYc6AqDd87e5AanFmU6pJQQDh/G7j2kQYCkqyhMqnI8c2RXML39qdWoZXqS7LKjYcKSQLvm/tAExgI1jY5KaIp/cdo+iKQhlPsg==\",\n    \"status\": 0,\n    \"transDate\": \"20/03/2026 11:22:23\",\n    \"transId\": \"1000010934\",\n    \"transNote\": \"VNPOST Logistics Fee\",\n    \"type\": 6\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://vnp-edi-test.cainiao.com/platform/ppc/pay/v1/callback",
+          "protocol": "http",
+          "host": [
+            "vnp-edi-test",
+            "cainiao",
+            "com"
+          ],
+          "path": [
+            "platform",
+            "ppc",
+            "pay",
+            "v1",
+            "callback"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "6a55f0c0-fe0e-4e33-83ef-6ff56fdd2cc7",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"amount\": 1350000,\n    \"referenceId\": \"1fc7144b00264b1cb425991985947807\",\n    \"signature\": \"nNw5xdqTRRAq86YDQ6RhtbLosdOaqBtK8sKtEHWHVAkHsXhBkh/kw78WXpza8HrgFvbyBye6rcjbkgFMyCqM7HxR4pLrg9rhPX8w+K4NhpRvwpVdD9K8UR60r8CbQRutODqt6sBPPwsNaY4Zq1Auf6k+gX2pI1+8V4LYucdx/cW5MHINnOZvwRlwxrUNAkKZjGUtb9bFp1UiWxg5x6H2exdFmIFVkSTQX/gDqPWEwCJ8WG1XmllaYcAOqdXTViJIr5CHb+7gzmjt9BL2kWQ2j1RCmRhyZ/yT0JaEbKtdgV/4Gqp+laIkxF2NJ2xSyZm5pBE6vr6OcpOAgyyc/GY+6g==\",\n    \"status\": 0,\n    \"transDate\": \"20/03/2026 15:37:48\",\n    \"transId\": \"1000010989\",\n    \"transNote\": \"VNPOST Logistics Fee\",\n    \"type\": 6\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://vnp-edi-test.cainiao.com/platform/ppc/pay/v1/callback",
+          "protocol": "http",
+          "host": [
+            "vnp-edi-test",
+            "cainiao",
+            "com"
+          ],
+          "path": [
+            "platform",
+            "ppc",
+            "pay",
+            "v1",
+            "callback"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

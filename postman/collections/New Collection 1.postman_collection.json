@@ -1,0 +1,110 @@
+{
+  "info": {
+    "_postman_id": "6c368b85-e5b2-479a-b407-cc2c644f8fd6",
+    "name": "Shop-Car",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Captcha",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "8887e2f2-d252-44af-98d8-30045c8b5c64",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "id": "383e6e16-fc9e-46c3-aa6a-b5cf1aceee1c",
+            "exec": [
+              "var template = `\r",
+              "<div style=\"text-align: center; padding: 20px; font-family: Arial, sans-serif;\">\r",
+              "    <h2 style=\"color: #333; margin-bottom: 20px;\">Captcha Image</h2>\r",
+              "    <div style=\"display: inline-block; padding: 15px; background-color: #f5f5f5; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);\">\r",
+              "        <img src=\"data:image/png;base64,{{imageData}}\" alt=\"Captcha\" style=\"max-width: 100%; height: auto; border: 2px solid #ddd; border-radius: 4px;\"/>\r",
+              "    </div>\r",
+              "    <p style=\"color: #666; margin-top: 15px; font-size: 14px;\">Status: {{statusCode}} {{statusText}}</p>\r",
+              "</div>\r",
+              "`;\r",
+              "\r",
+              "function constructVisualizerPayload() {\r",
+              "    // Convert binary response to base64\r",
+              "    var base64Image = pm.response.stream.toString('base64');\r",
+              "    \r",
+              "    return {\r",
+              "        imageData: base64Image,\r",
+              "        statusCode: pm.response.code,\r",
+              "        statusText: pm.response.status\r",
+              "    };\r",
+              "}\r",
+              "\r",
+              "pm.visualizer.set(template, constructVisualizerPayload());"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "d4e255b3-1c20-4d08-a6e2-b77ae176deb9",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8080/captcha/v1/create",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "captcha",
+            "v1",
+            "create"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "verify",
+      "id": "d9bbe0ac-e320-4dbe-8eee-e5d2f76a7d17",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "dd65e405-713d-44d0-a206-2ef30c5cf081",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "info": {
+    "_postman_id": "a8137534-a9c5-4048-b7ef-60a78234b3dd",
+    "name": "Kafka",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "New Request",
+      "id": "ceca20aa-e497-4636-8df5-cbc86eec03b6",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    }
+  ]
+}

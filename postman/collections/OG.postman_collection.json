@@ -1,0 +1,101 @@
+{
+  "info": {
+    "_postman_id": "62bcde8d-bdfe-4e2a-bb77-83865f76cf9b",
+    "name": "OG",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "pay",
+      "id": "51df8860-bded-45a6-8305-2bd9287a346e",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "accept-language",
+            "value": "vi,en;q=0.9,en-GB;q=0.8,en-US;q=0.7"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          },
+          {
+            "key": "origin",
+            "value": "https://vnpostpayment-dev.postpay.vn"
+          },
+          {
+            "key": "priority",
+            "value": "u=1, i"
+          },
+          {
+            "key": "referer",
+            "value": "https://vnpostpayment-dev.postpay.vn/"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Microsoft Edge\";v=\"143\", \"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "key": "sec-fetch-dest",
+            "value": "empty"
+          },
+          {
+            "key": "sec-fetch-mode",
+            "value": "cors"
+          },
+          {
+            "key": "sec-fetch-site",
+            "value": "same-site"
+          },
+          {
+            "key": "user-agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"token\":\"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMDAwMDMiLCJpYXQiOjE3NjgwMTMyNzYsInBhcnRuZXJJbmZvIjoie1wicGFydG5lckNvZGVcIjpcIlZMUFwiLFwicGFydG5lckFjY05vXCI6XCIwNjg3MDQxMDIwOTcyXCIsXCJwcm9kdWN0SWRcIjoyMzQsXCJwYXJ0bmVyT2dJZFwiOjEwMDAwMyxcInBvQ29kZVwiOlwiMTgwMDAwXCJ9IiwiZXhwIjoxNzY4MDE0MTc2fQ.Y6ptlR8X50dMHlH8judITZerllXb6tPu3sp2YZxLS0s\",\"type\":\"4\",\"requestId\":\"PPSDK-requestId-phx9q3lg488\",\"amount\":100000,\"description\":\"Thanh toan qua sdk\",\"linkToken\":\"eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIzODAiLCJpYXQiOjE3NjgwMTM1MDksImxldmVsIjoxLCJzZXNzaW9uIjoiOWMwNWY0MmEtNjRlYi00MWU1LThjZjQtODA4MjU5YWExNmE5IiwiZnVsbE5hbWUiOiJOZ3V54buFbiBUaOG7iyBOaOG7iyBUZXN0IiwidXNlcklkIjozODAsIm9yZ0lkIjoxNDYsImV4cCI6MTc2ODAyNDMwOX0.pLFjWGQhTwz2T4RIXme26-fvnql1ZtMzeYDASQwUrz7AEirlxgHX-sIRczqRwmm35k3bKVZVipqP-wwcRu7AQA\",\"srcEwalletNum\":\"555555000162501\",\"desEwalletNum\":\"555555000016505\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:5010/app/v1/payment",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "app",
+            "v1",
+            "payment"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "1808e6a5-11b0-4132-817a-b0e36b91db1a",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    }
+  ]
+}

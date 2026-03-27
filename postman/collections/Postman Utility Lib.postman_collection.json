@@ -1,0 +1,73 @@
+{
+  "info": {
+    "_postman_id": "d89c1488-2c4d-4a9d-a18a-6ed2ec68fba6",
+    "name": "Postman Utility Lib",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Lib install",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "df34ec29-f06e-44c9-b28f-ad71db5a42a0",
+            "exec": [
+              "pm.test(\"Status code should be 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "",
+              "    const code = pm.response.text();   // <-- đúng, lấy raw JS bundle",
+              "    pm.globals.set(\"pmlib_code\", code);",
+              "",
+              "    console.log(\"Saved pmlib_code length:\", code.length);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "b02111f4-f6db-47f9-9410-c21266efdcb9",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "4786e7db-6757-4521-923c-5c890621ca9b",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "https://joolfe.github.io/postman-util-lib/dist/bundle.js",
+          "protocol": "https",
+          "host": [
+            "joolfe",
+            "github",
+            "io"
+          ],
+          "path": [
+            "postman-util-lib",
+            "dist",
+            "bundle.js"
+          ]
+        },
+        "description": "Load the postman-util-lib from github.io and load into postman global variable."
+      },
+      "response": []
+    }
+  ]
+}

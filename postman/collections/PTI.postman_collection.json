@@ -1,0 +1,72 @@
+{
+  "info": {
+    "_postman_id": "abee06a6-1a1d-4843-886e-6a5a33dc7bc0",
+    "name": "PTI",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Kiểm tra hoá đơn tồn",
+      "id": "a30ef10f-f6af-4139-baee-17c7269c66db",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Thanh toán hợp đồng",
+      "id": "a9a07d40-e4fd-46c3-bc70-d52382f14d1a",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Ấn chỉ",
+      "id": "1d4c91ae-78cb-422f-99ca-243f9814b977",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Ấn chỉ thanh toán oto",
+      "id": "83d6862b-979c-4a34-8b13-6a04287c430c",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Ấn chỉ thanh toán xe máy",
+      "id": "96f3fe41-0512-4955-83dd-a50d7f8e99d7",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Ấn chỉ thanh toán con người",
+      "id": "46411c8d-9072-427d-af95-e8b6edb7f38a",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Hủy thanh toán hợp đồng",
+      "id": "9b53d728-46e7-4097-bdeb-55c4c9b7df92",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    }
+  ]
+}

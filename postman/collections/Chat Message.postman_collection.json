@@ -1,0 +1,108 @@
+{
+  "info": {
+    "_postman_id": "719a49de-5c76-4840-85f3-462f919e2649",
+    "name": "Chat Message",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "New Request",
+      "id": "03a04769-efba-46a2-966e-013d697991c4",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "5dfa93e7-a5a9-430c-9b7b-bdcf4f8b10e2",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"displayName\":\"kkk\",\r\n    \"urlAvatar\":\"kkk\",\r\n    \"phoneNumber\":\"123456\",\r\n    \"birthday\":\"2025-10-13\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8080/api/v1/user?userId=10",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "user"
+          ],
+          "query": [
+            {
+              "key": "userId",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "b7ee7c0b-81d5-48f5-b80b-3f7e64965883",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "7ae8e460-c35d-4e4c-89a1-b6061a55bead",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "b3b76bf4-2176-40a4-be39-91dac34ce398",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "6f991aaa-4412-41fd-a351-6ecf4e096860",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "389103a5-d5c4-4d15-9103-4781239665ba",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "1a901b49-d2f1-4f1a-b80c-83101bcf01f6",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    }
+  ]
+}

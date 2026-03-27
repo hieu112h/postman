@@ -1,0 +1,83 @@
+{
+  "info": {
+    "_postman_id": "d3262a7d-7981-42d1-91e9-061d7587f114",
+    "name": "LPB",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "localhost:6201/bank/v1/190/submit-data",
+      "id": "0f5b91ba-055c-4159-b2cb-a3c035a57858",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "staffId",
+            "value": "16979",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"productId\":\"200\",\r\n    \"accNo\":\"123\",\r\n    \"accName\":\"abc\",\r\n    \"accIddNo\":\"abc\",\r\n    \"withdrawAmount\":123,\r\n    \"transType\":1\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:6201/bank/v1/190/submit-data",
+          "host": [
+            "localhost"
+          ],
+          "port": "6201",
+          "path": [
+            "bank",
+            "v1",
+            "190",
+            "submit-data"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "localhost:6201/bank/v1/190/otp",
+      "id": "701cc83b-2bdd-4a7c-9b5c-f870cc8fc7b7",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "staffId",
+            "value": "16955",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"orderBaseId\":\"100021633\",\r\n    \"otp\":\"qưrrrrr\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:6201/bank/v1/190/otp",
+          "host": [
+            "localhost"
+          ],
+          "port": "6201",
+          "path": [
+            "bank",
+            "v1",
+            "190",
+            "otp"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

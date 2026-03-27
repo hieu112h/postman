@@ -1,0 +1,58 @@
+{
+  "info": {
+    "_postman_id": "9fc63e91-8184-4a57-a238-515674480d06",
+    "name": "Sự vụ",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Search",
+      "id": "ac00fb97-84c1-4799-9097-b109b9928c07",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "staffId",
+            "value": "111",
+            "type": "text",
+            "uuid": "5294e7ab-6f3e-47e6-96f1-be1fa37df8f6"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"searchIncidentSdi\": {\r\n        \"id\": \"\",\r\n        \"requestId\": \"\",\r\n        \"transId\": \"\",\r\n        \"accountDes\": \"\",\r\n        \"type\": \"\",\r\n        \"state\": \"\",\r\n        \"fromDate\": \"22/03/2026\",\r\n        \"toDate\": \"25/03/2026\"\r\n    },\r\n    \"pageInfo\": {\r\n        \"currentPage\": 1,\r\n        \"pageSize\": 15\r\n    }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:5030/incident/v1/search",
+          "host": [
+            "localhost"
+          ],
+          "port": "5030",
+          "path": [
+            "incident",
+            "v1",
+            "search"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Details",
+      "id": "d4e39829-a8fc-4daa-9bcb-f779e8bfc712",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    }
+  ]
+}

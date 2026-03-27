@@ -1,0 +1,27 @@
+{
+  "info": {
+    "_postman_id": "0ddd5e74-7804-40a8-9d63-138c2643b2ea",
+    "name": "PVCB Đối soát",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "New Request",
+      "id": "c4059e22-53a0-42ba-90eb-215538883cbe",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "edb46f64-5eb2-448f-9f78-10bc13a6cf94",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    }
+  ]
+}

@@ -1,0 +1,620 @@
+{
+  "info": {
+    "_postman_id": "2904249a-878c-4d04-89cc-89f8c51a773b",
+    "name": "VDN",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Lấy captcha",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "49b7f838-4eaa-4d30-aab8-2cf5dbd2534d",
+            "exec": [
+              "// Visualization script to display captcha image\r",
+              "var template = `\r",
+              "<div style=\"text-align: center; padding: 20px; font-family: Arial, sans-serif;\">\r",
+              "    <h2 style=\"color: #333; margin-bottom: 20px;\">Captcha Image</h2>\r",
+              "    <div style=\"display: inline-block; padding: 15px; background-color: #f5f5f5; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);\">\r",
+              "        <img src=\"data:image/png;base64,{{imageData}}\" alt=\"Captcha\" style=\"max-width: 100%; height: auto; border: 2px solid #ddd; border-radius: 4px;\"/>\r",
+              "    </div>\r",
+              "    <p style=\"color: #666; margin-top: 15px; font-size: 14px;\">Status: {{statusCode}} {{statusText}}</p>\r",
+              "</div>\r",
+              "`;\r",
+              "\r",
+              "function constructVisualizerPayload() {\r",
+              "    // Convert binary response to base64\r",
+              "    var base64Image = pm.response.stream.toString('base64');\r",
+              "    \r",
+              "    return {\r",
+              "        imageData: base64Image,\r",
+              "        statusCode: pm.response.code,\r",
+              "        statusText: pm.response.status\r",
+              "    };\r",
+              "}\r",
+              "\r",
+              "pm.visualizer.set(template, constructVisualizerPayload());"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "b71e935a-f556-4959-89fc-a03c7c2f61c5",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "localhost:7071/sdk/business-wallet/v1/captcha",
+          "host": [
+            "localhost"
+          ],
+          "port": "7071",
+          "path": [
+            "sdk",
+            "business-wallet",
+            "v1",
+            "captcha"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login",
+      "id": "40e1116c-0265-40c0-882f-d046923548c1",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"username\":\"4101431151_ktv\",\r\n    \"password\": \"ab46693760485917d3ae6ab038c73dc14ab2af47ca44ae2a2e395edf33eddce8\",\r\n    \"captchaCode\": \"183952\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:7071/sdk/business-wallet/v1/login",
+          "host": [
+            "localhost"
+          ],
+          "port": "7071",
+          "path": [
+            "sdk",
+            "business-wallet",
+            "v1",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Lấy danh sách account-src",
+      "id": "84118799-9a92-4971-9872-e4a8fdb7460e",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIzODAiLCJpYXQiOjE3NjYzNjg4OTYsImxldmVsIjoxLCJzZXNzaW9uIjoiOGQ3NDMwOTQtYjg4OC00NGMzLWJlMDAtYjQ1Y2VkOWQzYTNjIiwiZnVsbE5hbWUiOiJOZ3V54buFbiBUaOG7iyBOaOG7iyBUZXN0IiwidXNlcklkIjozODAsIm9yZ0lkIjoxNDYsImV4cCI6MTc2NjM3OTY5Nn0.uGpZJGlVqCIaiedopZ5zaOivokZzL1_VkcpCVAjgiwaXDt-Q6aDcJKR34Rnqko4OSHy_iDs6KEl2QE9W7wLVcQ",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "localhost:7071/sdk/business-wallet/v1/accounts",
+          "host": [
+            "localhost"
+          ],
+          "port": "7071",
+          "path": [
+            "sdk",
+            "business-wallet",
+            "v1",
+            "accounts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Lấy thông tin account-des",
+      "id": "c2ce3d79-494c-4e90-a6dc-a177a9d8bd4a",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIzODAiLCJpYXQiOjE3NjYzNjg4OTYsImxldmVsIjoxLCJzZXNzaW9uIjoiOGQ3NDMwOTQtYjg4OC00NGMzLWJlMDAtYjQ1Y2VkOWQzYTNjIiwiZnVsbE5hbWUiOiJOZ3V54buFbiBUaOG7iyBOaOG7iyBUZXN0IiwidXNlcklkIjozODAsIm9yZ0lkIjoxNDYsImV4cCI6MTc2NjM3OTY5Nn0.uGpZJGlVqCIaiedopZ5zaOivokZzL1_VkcpCVAjgiwaXDt-Q6aDcJKR34Rnqko4OSHy_iDs6KEl2QE9W7wLVcQ",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"number\": \"555555000162502\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:7071/sdk/business-wallet/v1/account-des",
+          "host": [
+            "localhost"
+          ],
+          "port": "7071",
+          "path": [
+            "sdk",
+            "business-wallet",
+            "v1",
+            "account-des"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Tạo yêu cầu Copy",
+      "id": "0836f0f3-4005-4db3-9263-dfbf52d31661",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIzODAiLCJpYXQiOjE3NjYzNjg4OTYsImxldmVsIjoxLCJzZXNzaW9uIjoiOGQ3NDMwOTQtYjg4OC00NGMzLWJlMDAtYjQ1Y2VkOWQzYTNjIiwiZnVsbE5hbWUiOiJOZ3V54buFbiBUaOG7iyBOaOG7iyBUZXN0IiwidXNlcklkIjozODAsIm9yZ0lkIjoxNDYsImV4cCI6MTc2NjM3OTY5Nn0.uGpZJGlVqCIaiedopZ5zaOivokZzL1_VkcpCVAjgiwaXDt-Q6aDcJKR34Rnqko4OSHy_iDs6KEl2QE9W7wLVcQ",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"srcAccountId\": \"360\",\r\n   \"desAccountId\": \"361\",\r\n  \"nameDesWallet\": \"Nguyen Van A\",\r\n  \"transAmount\": 11110,\r\n  \"note\": \"Chuyen tien thanh toan don hang\",\r\n  \"password\":\"ab46693760485917d3ae6ab038c73dc14ab2af47ca44ae2a2e395edf33eddce8\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:7071/sdk/business-wallet/v1/confirm",
+          "host": [
+            "localhost"
+          ],
+          "port": "7071",
+          "path": [
+            "sdk",
+            "business-wallet",
+            "v1",
+            "confirm"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Duyệt yêu cầu",
+      "id": "41e82d38-4f36-4275-b837-131d80af1f12",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "accept-language",
+            "value": "vi,en;q=0.9,en-GB;q=0.8,en-US;q=0.7"
+          },
+          {
+            "key": "authorization",
+            "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIzODEiLCJpYXQiOjE3NjYzNjkxNTAsImxldmVsIjoyLCJzZXNzaW9uIjoiNGVlODRkYmUtNTM1Yi00Mjg5LWIwZDEtOTRiM2ExODRhMGNlIiwiZnVsbE5hbWUiOiJITyBIVVkgQ1VPTkciLCJ1c2VySWQiOjM4MSwib3JnSWQiOjE0NiwiZXhwIjoxNzY2Mzc5OTUwfQ.zzh_0oBOXziBS3iXPReRo8wqA-12rOyazyI3_nhA1bpvbjjkkVDN06IMlvd4PQSYHCjrpWfSC3AK2i-9xVQGQw"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          },
+          {
+            "key": "origin",
+            "value": "https://merchant-dev.postpay.vn"
+          },
+          {
+            "key": "priority",
+            "value": "u=1, i"
+          },
+          {
+            "key": "referer",
+            "value": "https://merchant-dev.postpay.vn/"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Microsoft Edge\";v=\"143\", \"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "key": "sec-fetch-dest",
+            "value": "empty"
+          },
+          {
+            "key": "sec-fetch-mode",
+            "value": "cors"
+          },
+          {
+            "key": "sec-fetch-site",
+            "value": "same-site"
+          },
+          {
+            "key": "user-agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id\":3317,\"action\":5,\"reason\":\"\",\"password\":\"ab46693760485917d3ae6ab038c73dc14ab2af47ca44ae2a2e395edf33eddce8\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:7052/account/transfer/internal/v1/change",
+          "host": [
+            "localhost"
+          ],
+          "port": "7052",
+          "path": [
+            "account",
+            "transfer",
+            "internal",
+            "v1",
+            "change"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Nhập OTP",
+      "id": "27d9d181-513e-40c8-a201-3b51caae215f",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "accept-language",
+            "value": "vi,en;q=0.9,en-GB;q=0.8,en-US;q=0.7"
+          },
+          {
+            "key": "authorization",
+            "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIzODEiLCJpYXQiOjE3NjYzNjkxNTAsImxldmVsIjoyLCJzZXNzaW9uIjoiNGVlODRkYmUtNTM1Yi00Mjg5LWIwZDEtOTRiM2ExODRhMGNlIiwiZnVsbE5hbWUiOiJITyBIVVkgQ1VPTkciLCJ1c2VySWQiOjM4MSwib3JnSWQiOjE0NiwiZXhwIjoxNzY2Mzc5OTUwfQ.zzh_0oBOXziBS3iXPReRo8wqA-12rOyazyI3_nhA1bpvbjjkkVDN06IMlvd4PQSYHCjrpWfSC3AK2i-9xVQGQw"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          },
+          {
+            "key": "origin",
+            "value": "https://merchant-dev.postpay.vn"
+          },
+          {
+            "key": "priority",
+            "value": "u=1, i"
+          },
+          {
+            "key": "referer",
+            "value": "https://merchant-dev.postpay.vn/"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Microsoft Edge\";v=\"143\", \"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "key": "sec-fetch-dest",
+            "value": "empty"
+          },
+          {
+            "key": "sec-fetch-mode",
+            "value": "cors"
+          },
+          {
+            "key": "sec-fetch-site",
+            "value": "same-site"
+          },
+          {
+            "key": "user-agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id\":3317,\"action\":5,\"reason\":\"\",\"password\":\"ab46693760485917d3ae6ab038c73dc14ab2af47ca44ae2a2e395edf33eddce8\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:7052/account/transfer/internal/v1/change",
+          "host": [
+            "localhost"
+          ],
+          "port": "7052",
+          "path": [
+            "account",
+            "transfer",
+            "internal",
+            "v1",
+            "change"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Detail",
+      "id": "ba14d18b-6dcc-4263-bccc-38ae760979a1",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "accept",
+            "value": "application/json, text/plain, */*"
+          },
+          {
+            "key": "accept-language",
+            "value": "vi,en;q=0.9,en-GB;q=0.8,en-US;q=0.7"
+          },
+          {
+            "key": "authorization",
+            "value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICItbUoxSlhjRWNrQnNsLVUyc1lkUnFvTzFVOGFObWtQeXY5MHNNVFo4MWwwIn0.eyJleHAiOjE3NjY1NzU2NzYsImlhdCI6MTc2NjU0NjkxMiwianRpIjoiOGE5YTNkYmMtNzEwMy00NzMwLWI2YmQtODA1MzUzOWYyNjliIiwiaXNzIjoiaHR0cDovLzE3Mi4xOC4zMC44Njo4MDIwL2F1dGgvcmVhbG1zL1ZOUE9TVCIsImF1ZCI6ImFjY291bnQiLCJzdWIiOiJhNjU2ZTUxMi0yZGMzLTRlMDAtYWFjNS1iNzhkMjIwMjVjNDAiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJQUF9TREsiLCJzZXNzaW9uX3N0YXRlIjoiZGIzNzBhZjMtMzg5Yy00NTU2LTkyN2YtN2JiNTcxZmY2OWE2IiwiYWNyIjoiMSIsInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJRVF9EVCIsIlRDVF9RVCIsIkFkbWluaXN0cmF0b3IiLCJCRFRfUVQiLCJkZWZhdWx0LXJvbGVzLXZucG9zdCIsIlZOUF9TVVBQT1JUXzAwMSIsIkJESF9RVCJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoicHJvZmlsZSBlbWFpbCIsInNpZCI6ImRiMzcwYWYzLTM4OWMtNDU1Ni05MjdmLTdiYjU3MWZmNjlhNiIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwibmFtZSI6IsSQ4bq3bmcgVGjhu4sgVGh1IEjhurFuZyIsInByZWZlcnJlZF91c2VybmFtZSI6InRjdF9oYW5nZHR0IiwiZ2l2ZW5fbmFtZSI6IsSQ4bq3bmcgVGjhu4sgVGh1IEjhurFuZyIsImVtYWlsIjoiaGFuZ2R0dEB2bnBvc3Qudm4iLCJzdGFmZklkIjoxMDYwfQ.rf4tb-Ntgi-GV9sr-vNVjDsP3MGAnJa5tNtFdRTTlZid1zbdVtAOTsa8LxJeqqawQg5j6Hz33G3GANXJJB-Wiu89x5fojy-u3Uaf6LboHyWLLQX9Nezmsbj2CnpWIF400A-9edB1n3g7uGyFBMjo1MDRnnZCeaMrik-2R9NTUEOXCtJjdFT0F-aW2DOlJPd9qDuJILqzcnpAcBuEIm0lcKQz1WoN9S5nqKjxmqiMPae6Ne5RxHBGjiPEKf7k5HU151yTRx3RjbdiRAIvPeX0Y95ZRcFuN230R-HJkJgk-ROY-ykvhTNcXm7B2HIPLVR8uAkRRVaqcVGgM9L2pBI1dw"
+          },
+          {
+            "key": "origin",
+            "value": "https://qtbdvn-dev.postpay.vn"
+          },
+          {
+            "key": "priority",
+            "value": "u=1, i"
+          },
+          {
+            "key": "referer",
+            "value": "https://qtbdvn-dev.postpay.vn/"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Microsoft Edge\";v=\"143\", \"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "key": "sec-fetch-dest",
+            "value": "empty"
+          },
+          {
+            "key": "sec-fetch-mode",
+            "value": "cors"
+          },
+          {
+            "key": "sec-fetch-site",
+            "value": "same-site"
+          },
+          {
+            "key": "user-agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0"
+          },
+          {
+            "key": "staffId",
+            "value": "123",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "localhost:5010/web/trans/v1/get-detail?id=1000008299",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "web",
+            "trans",
+            "v1",
+            "get-detail"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "1000008299"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Change",
+      "id": "545e9955-3ea6-46f6-94ab-148e9b27a82c",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "verify OTP",
+      "id": "f3dca568-07fb-4b07-b9c6-5c02547d7431",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "accept-language",
+            "value": "vi,en;q=0.9,en-GB;q=0.8,en-US;q=0.7"
+          },
+          {
+            "key": "access-control-request-headers",
+            "value": "authorization,content-type"
+          },
+          {
+            "key": "access-control-request-method",
+            "value": "POST"
+          },
+          {
+            "key": "origin",
+            "value": "https://merchant-dev.postpay.vn"
+          },
+          {
+            "key": "priority",
+            "value": "u=1, i"
+          },
+          {
+            "key": "referer",
+            "value": "https://merchant-dev.postpay.vn/"
+          },
+          {
+            "key": "sec-fetch-dest",
+            "value": "empty"
+          },
+          {
+            "key": "sec-fetch-mode",
+            "value": "cors"
+          },
+          {
+            "key": "sec-fetch-site",
+            "value": "same-site"
+          },
+          {
+            "key": "user-agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36 Edg/144.0.0.0"
+          }
+        ],
+        "url": {
+          "raw": "https://api-merchant-dev.postpay.vn/ew-web/account/transfer/internal/v1/verify-otp",
+          "protocol": "https",
+          "host": [
+            "api-merchant-dev",
+            "postpay",
+            "vn"
+          ],
+          "path": [
+            "ew-web",
+            "account",
+            "transfer",
+            "internal",
+            "v1",
+            "verify-otp"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "vi",
+      "id": "2917d2fc-ed4d-4802-8c58-0d0c3cedd2df",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "b1eb7211-2102-47d1-81a2-39a6ec670566",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Tạo yêu cầu Copy Copy",
+      "id": "a474396f-7449-4e24-a55e-a1717af2b311",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIzODAiLCJpYXQiOjE3NjYzNjg4OTYsImxldmVsIjoxLCJzZXNzaW9uIjoiOGQ3NDMwOTQtYjg4OC00NGMzLWJlMDAtYjQ1Y2VkOWQzYTNjIiwiZnVsbE5hbWUiOiJOZ3V54buFbiBUaOG7iyBOaOG7iyBUZXN0IiwidXNlcklkIjozODAsIm9yZ0lkIjoxNDYsImV4cCI6MTc2NjM3OTY5Nn0.uGpZJGlVqCIaiedopZ5zaOivokZzL1_VkcpCVAjgiwaXDt-Q6aDcJKR34Rnqko4OSHy_iDs6KEl2QE9W7wLVcQ",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"srcAccountId\": \"360\",\r\n   \"desAccountId\": \"361\",\r\n  \"nameDesWallet\": \"Nguyen Van A\",\r\n  \"transAmount\": 11110,\r\n  \"note\": \"Chuyen tien thanh toan don hang\",\r\n  \"password\":\"ab46693760485917d3ae6ab038c73dc14ab2af47ca44ae2a2e395edf33eddce8\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:7071/sdk/business-wallet/v1/confirm",
+          "host": [
+            "localhost"
+          ],
+          "port": "7071",
+          "path": [
+            "sdk",
+            "business-wallet",
+            "v1",
+            "confirm"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "8d869113-3056-4c4e-8152-246d76fbf695",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    }
+  ]
+}

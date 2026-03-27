@@ -1,0 +1,322 @@
+{
+  "info": {
+    "_postman_id": "a80bfe65-de86-4dc5-81fa-7e47e0356991",
+    "name": "SDK integration",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Get Captcha Copy",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "58fad685-5d22-43ed-a5de-fee619433095",
+            "exec": [
+              "// Visualization script to display captcha image\r",
+              "var template = `\r",
+              "<div style=\"text-align: center; padding: 20px; font-family: Arial, sans-serif;\">\r",
+              "    <h2 style=\"color: #333; margin-bottom: 20px;\">Captcha Image</h2>\r",
+              "    <div style=\"display: inline-block; padding: 15px; background-color: #f5f5f5; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);\">\r",
+              "        <img src=\"data:image/png;base64,{{imageData}}\" alt=\"Captcha\" style=\"max-width: 100%; height: auto; border: 2px solid #ddd; border-radius: 4px;\"/>\r",
+              "    </div>\r",
+              "    <p style=\"color: #666; margin-top: 15px; font-size: 14px;\">Status: {{statusCode}} {{statusText}}</p>\r",
+              "</div>\r",
+              "`;\r",
+              "\r",
+              "function constructVisualizerPayload() {\r",
+              "    // Convert binary response to base64\r",
+              "    var base64Image = pm.response.stream.toString('base64');\r",
+              "    \r",
+              "    return {\r",
+              "        imageData: base64Image,\r",
+              "        statusCode: pm.response.code,\r",
+              "        statusText: pm.response.status\r",
+              "    };\r",
+              "}\r",
+              "\r",
+              "pm.visualizer.set(template, constructVisualizerPayload());"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "f4dc1e2f-3a27-4570-b0de-78c1289bfde4",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "f34df897-06fc-4182-8522-a695ed01931c",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"token\": \"{{sdk_token}}\",\n  \"type\": 4\n}"
+        },
+        "url": {
+          "raw": "localhost:5010/app/v1/captcha",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "app",
+            "v1",
+            "captcha"
+          ]
+        },
+        "description": "Get captcha image for VDN login"
+      },
+      "response": []
+    },
+    {
+      "name": "2. Login VDN Copy",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "if (jsonData.body && jsonData.body.linkToken) {",
+              "    pm.environment.set(\"vdn_link_token\", jsonData.body.linkToken);",
+              "    console.log(\"VDN Link Token saved: \" + jsonData.body.linkToken);",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "id": "9fcaddc4-1ebd-4d53-a47e-f485017171fb"
+          }
+        }
+      ],
+      "id": "bc02c390-3c57-4e69-b105-0a0313972c18",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"token\": \"{{sdk_token}}\",\n  \"type\": 4,\n  \"username\": \"4101431151_ktv\",\n  \"password\": \"ab46693760485917d3ae6ab038c73dc14ab2af47ca44ae2a2e395edf33eddce8\",\n  \"captchaCode\": \"560097\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/app/v1/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "app",
+            "v1",
+            "login"
+          ]
+        },
+        "description": "Login to VDN and get linkToken"
+      },
+      "response": []
+    },
+    {
+      "name": "3. Get Source Accounts Copy",
+      "id": "c87e3caf-1b83-4a88-b63c-2de876823d09",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"token\": \"{{sdk_token}}\",\n  \"type\": 4,\n  \"linkToken\": \"{{vdn_link_token}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/app/v1/src-ewallets",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "app",
+            "v1",
+            "src-ewallets"
+          ]
+        },
+        "description": "Get list of source VDN accounts"
+      },
+      "response": []
+    },
+    {
+      "name": "4. Get Destination Ew Copy",
+      "id": "4280b5d3-a2fc-427d-aec2-2fa203b33d99",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"token\": \"{{sdk_token}}\",\n  \"type\": 4,\n  \"linkToken\": \"{{vdn_link_token}}\",\n  \"accountNumber\": \"555555000162501\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/app/v1/des-ewallet",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "app",
+            "v1",
+            "des-ewallet"
+          ]
+        },
+        "description": "Get destination account information"
+      },
+      "response": []
+    },
+    {
+      "name": "5. Valid Payment Copy",
+      "id": "5a2d2a98-7062-41c0-aab8-ba4eb81997d3",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"token\": \"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMDAwMDMiLCJpYXQiOjE3NzM2MzQ1MDAsInBhcnRuZXJJbmZvIjoie1wicGFydG5lckNvZGVcIjpcIlZMUFwiLFwicGFydG5lckFjY05vXCI6XCIwNjg3MDQxMDIwOTcyXCIsXCJwcm9kdWN0SWRcIjoyMzQsXCJwYXJ0bmVyT2dJZFwiOjEwMDAwMyxcInBvQ29kZVwiOlwiMTgwMDAwXCJ9IiwiZXhwIjoxNzczNjM1NDAwfQ.55pFa9pnMO2tqtbAuXurDQ8dkMWwTbAemYr3706cS-0\",\n   \"requestId\": \"REQ_{{$timestamp}}\",\n  \"type\": 3,\n  \"linkToken\": \"eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIzODAiLCJpYXQiOjE3Njg5ODcyNzQsImxldmVsIjoxLCJzZXNzaW9uIjoiYTI5MjA0YjgtYWZkOC00NWI3LWFmZGItYzBkMmZmNTQxNzFjIiwiZnVsbE5hbWUiOiJOZ3V54buFbiBUaOG7iyBOaOG7iyBUZXN0IiwidXNlcklkIjozODAsIm9yZ0lkIjoxNDYsImV4cCI6MTc2ODk5ODA3NH0.xTr7rbi2svn50HL-Fzgiazyh3zgD0c3NTXl95gqxtswn1d-NYSaM4uCc3tn0zrIH57fmCGX1_cOabNwicXvtGQ\",\n  \"srcEwalletNum\": \"555555000162501\",\n  \"desEwalletNum\": \"555555000162502\",\n  \"amount\": 1000,\n  \"note\": \"Test payment\"\n}"
+        },
+        "url": {
+          "raw": "localhost:5010/app/v1/payment",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "app",
+            "v1",
+            "payment"
+          ]
+        },
+        "description": "Validate payment information"
+      },
+      "response": []
+    },
+    {
+      "name": "6. Payment Confirm Copy",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "5e5d8271-60e3-41d1-9f8c-254e3d945b41",
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "if (jsonData.body && jsonData.body.transId) {",
+              "    pm.environment.set(\"transaction_id\", jsonData.body.transId);",
+              "    console.log(\"Transaction ID saved: \" + jsonData.body.transId);",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "30b2c073-dd80-4e05-a25c-c1fd415e60b9",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "194b9ec0-e65f-4c35-b82d-2b5a84322009",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"transId\": \"1000008781\",\n  \"token\": \"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMDAwMDMiLCJpYXQiOjE3Njg5ODcyMzUsInBhcnRuZXJJbmZvIjoie1wicGFydG5lckNvZGVcIjpcIlZMUFwiLFwicGFydG5lckFjY05vXCI6XCIwNjg3MDQxMDIwOTcyXCIsXCJwcm9kdWN0SWRcIjoyMzQsXCJwYXJ0bmVyT2dJZFwiOjEwMDAwMyxcInBvQ29kZVwiOlwiMTgwMDAwXCJ9IiwiZXhwIjoxNzY4OTg4MTM1fQ.ptP2dXLz_AoW4ZyKYAtLByIDx1L4Zb8xwZlpuFQN9m0\",\n  \"linkToken\": \"eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIzODAiLCJpYXQiOjE3Njg5ODcyNzQsImxldmVsIjoxLCJzZXNzaW9uIjoiYTI5MjA0YjgtYWZkOC00NWI3LWFmZGItYzBkMmZmNTQxNzFjIiwiZnVsbE5hbWUiOiJOZ3V54buFbiBUaOG7iyBOaOG7iyBUZXN0IiwidXNlcklkIjozODAsIm9yZ0lkIjoxNDYsImV4cCI6MTc2ODk5ODA3NH0.xTr7rbi2svn50HL-Fzgiazyh3zgD0c3NTXl95gqxtswn1d-NYSaM4uCc3tn0zrIH57fmCGX1_cOabNwicXvtGQ\",\n  \"password\": \"ab46693760485917d3ae6ab038c73dc14ab2af47ca44ae2a2e395edf33eddce8\"\n}"
+        },
+        "url": {
+          "raw": "localhost:5010/app/payment/v1/verify",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "app",
+            "payment",
+            "v1",
+            "verify"
+          ]
+        },
+        "description": "Execute VDN payment (confirm and create transaction)"
+      },
+      "response": []
+    },
+    {
+      "name": "7. Check Transaction Status Copy",
+      "id": "4eb6787f-721a-4ca4-9987-f5f3feb0ac7b",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"token\": \"{{sdk_token}}\",\n  \"orderTransId\": 1000008299\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/app/v1/check-status",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "app",
+            "v1",
+            "check-status"
+          ]
+        },
+        "description": "Check transaction status"
+      },
+      "response": []
+    }
+  ]
+}

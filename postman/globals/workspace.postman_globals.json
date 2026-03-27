@@ -1,0 +1,16 @@
+{
+  "id": "d2ffdd5c-93f5-4c7a-afff-7d28431022d7",
+  "name": "Globals",
+  "values": [
+    {
+      "key": "pmlib_code",
+      "value": "",
+      "enabled": true,
+      "type": "any",
+      "description": ""
+    }
+  ],
+  "_postman_variable_scope": "globals",
+  "_postman_exported_at": "2026-02-26T07:17:59.930Z",
+  "_postman_exported_using": "Postman/11.0.0"
+}

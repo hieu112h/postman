@@ -1,0 +1,1312 @@
+{
+  "info": {
+    "_postman_id": "c7fdc6c4-65b7-4c44-b487-5b34c53a5139",
+    "name": "Loyalty",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Lấy thông tin token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "61d107a9-266e-4995-9cb8-f38884c07b4d",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "b4889818-c192-4396-8687-cb185b61bc41",
+            "exec": [
+              "if (typeof pmlib === \"undefined\") {\r",
+              "    const libCode = pm.globals.get(\"pmlib_code\");\r",
+              "    if (!libCode) {\r",
+              "        throw new Error(\"Missing global `pmlib_code`. Run request 'Lib install' first.\");\r",
+              "    }\r",
+              "    eval(libCode); // defines `pmlib` (and other helpers) in sandbox\r",
+              "    console.log(\"pmlib loaded:\", typeof pmlib);\r",
+              "}\r",
+              "\r",
+              "// Pre-request Script trong Postman\r",
+              "\r",
+              "const CryptoJS = require(\"crypto-js\");\r",
+              "\r",
+              "const privateKey = `-----BEGIN PRIVATE KEY-----\r",
+              "MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDVosS84zufweB5\r",
+              "CWCDPpNPm0r+Nf+aQMv1VKOXKSfzhHujd48CVsRVaQtEZtCbTVLyqOLbmI1vHkAN\r",
+              "epJSmimcaXBlkyLmzehIpL7qOjOCDCl4zrBR9nwQaQnuh5duc4acZ59QK8oMV4MT\r",
+              "bBOsu0O+PUOMGhEKBONOs1RDZyOB3i9+VS8NtG7fZaimLI3S12YVnDOlZgmXr3fA\r",
+              "poPuhhSGMNm6NcylmM9I18xn6kYAoKZcJXj/mqRl7jcqNOCRP2IAvINrcefQHS8B\r",
+              "XvBwLuIFYvHS7/OLANtYMpNNg/PfnuBVsyULWIN1mXWl07fuBB7S7/jWthRzxe9W\r",
+              "uwG81y9rAgMBAAECggEADLklOWo/fOi/7l8NS4br1A2Xt+MazKK34u3X0YlaDHbW\r",
+              "VdDcu5/T3cUkFPGz0jcwZ1/nWHrrgkCNdQZyddvuxxanSU1fHA4LgipzOlTqbpmi\r",
+              "oKpcNho70k7HKiV5WQXyI7Ku+mHZP/nreW0lRAZh5vZHS+FDix+DM1ObAzak/Tdu\r",
+              "RVsYQN8v7YPdnPrj2wIitCtvDdkm40AQl9tuat6OTqEzDyzDahNINHMrnmBx4ATh\r",
+              "CsoRG0HYbZY8hzrV5uwPhzTb/niAT6tPQIJX4NasUTVcBIPc1F2Xzr6DsbLRtcqG\r",
+              "tDrjObONaGfwGdh58oUqXPOm+zG82pGo1e26LPXODQKBgQD/CpN7khF4sx6zdaP2\r",
+              "FiWVRRgn2AN/C00xsGgyNCswYz/hQoTijZlyJSxPiEyUI2MaykkyTZlsHHWbexj6\r",
+              "VhJGcKdSpTgRyvGj+qlBsN2lJPKqitdbbsmifACE/OY3f5d9w/3VzAYvKy0tBRPc\r",
+              "MKq4STni3s5PmP7LzAHXtQeFrQKBgQDWcFkoiqkKrrUqOMV09kM2W+Bp0zwtCBZv\r",
+              "3J+VKplcDAs09I7Gr7LDjDheREILRVOQ4MNnthFgGOsB3f6KJ1g1mpCQLY4SsR3X\r",
+              "FPS23/81a6OxHhZyTYzZpG4vb7sMBN77i4YU+OuBRIsQaatcvyVAfRqlAGeIcLM5\r",
+              "yljSBIG8dwKBgQDU70KVcC3wJTSjxrt/EZyNVSPG2F6K6qenrc5A5DeO7b5+1yfV\r",
+              "cz3DBHBLctPk9uqeine0bP+EOPqkNpFzKPuXHiVFJjZ6/ILlUrmP5BgZ8pA8fTEy\r",
+              "4HuuknNolTGs8nVMBp/eqbocFaNhLBUZyPQwasrOtRFxeZ56DrkXHMjL/QKBgFEi\r",
+              "GNm5/NNJ3smmyS7DrhJ3GKVxgqcXFEYml0p836Fv/R2AGjUabOyHtRwVf1d8V23N\r",
+              "XKF0xYYyZ1hBgfkLgdhmLqQeWE7CLKQgDabTgV/Y5goxdBSzOsNt7zKLd53IigVq\r",
+              "eMSemZxDLsp68JcayyFnNBmR2ZpJ6cXHxWtQwTVpAoGBAJhJdJywCuAVDAWIFFdd\r",
+              "T+fZE+ptL8GYrqe6CDqOCZ3Jg8cMjDdRAGzm3ucQeH+vQpCSt+W4h18wBQ5EGKYs\r",
+              "8TCHqu7dvVt9HnX2yWKBDWxQ4YPLCoyOkUt2UKIAzyxk5zkJobUDOj5hEGvXihAD\r",
+              "/4JBhu4usa++TKjvE+FVWSSO\r",
+              "-----END PRIVATE KEY-----`\r",
+              "\r",
+              "// Hàm lấy dữ liệu để ký (từ headers và body)\r",
+              "getRawData = () => {\r",
+              "    // Lấy dữ liệu từ headers\r",
+              "    const merchantCode = pm.request.headers.get(\"MerchantCode\");\r",
+              "    const timestamp = pm.request.headers.get(\"TimeStamp\");\r",
+              "    \r",
+              "    // Lấy dữ liệu từ body\r",
+              "    const body = pm.request.body.raw;\r",
+              "    const jsonBody = JSON.parse(body);\r",
+              "    const username = jsonBody.username;\r",
+              "    const password = jsonBody.password;\r",
+              "    \r",
+              "    // Tạo chuỗi dữ liệu để ký (theo format của request mẫu)\r",
+              "    return `${merchantCode}|${username}|${password}|${timestamp}`;\r",
+              "}\r",
+              "\r",
+              "signData = (data, privateKey) => {\r",
+              "    // sign with jsrsasign-js library\r",
+              "    const sig = new pmlib.rs.KJUR.crypto.Signature({\"alg\": \"SHA256withRSA\"});\r",
+              "    sig.init(privateKey);\r",
+              "    const encrypted = sig.signString(data);\r",
+              "    const signedEncoded = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Hex.parse(encrypted));\r",
+              "\r",
+              "    return signedEncoded;\r",
+              "}\r",
+              "\r",
+              "try {\r",
+              "    // Tạo dữ liệu thô để ký\r",
+              "    const rawData = getRawData();\r",
+              "    console.log(\"Raw data to sign:\", rawData);\r",
+              "    \r",
+              "    // Tạo chữ ký\r",
+              "    const signature = signData(rawData, privateKey);\r",
+              "    console.log(\"Generated signature:\", signature);\r",
+              "    \r",
+              "    // Cập nhật header Signature\r",
+              "    pm.request.headers.upsert({\r",
+              "        key: \"Signature\",\r",
+              "        value: signature\r",
+              "    });\r",
+              "    \r",
+              "    // Kiểm tra và đảm bảo các header khác tồn tại\r",
+              "    if (!pm.request.headers.get(\"MerchantCode\")) {\r",
+              "        pm.request.headers.add({\r",
+              "            key: \"MerchantCode\",\r",
+              "            value: \"MERCHANT001\"\r",
+              "        });\r",
+              "    }\r",
+              "    \r",
+              "    if (!pm.request.headers.get(\"TimeStamp\")) {\r",
+              "        // Tạo timestamp hiện tại nếu chưa có\r",
+              "        const now = new Date();\r",
+              "        const timestamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;\r",
+              "        \r",
+              "        pm.request.headers.add({\r",
+              "            key: \"TimeStamp\",\r",
+              "            value: timestamp\r",
+              "        });\r",
+              "    }\r",
+              "    \r",
+              "} catch (error) {\r",
+              "    console.error(\"Error in signature generation:\", error.message);\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "4e70afd0-c074-47cd-a36f-3fce7ad15665",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "MerchantCode",
+            "value": "MERCHANT001"
+          },
+          {
+            "key": "TimeStamp",
+            "value": "2026-01-28 15:00:00"
+          },
+          {
+            "key": "Signature",
+            "value": "r"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"username\": \"merchant01\",\n    \"password\": \"cGFzc3dvcmQxMjM=\"\n  }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://172.18.30.37:7004/loyalty/partner/v1/auth",
+          "protocol": "http",
+          "host": [
+            "172",
+            "18",
+            "30",
+            "37"
+          ],
+          "port": "7004",
+          "path": [
+            "loyalty",
+            "partner",
+            "v1",
+            "auth"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Lấy danh sách chiến dịch",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "f9121d9d-1aac-489b-9fdb-679fde51a4b2",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "61bce710-74ad-490b-9088-8a9f05409545",
+            "exec": [
+              "if (typeof pmlib === \"undefined\") {\r",
+              "    const libCode = pm.globals.get(\"pmlib_code\");\r",
+              "    if (!libCode) {\r",
+              "        throw new Error(\"Missing global `pmlib_code`. Run request 'Lib install' first.\");\r",
+              "    }\r",
+              "    eval(libCode); // defines `pmlib` (and other helpers) in sandbox\r",
+              "    console.log(\"pmlib loaded:\", typeof pmlib);\r",
+              "}\r",
+              "\r",
+              "// Pre-request Script trong Postman\r",
+              "\r",
+              "const CryptoJS = require(\"crypto-js\");\r",
+              "\r",
+              "const privateKey = `-----BEGIN PRIVATE KEY-----\r",
+              "MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDVosS84zufweB5\r",
+              "CWCDPpNPm0r+Nf+aQMv1VKOXKSfzhHujd48CVsRVaQtEZtCbTVLyqOLbmI1vHkAN\r",
+              "epJSmimcaXBlkyLmzehIpL7qOjOCDCl4zrBR9nwQaQnuh5duc4acZ59QK8oMV4MT\r",
+              "bBOsu0O+PUOMGhEKBONOs1RDZyOB3i9+VS8NtG7fZaimLI3S12YVnDOlZgmXr3fA\r",
+              "poPuhhSGMNm6NcylmM9I18xn6kYAoKZcJXj/mqRl7jcqNOCRP2IAvINrcefQHS8B\r",
+              "XvBwLuIFYvHS7/OLANtYMpNNg/PfnuBVsyULWIN1mXWl07fuBB7S7/jWthRzxe9W\r",
+              "uwG81y9rAgMBAAECggEADLklOWo/fOi/7l8NS4br1A2Xt+MazKK34u3X0YlaDHbW\r",
+              "VdDcu5/T3cUkFPGz0jcwZ1/nWHrrgkCNdQZyddvuxxanSU1fHA4LgipzOlTqbpmi\r",
+              "oKpcNho70k7HKiV5WQXyI7Ku+mHZP/nreW0lRAZh5vZHS+FDix+DM1ObAzak/Tdu\r",
+              "RVsYQN8v7YPdnPrj2wIitCtvDdkm40AQl9tuat6OTqEzDyzDahNINHMrnmBx4ATh\r",
+              "CsoRG0HYbZY8hzrV5uwPhzTb/niAT6tPQIJX4NasUTVcBIPc1F2Xzr6DsbLRtcqG\r",
+              "tDrjObONaGfwGdh58oUqXPOm+zG82pGo1e26LPXODQKBgQD/CpN7khF4sx6zdaP2\r",
+              "FiWVRRgn2AN/C00xsGgyNCswYz/hQoTijZlyJSxPiEyUI2MaykkyTZlsHHWbexj6\r",
+              "VhJGcKdSpTgRyvGj+qlBsN2lJPKqitdbbsmifACE/OY3f5d9w/3VzAYvKy0tBRPc\r",
+              "MKq4STni3s5PmP7LzAHXtQeFrQKBgQDWcFkoiqkKrrUqOMV09kM2W+Bp0zwtCBZv\r",
+              "3J+VKplcDAs09I7Gr7LDjDheREILRVOQ4MNnthFgGOsB3f6KJ1g1mpCQLY4SsR3X\r",
+              "FPS23/81a6OxHhZyTYzZpG4vb7sMBN77i4YU+OuBRIsQaatcvyVAfRqlAGeIcLM5\r",
+              "yljSBIG8dwKBgQDU70KVcC3wJTSjxrt/EZyNVSPG2F6K6qenrc5A5DeO7b5+1yfV\r",
+              "cz3DBHBLctPk9uqeine0bP+EOPqkNpFzKPuXHiVFJjZ6/ILlUrmP5BgZ8pA8fTEy\r",
+              "4HuuknNolTGs8nVMBp/eqbocFaNhLBUZyPQwasrOtRFxeZ56DrkXHMjL/QKBgFEi\r",
+              "GNm5/NNJ3smmyS7DrhJ3GKVxgqcXFEYml0p836Fv/R2AGjUabOyHtRwVf1d8V23N\r",
+              "XKF0xYYyZ1hBgfkLgdhmLqQeWE7CLKQgDabTgV/Y5goxdBSzOsNt7zKLd53IigVq\r",
+              "eMSemZxDLsp68JcayyFnNBmR2ZpJ6cXHxWtQwTVpAoGBAJhJdJywCuAVDAWIFFdd\r",
+              "T+fZE+ptL8GYrqe6CDqOCZ3Jg8cMjDdRAGzm3ucQeH+vQpCSt+W4h18wBQ5EGKYs\r",
+              "8TCHqu7dvVt9HnX2yWKBDWxQ4YPLCoyOkUt2UKIAzyxk5zkJobUDOj5hEGvXihAD\r",
+              "/4JBhu4usa++TKjvE+FVWSSO\r",
+              "-----END PRIVATE KEY-----`\r",
+              "\r",
+              "// Hàm lấy dữ liệu để ký (từ headers và body)\r",
+              "getRawData = () => {\r",
+              "    const merchantCode = pm.request.headers.get(\"MerchantCode\");\r",
+              "    const timestamp = pm.request.headers.get(\"TimeStamp\");\r",
+              "    return `${merchantCode}|${timestamp}`;\r",
+              "}\r",
+              "\r",
+              "signData = (data, privateKey) => {\r",
+              "    // sign with jsrsasign-js library\r",
+              "    const sig = new pmlib.rs.KJUR.crypto.Signature({\"alg\": \"SHA256withRSA\"});\r",
+              "    sig.init(privateKey);\r",
+              "    const encrypted = sig.signString(data);\r",
+              "    const signedEncoded = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Hex.parse(encrypted));\r",
+              "\r",
+              "    return signedEncoded;\r",
+              "}\r",
+              "\r",
+              "try {\r",
+              "    // Tạo dữ liệu thô để ký\r",
+              "    const rawData = getRawData();\r",
+              "    console.log(\"Raw data to sign:\", rawData);\r",
+              "    \r",
+              "    // Tạo chữ ký\r",
+              "    const signature = signData(rawData, privateKey);\r",
+              "    console.log(\"Generated signature:\", signature);\r",
+              "    \r",
+              "    // Cập nhật header Signature\r",
+              "    pm.request.headers.upsert({\r",
+              "        key: \"Signature\",\r",
+              "        value: signature\r",
+              "    });\r",
+              "    \r",
+              "    // Kiểm tra và đảm bảo các header khác tồn tại\r",
+              "    if (!pm.request.headers.get(\"MerchantCode\")) {\r",
+              "        pm.request.headers.add({\r",
+              "            key: \"MerchantCode\",\r",
+              "            value: \"MERCHANT001\"\r",
+              "        });\r",
+              "    }\r",
+              "    \r",
+              "    if (!pm.request.headers.get(\"TimeStamp\")) {\r",
+              "        // Tạo timestamp hiện tại nếu chưa có\r",
+              "        const now = new Date();\r",
+              "        const timestamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;\r",
+              "        \r",
+              "        pm.request.headers.add({\r",
+              "            key: \"TimeStamp\",\r",
+              "            value: timestamp\r",
+              "        });\r",
+              "    }\r",
+              "    \r",
+              "} catch (error) {\r",
+              "    console.error(\"Error in signature generation:\", error.message);\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "0ac021ca-e53e-4629-8ef0-4ce4a532da58",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwiaWF0IjoxNzcyNTIwNjE4LCJtZXJjaGFudEluZm8iOiJ7XCJtZXJjaGFudElkXCI6MSxcIm1lcmNoYW50Q29kZVwiOlwiTUVSQ0hBTlQwMDFcIn0iLCJleHAiOjE3NzI1MjQyMTh9.vOneMnfDd7N1fIx17U3coMJfsJbHS7NofxiS90XFgoU",
+            "type": "text",
+            "uuid": "bebab618-3ab6-4fef-9e1b-1ae880e43c7b"
+          },
+          {
+            "key": "MerchantCode",
+            "value": "MERCHANT001",
+            "type": "text",
+            "uuid": "ee56b76c-75c2-4f0d-b8b5-43d74bd92189"
+          },
+          {
+            "key": "TimeStamp",
+            "value": "2026-01-28 15:00:00",
+            "type": "text",
+            "uuid": "c9d06391-a18c-4022-8618-a470f7e5ec6f"
+          },
+          {
+            "key": "Signature",
+            "value": "mLlSc+PL8rO+ve3wxrjNquIK4FBa06DG3kTWODaCjtCgOhiFKQG3BA33K+zz5mxOguP6Up6/h/QIWsoYifzYAdOZKtz1vc6Kv/m+3NRCcQs41X+k0Agi2RlVS/3VWm4QcNR6bWB+UQ3lmdbDE5mtxIb0uQvQjBsrm1ECwt10suSif7NNmdqiswHAE1xI2pd+teW2CmHYOBAdnYcnFEIiBlmM8Vo6zL5PJ7OckFYnDfz2mCVGeUoC6jxQFhZ7xdVEElATiBtyz7zjE+Hm0PArH25B21fB5/4ZDEyiKbZSZyKtxzs1ctisfcOBnB/2FfVRtPKOa4nKPv+kdruC9MIc+g==",
+            "type": "text",
+            "uuid": "0bdfd081-193a-4bc6-b144-de5e5428551c"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"merchantCode\": \"MERCHANT001\",\r\n  \"status\": 1,\r\n  \"pageInfo\": {\r\n    \"currentPage\": 1,\r\n    \"pageSize\": 10\r\n  }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://172.18.30.37:7004/loyalty/v1/campaigns",
+          "protocol": "http",
+          "host": [
+            "172",
+            "18",
+            "30",
+            "37"
+          ],
+          "port": "7004",
+          "path": [
+            "loyalty",
+            "v1",
+            "campaigns"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Lấy danh sách voucher theo chiến dịch",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "3a9a2a4d-cf09-4cf0-bb33-137142358b83",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "cc72e306-01cc-4cf9-8589-3491b9e8e7a7",
+            "exec": [
+              "if (typeof pmlib === \"undefined\") {\r",
+              "    const libCode = pm.globals.get(\"pmlib_code\");\r",
+              "    if (!libCode) {\r",
+              "        throw new Error(\"Missing global `pmlib_code`. Run request 'Lib install' first.\");\r",
+              "    }\r",
+              "    eval(libCode); // defines `pmlib` (and other helpers) in sandbox\r",
+              "    console.log(\"pmlib loaded:\", typeof pmlib);\r",
+              "}\r",
+              "\r",
+              "// Pre-request Script trong Postman\r",
+              "\r",
+              "const CryptoJS = require(\"crypto-js\");\r",
+              "\r",
+              "const privateKey = `-----BEGIN PRIVATE KEY-----\r",
+              "MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDVosS84zufweB5\r",
+              "CWCDPpNPm0r+Nf+aQMv1VKOXKSfzhHujd48CVsRVaQtEZtCbTVLyqOLbmI1vHkAN\r",
+              "epJSmimcaXBlkyLmzehIpL7qOjOCDCl4zrBR9nwQaQnuh5duc4acZ59QK8oMV4MT\r",
+              "bBOsu0O+PUOMGhEKBONOs1RDZyOB3i9+VS8NtG7fZaimLI3S12YVnDOlZgmXr3fA\r",
+              "poPuhhSGMNm6NcylmM9I18xn6kYAoKZcJXj/mqRl7jcqNOCRP2IAvINrcefQHS8B\r",
+              "XvBwLuIFYvHS7/OLANtYMpNNg/PfnuBVsyULWIN1mXWl07fuBB7S7/jWthRzxe9W\r",
+              "uwG81y9rAgMBAAECggEADLklOWo/fOi/7l8NS4br1A2Xt+MazKK34u3X0YlaDHbW\r",
+              "VdDcu5/T3cUkFPGz0jcwZ1/nWHrrgkCNdQZyddvuxxanSU1fHA4LgipzOlTqbpmi\r",
+              "oKpcNho70k7HKiV5WQXyI7Ku+mHZP/nreW0lRAZh5vZHS+FDix+DM1ObAzak/Tdu\r",
+              "RVsYQN8v7YPdnPrj2wIitCtvDdkm40AQl9tuat6OTqEzDyzDahNINHMrnmBx4ATh\r",
+              "CsoRG0HYbZY8hzrV5uwPhzTb/niAT6tPQIJX4NasUTVcBIPc1F2Xzr6DsbLRtcqG\r",
+              "tDrjObONaGfwGdh58oUqXPOm+zG82pGo1e26LPXODQKBgQD/CpN7khF4sx6zdaP2\r",
+              "FiWVRRgn2AN/C00xsGgyNCswYz/hQoTijZlyJSxPiEyUI2MaykkyTZlsHHWbexj6\r",
+              "VhJGcKdSpTgRyvGj+qlBsN2lJPKqitdbbsmifACE/OY3f5d9w/3VzAYvKy0tBRPc\r",
+              "MKq4STni3s5PmP7LzAHXtQeFrQKBgQDWcFkoiqkKrrUqOMV09kM2W+Bp0zwtCBZv\r",
+              "3J+VKplcDAs09I7Gr7LDjDheREILRVOQ4MNnthFgGOsB3f6KJ1g1mpCQLY4SsR3X\r",
+              "FPS23/81a6OxHhZyTYzZpG4vb7sMBN77i4YU+OuBRIsQaatcvyVAfRqlAGeIcLM5\r",
+              "yljSBIG8dwKBgQDU70KVcC3wJTSjxrt/EZyNVSPG2F6K6qenrc5A5DeO7b5+1yfV\r",
+              "cz3DBHBLctPk9uqeine0bP+EOPqkNpFzKPuXHiVFJjZ6/ILlUrmP5BgZ8pA8fTEy\r",
+              "4HuuknNolTGs8nVMBp/eqbocFaNhLBUZyPQwasrOtRFxeZ56DrkXHMjL/QKBgFEi\r",
+              "GNm5/NNJ3smmyS7DrhJ3GKVxgqcXFEYml0p836Fv/R2AGjUabOyHtRwVf1d8V23N\r",
+              "XKF0xYYyZ1hBgfkLgdhmLqQeWE7CLKQgDabTgV/Y5goxdBSzOsNt7zKLd53IigVq\r",
+              "eMSemZxDLsp68JcayyFnNBmR2ZpJ6cXHxWtQwTVpAoGBAJhJdJywCuAVDAWIFFdd\r",
+              "T+fZE+ptL8GYrqe6CDqOCZ3Jg8cMjDdRAGzm3ucQeH+vQpCSt+W4h18wBQ5EGKYs\r",
+              "8TCHqu7dvVt9HnX2yWKBDWxQ4YPLCoyOkUt2UKIAzyxk5zkJobUDOj5hEGvXihAD\r",
+              "/4JBhu4usa++TKjvE+FVWSSO\r",
+              "-----END PRIVATE KEY-----`\r",
+              "\r",
+              "// Hàm lấy dữ liệu để ký (từ headers và body)\r",
+              "getRawData = () => {\r",
+              "    const merchantCode = pm.request.headers.get(\"MerchantCode\");\r",
+              "    const timestamp = pm.request.headers.get(\"TimeStamp\");\r",
+              "\r",
+              "    const body = pm.request.body?.raw || \"{}\";\r",
+              "    const jsonBody = JSON.parse(body);\r",
+              "    const campaignCode = jsonBody?.requestSearch?.campaignCode;\r",
+              "\r",
+              "    if (!merchantCode) throw new Error(\"Missing header MerchantCode\");\r",
+              "    if (!timestamp) throw new Error(\"Missing header TimeStamp\");\r",
+              "    if (!campaignCode) throw new Error(\"Missing body requestSearch.campaignCode\");\r",
+              "\r",
+              "    return `${merchantCode}|${campaignCode}|${timestamp}`;\r",
+              "}\r",
+              "\r",
+              "signData = (data, privateKey) => {\r",
+              "    // sign with jsrsasign-js library\r",
+              "    const sig = new pmlib.rs.KJUR.crypto.Signature({\"alg\": \"SHA256withRSA\"});\r",
+              "    sig.init(privateKey);\r",
+              "    const encrypted = sig.signString(data);\r",
+              "    const signedEncoded = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Hex.parse(encrypted));\r",
+              "\r",
+              "    return signedEncoded;\r",
+              "}\r",
+              "\r",
+              "try {\r",
+              "    // Tạo dữ liệu thô để ký\r",
+              "    const rawData = getRawData();\r",
+              "    console.log(\"Raw data to sign:\", rawData);\r",
+              "    \r",
+              "    // Tạo chữ ký\r",
+              "    const signature = signData(rawData, privateKey);\r",
+              "    console.log(\"Generated signature:\", signature);\r",
+              "    \r",
+              "    // Cập nhật header Signature\r",
+              "    pm.request.headers.upsert({\r",
+              "        key: \"Signature\",\r",
+              "        value: signature\r",
+              "    });\r",
+              "    \r",
+              "    // Kiểm tra và đảm bảo các header khác tồn tại\r",
+              "    if (!pm.request.headers.get(\"MerchantCode\")) {\r",
+              "        pm.request.headers.add({\r",
+              "            key: \"MerchantCode\",\r",
+              "            value: \"MERCHANT001\"\r",
+              "        });\r",
+              "    }\r",
+              "    \r",
+              "    if (!pm.request.headers.get(\"TimeStamp\")) {\r",
+              "        // Tạo timestamp hiện tại nếu chưa có\r",
+              "        const now = new Date();\r",
+              "        const timestamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;\r",
+              "        \r",
+              "        pm.request.headers.add({\r",
+              "            key: \"TimeStamp\",\r",
+              "            value: timestamp\r",
+              "        });\r",
+              "    }\r",
+              "    \r",
+              "} catch (error) {\r",
+              "    console.error(\"Error in signature generation:\", error.message);\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "53df9d13-eeb4-41c1-88b4-a2775006fbd7",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "MerchantCode",
+            "value": "MERCHANT001"
+          },
+          {
+            "key": "TimeStamp",
+            "value": "2026-02-09 14:20:32"
+          },
+          {
+            "key": "Signature",
+            "value": "ahwbc6PFMLUIkATGX3ApgXJLZ5ouuGxEeoO8aOXmMM3KOxQUTByTfOzTW1p815X/D/9HXPLrgJbQ6hY4647yO7kFli7PC5wlAa0b40bRjb1EupDjLOz3yk9aAei/Sq5940LzfsyBh66u3g1rLzJ3FM90osgwc4K2KlPxWkAW9x2rG5UHGY10od1+RpgMv3GbjZsQ8AVYn2lHdgKBNp2Omu/Ph44cRuf0nsYKKwPPro8aCPJolmdq8jPhCRpiD81vVWGfm8w/fr0HzEMLYyosjTTzj8C7T/8qn44F6EtVFHbIWCJYDH2wXEgcAjhmT8q+1jK4P1wr2bW+3RebAyUUNg=="
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwiaWF0IjoxNzcyNTIwNjE4LCJtZXJjaGFudEluZm8iOiJ7XCJtZXJjaGFudElkXCI6MSxcIm1lcmNoYW50Q29kZVwiOlwiTUVSQ0hBTlQwMDFcIn0iLCJleHAiOjE3NzI1MjQyMTh9.vOneMnfDd7N1fIx17U3coMJfsJbHS7NofxiS90XFgoU"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"pageInfo\": {\r\n        \"currentPage\": \"1\",\r\n        \"pageSize\": 15\r\n    },\r\n    \"requestSearch\": {\r\n        \"campaignCode\": \"CMP002\",\r\n        \"status\": 1\r\n    }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://172.18.30.37:7004/loyalty/v1/voucher/list-by-campaign",
+          "protocol": "http",
+          "host": [
+            "172",
+            "18",
+            "30",
+            "37"
+          ],
+          "port": "7004",
+          "path": [
+            "loyalty",
+            "v1",
+            "voucher",
+            "list-by-campaign"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Lấy danh sách voucher theo merchant",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "c4ad085a-d6cd-4607-87f0-b870af932e42",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "0f667dfb-dbe2-4418-b383-67d390816eb1",
+            "exec": [
+              "if (typeof pmlib === \"undefined\") {\r",
+              "    const libCode = pm.globals.get(\"pmlib_code\");\r",
+              "    if (!libCode) {\r",
+              "        throw new Error(\"Missing global `pmlib_code`. Run request 'Lib install' first.\");\r",
+              "    }\r",
+              "    eval(libCode); // defines `pmlib` (and other helpers) in sandbox\r",
+              "    console.log(\"pmlib loaded:\", typeof pmlib);\r",
+              "}\r",
+              "\r",
+              "// Pre-request Script trong Postman\r",
+              "\r",
+              "const CryptoJS = require(\"crypto-js\");\r",
+              "\r",
+              "const privateKey = `-----BEGIN PRIVATE KEY-----\r",
+              "MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDVosS84zufweB5\r",
+              "CWCDPpNPm0r+Nf+aQMv1VKOXKSfzhHujd48CVsRVaQtEZtCbTVLyqOLbmI1vHkAN\r",
+              "epJSmimcaXBlkyLmzehIpL7qOjOCDCl4zrBR9nwQaQnuh5duc4acZ59QK8oMV4MT\r",
+              "bBOsu0O+PUOMGhEKBONOs1RDZyOB3i9+VS8NtG7fZaimLI3S12YVnDOlZgmXr3fA\r",
+              "poPuhhSGMNm6NcylmM9I18xn6kYAoKZcJXj/mqRl7jcqNOCRP2IAvINrcefQHS8B\r",
+              "XvBwLuIFYvHS7/OLANtYMpNNg/PfnuBVsyULWIN1mXWl07fuBB7S7/jWthRzxe9W\r",
+              "uwG81y9rAgMBAAECggEADLklOWo/fOi/7l8NS4br1A2Xt+MazKK34u3X0YlaDHbW\r",
+              "VdDcu5/T3cUkFPGz0jcwZ1/nWHrrgkCNdQZyddvuxxanSU1fHA4LgipzOlTqbpmi\r",
+              "oKpcNho70k7HKiV5WQXyI7Ku+mHZP/nreW0lRAZh5vZHS+FDix+DM1ObAzak/Tdu\r",
+              "RVsYQN8v7YPdnPrj2wIitCtvDdkm40AQl9tuat6OTqEzDyzDahNINHMrnmBx4ATh\r",
+              "CsoRG0HYbZY8hzrV5uwPhzTb/niAT6tPQIJX4NasUTVcBIPc1F2Xzr6DsbLRtcqG\r",
+              "tDrjObONaGfwGdh58oUqXPOm+zG82pGo1e26LPXODQKBgQD/CpN7khF4sx6zdaP2\r",
+              "FiWVRRgn2AN/C00xsGgyNCswYz/hQoTijZlyJSxPiEyUI2MaykkyTZlsHHWbexj6\r",
+              "VhJGcKdSpTgRyvGj+qlBsN2lJPKqitdbbsmifACE/OY3f5d9w/3VzAYvKy0tBRPc\r",
+              "MKq4STni3s5PmP7LzAHXtQeFrQKBgQDWcFkoiqkKrrUqOMV09kM2W+Bp0zwtCBZv\r",
+              "3J+VKplcDAs09I7Gr7LDjDheREILRVOQ4MNnthFgGOsB3f6KJ1g1mpCQLY4SsR3X\r",
+              "FPS23/81a6OxHhZyTYzZpG4vb7sMBN77i4YU+OuBRIsQaatcvyVAfRqlAGeIcLM5\r",
+              "yljSBIG8dwKBgQDU70KVcC3wJTSjxrt/EZyNVSPG2F6K6qenrc5A5DeO7b5+1yfV\r",
+              "cz3DBHBLctPk9uqeine0bP+EOPqkNpFzKPuXHiVFJjZ6/ILlUrmP5BgZ8pA8fTEy\r",
+              "4HuuknNolTGs8nVMBp/eqbocFaNhLBUZyPQwasrOtRFxeZ56DrkXHMjL/QKBgFEi\r",
+              "GNm5/NNJ3smmyS7DrhJ3GKVxgqcXFEYml0p836Fv/R2AGjUabOyHtRwVf1d8V23N\r",
+              "XKF0xYYyZ1hBgfkLgdhmLqQeWE7CLKQgDabTgV/Y5goxdBSzOsNt7zKLd53IigVq\r",
+              "eMSemZxDLsp68JcayyFnNBmR2ZpJ6cXHxWtQwTVpAoGBAJhJdJywCuAVDAWIFFdd\r",
+              "T+fZE+ptL8GYrqe6CDqOCZ3Jg8cMjDdRAGzm3ucQeH+vQpCSt+W4h18wBQ5EGKYs\r",
+              "8TCHqu7dvVt9HnX2yWKBDWxQ4YPLCoyOkUt2UKIAzyxk5zkJobUDOj5hEGvXihAD\r",
+              "/4JBhu4usa++TKjvE+FVWSSO\r",
+              "-----END PRIVATE KEY-----`\r",
+              "\r",
+              "// Hàm lấy dữ liệu để ký (từ headers và body)\r",
+              "getRawData = () => {\r",
+              "    const merchantCode = pm.request.headers.get(\"MerchantCode\");\r",
+              "    const timestamp = pm.request.headers.get(\"TimeStamp\");\r",
+              "    return `${merchantCode}|${timestamp}`;\r",
+              "}\r",
+              "\r",
+              "signData = (data, privateKey) => {\r",
+              "    // sign with jsrsasign-js library\r",
+              "    const sig = new pmlib.rs.KJUR.crypto.Signature({\"alg\": \"SHA256withRSA\"});\r",
+              "    sig.init(privateKey);\r",
+              "    const encrypted = sig.signString(data);\r",
+              "    const signedEncoded = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Hex.parse(encrypted));\r",
+              "\r",
+              "    return signedEncoded;\r",
+              "}\r",
+              "\r",
+              "try {\r",
+              "    // Tạo dữ liệu thô để ký\r",
+              "    const rawData = getRawData();\r",
+              "    console.log(\"Raw data to sign:\", rawData);\r",
+              "    \r",
+              "    // Tạo chữ ký\r",
+              "    const signature = signData(rawData, privateKey);\r",
+              "    console.log(\"Generated signature:\", signature);\r",
+              "    \r",
+              "    // Cập nhật header Signature\r",
+              "    pm.request.headers.upsert({\r",
+              "        key: \"Signature\",\r",
+              "        value: signature\r",
+              "    });\r",
+              "    \r",
+              "    // Kiểm tra và đảm bảo các header khác tồn tại\r",
+              "    if (!pm.request.headers.get(\"MerchantCode\")) {\r",
+              "        pm.request.headers.add({\r",
+              "            key: \"MerchantCode\",\r",
+              "            value: \"MERCHANT001\"\r",
+              "        });\r",
+              "    }\r",
+              "    \r",
+              "    if (!pm.request.headers.get(\"TimeStamp\")) {\r",
+              "        // Tạo timestamp hiện tại nếu chưa có\r",
+              "        const now = new Date();\r",
+              "        const timestamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;\r",
+              "        \r",
+              "        pm.request.headers.add({\r",
+              "            key: \"TimeStamp\",\r",
+              "            value: timestamp\r",
+              "        });\r",
+              "    }\r",
+              "    \r",
+              "} catch (error) {\r",
+              "    console.error(\"Error in signature generation:\", error.message);\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "c9e0e9fc-01d6-40c0-a70e-0daff8080bf1",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "MerchantCode",
+            "value": "MERCHANT001"
+          },
+          {
+            "key": "TimeStamp",
+            "value": "2026-01-28 16:20:20"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwiaWF0IjoxNzcyNTIwNjE4LCJtZXJjaGFudEluZm8iOiJ7XCJtZXJjaGFudElkXCI6MSxcIm1lcmNoYW50Q29kZVwiOlwiTUVSQ0hBTlQwMDFcIn0iLCJleHAiOjE3NzI1MjQyMTh9.vOneMnfDd7N1fIx17U3coMJfsJbHS7NofxiS90XFgoU"
+          },
+          {
+            "key": "Signature",
+            "value": "sEWbD3ce6E5p+hH7Ko3tS58xjkHOxEpv9HO7gFXIx2Z11g63X3WSGKUn8BdSDTl+fmudGVclOVoCtcY5jg3wMoBwi3Iwo2cSpntmzMan9myQnu2XKo84oYTGgwFgze58oPuKokObHHKU6CmU4NZrFR2DK/2S/+dHcaPQWVdVLw0rwr7K9+R6bduKF36KCOMc/XAbyo9Eq0vi+xfbsvw1xsmhLFfuMxyV8EfYBHGHrPtp6f0QEa21q2yBEbcLGqbVVoAF9Sk8HOggr6M+mJWMNbY+y0qZAJk25d5X6vrctR3a9sFw5EhDSol8Oo+oF1zFvGczwbnZzbynrl3VLslHmA=="
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"pageInfo\": {\n        \"currentPage\": \"1\",\n        \"pageSize\": 15\n    }\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://172.18.30.37:7004/loyalty/v1/voucher/list-by-merchant",
+          "protocol": "http",
+          "host": [
+            "172",
+            "18",
+            "30",
+            "37"
+          ],
+          "port": "7004",
+          "path": [
+            "loyalty",
+            "v1",
+            "voucher",
+            "list-by-merchant"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Lấy chi tiết voucher",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "2fb95ffa-493e-40b4-b241-3c13b150e636",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "83b00ccc-9f5f-4a20-bd4b-65bdfeb28d2a",
+            "exec": [
+              "if (typeof pmlib === \"undefined\") {\r",
+              "    const libCode = pm.globals.get(\"pmlib_code\");\r",
+              "    if (!libCode) {\r",
+              "        throw new Error(\"Missing global `pmlib_code`. Run request 'Lib install' first.\");\r",
+              "    }\r",
+              "    eval(libCode); // defines `pmlib` (and other helpers) in sandbox\r",
+              "    console.log(\"pmlib loaded:\", typeof pmlib);\r",
+              "}\r",
+              "\r",
+              "// Pre-request Script trong Postman\r",
+              "\r",
+              "const CryptoJS = require(\"crypto-js\");\r",
+              "\r",
+              "const privateKey = `-----BEGIN PRIVATE KEY-----\r",
+              "MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDVosS84zufweB5\r",
+              "CWCDPpNPm0r+Nf+aQMv1VKOXKSfzhHujd48CVsRVaQtEZtCbTVLyqOLbmI1vHkAN\r",
+              "epJSmimcaXBlkyLmzehIpL7qOjOCDCl4zrBR9nwQaQnuh5duc4acZ59QK8oMV4MT\r",
+              "bBOsu0O+PUOMGhEKBONOs1RDZyOB3i9+VS8NtG7fZaimLI3S12YVnDOlZgmXr3fA\r",
+              "poPuhhSGMNm6NcylmM9I18xn6kYAoKZcJXj/mqRl7jcqNOCRP2IAvINrcefQHS8B\r",
+              "XvBwLuIFYvHS7/OLANtYMpNNg/PfnuBVsyULWIN1mXWl07fuBB7S7/jWthRzxe9W\r",
+              "uwG81y9rAgMBAAECggEADLklOWo/fOi/7l8NS4br1A2Xt+MazKK34u3X0YlaDHbW\r",
+              "VdDcu5/T3cUkFPGz0jcwZ1/nWHrrgkCNdQZyddvuxxanSU1fHA4LgipzOlTqbpmi\r",
+              "oKpcNho70k7HKiV5WQXyI7Ku+mHZP/nreW0lRAZh5vZHS+FDix+DM1ObAzak/Tdu\r",
+              "RVsYQN8v7YPdnPrj2wIitCtvDdkm40AQl9tuat6OTqEzDyzDahNINHMrnmBx4ATh\r",
+              "CsoRG0HYbZY8hzrV5uwPhzTb/niAT6tPQIJX4NasUTVcBIPc1F2Xzr6DsbLRtcqG\r",
+              "tDrjObONaGfwGdh58oUqXPOm+zG82pGo1e26LPXODQKBgQD/CpN7khF4sx6zdaP2\r",
+              "FiWVRRgn2AN/C00xsGgyNCswYz/hQoTijZlyJSxPiEyUI2MaykkyTZlsHHWbexj6\r",
+              "VhJGcKdSpTgRyvGj+qlBsN2lJPKqitdbbsmifACE/OY3f5d9w/3VzAYvKy0tBRPc\r",
+              "MKq4STni3s5PmP7LzAHXtQeFrQKBgQDWcFkoiqkKrrUqOMV09kM2W+Bp0zwtCBZv\r",
+              "3J+VKplcDAs09I7Gr7LDjDheREILRVOQ4MNnthFgGOsB3f6KJ1g1mpCQLY4SsR3X\r",
+              "FPS23/81a6OxHhZyTYzZpG4vb7sMBN77i4YU+OuBRIsQaatcvyVAfRqlAGeIcLM5\r",
+              "yljSBIG8dwKBgQDU70KVcC3wJTSjxrt/EZyNVSPG2F6K6qenrc5A5DeO7b5+1yfV\r",
+              "cz3DBHBLctPk9uqeine0bP+EOPqkNpFzKPuXHiVFJjZ6/ILlUrmP5BgZ8pA8fTEy\r",
+              "4HuuknNolTGs8nVMBp/eqbocFaNhLBUZyPQwasrOtRFxeZ56DrkXHMjL/QKBgFEi\r",
+              "GNm5/NNJ3smmyS7DrhJ3GKVxgqcXFEYml0p836Fv/R2AGjUabOyHtRwVf1d8V23N\r",
+              "XKF0xYYyZ1hBgfkLgdhmLqQeWE7CLKQgDabTgV/Y5goxdBSzOsNt7zKLd53IigVq\r",
+              "eMSemZxDLsp68JcayyFnNBmR2ZpJ6cXHxWtQwTVpAoGBAJhJdJywCuAVDAWIFFdd\r",
+              "T+fZE+ptL8GYrqe6CDqOCZ3Jg8cMjDdRAGzm3ucQeH+vQpCSt+W4h18wBQ5EGKYs\r",
+              "8TCHqu7dvVt9HnX2yWKBDWxQ4YPLCoyOkUt2UKIAzyxk5zkJobUDOj5hEGvXihAD\r",
+              "/4JBhu4usa++TKjvE+FVWSSO\r",
+              "-----END PRIVATE KEY-----`\r",
+              "\r",
+              "// Hàm lấy dữ liệu để ký (từ headers và body)\r",
+              "getRawData = () => {\r",
+              "    const merchantCode = pm.request.headers.get(\"MerchantCode\");\r",
+              "    const timestamp = pm.request.headers.get(\"TimeStamp\");\r",
+              "\r",
+              "    const body = pm.request.body?.raw || \"{}\";\r",
+              "    const jsonBody = JSON.parse(body);\r",
+              "\r",
+              "    const campaignCode = jsonBody?.campaignCode;\r",
+              "    const voucherCode = jsonBody?.voucherCode;\r",
+              "\r",
+              "    if (!merchantCode) throw new Error(\"Missing header MerchantCode\");\r",
+              "    if (!timestamp) throw new Error(\"Missing header TimeStamp\");\r",
+              "    if (!campaignCode) throw new Error(\"Missing body campaignCode\");\r",
+              "    if (!voucherCode) throw new Error(\"Missing body voucherCode\");\r",
+              "\r",
+              "    return `${merchantCode}|${campaignCode}|${voucherCode}|${timestamp}`;\r",
+              "}\r",
+              "\r",
+              "signData = (data, privateKey) => {\r",
+              "    // sign with jsrsasign-js library\r",
+              "    const sig = new pmlib.rs.KJUR.crypto.Signature({\"alg\": \"SHA256withRSA\"});\r",
+              "    sig.init(privateKey);\r",
+              "    const encrypted = sig.signString(data);\r",
+              "    const signedEncoded = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Hex.parse(encrypted));\r",
+              "\r",
+              "    return signedEncoded;\r",
+              "}\r",
+              "\r",
+              "try {\r",
+              "    // Tạo dữ liệu thô để ký\r",
+              "    const rawData = getRawData();\r",
+              "    console.log(\"Raw data to sign:\", rawData);\r",
+              "    \r",
+              "    // Tạo chữ ký\r",
+              "    const signature = signData(rawData, privateKey);\r",
+              "    console.log(\"Generated signature:\", signature);\r",
+              "    \r",
+              "    // Cập nhật header Signature\r",
+              "    pm.request.headers.upsert({\r",
+              "        key: \"Signature\",\r",
+              "        value: signature\r",
+              "    });\r",
+              "    \r",
+              "    // Kiểm tra và đảm bảo các header khác tồn tại\r",
+              "    if (!pm.request.headers.get(\"MerchantCode\")) {\r",
+              "        pm.request.headers.add({\r",
+              "            key: \"MerchantCode\",\r",
+              "            value: \"MERCHANT001\"\r",
+              "        });\r",
+              "    }\r",
+              "    \r",
+              "    if (!pm.request.headers.get(\"TimeStamp\")) {\r",
+              "        // Tạo timestamp hiện tại nếu chưa có\r",
+              "        const now = new Date();\r",
+              "        const timestamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;\r",
+              "        \r",
+              "        pm.request.headers.add({\r",
+              "            key: \"TimeStamp\",\r",
+              "            value: timestamp\r",
+              "        });\r",
+              "    }\r",
+              "    \r",
+              "} catch (error) {\r",
+              "    console.error(\"Error in signature generation:\", error.message);\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "102ab85d-894b-4131-bb07-04b92304798e",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "MerchantCode",
+            "value": "MERCHANT001"
+          },
+          {
+            "key": "TimeStamp",
+            "value": "2026-02-12 15:09:41"
+          },
+          {
+            "key": "Signature",
+            "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwiaWF0IjoxNzcyNDQ0NDc4LCJtZXJjaGFudEluZm8iOiJ7XCJtZXJjaGFudElkXCI6MSxcIm1lcmNoYW50Q29kZVwiOlwiTUVSQ0hBTlQwMDFcIn0iLCJleHAiOjE3NzI0NDgwNzh9.Sq0cpyZ70kmF7xUR4e9fAjSwLxqyN7sBXfHE-XuLiiA"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwiaWF0IjoxNzcyNTIwNjE4LCJtZXJjaGFudEluZm8iOiJ7XCJtZXJjaGFudElkXCI6MSxcIm1lcmNoYW50Q29kZVwiOlwiTUVSQ0hBTlQwMDFcIn0iLCJleHAiOjE3NzI1MjQyMTh9.vOneMnfDd7N1fIx17U3coMJfsJbHS7NofxiS90XFgoU"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"campaignCode\": \"CMP002\",\n    \"voucherCode\": \"VC004\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://172.18.30.37:7004/loyalty/v1/voucher/detail",
+          "protocol": "http",
+          "host": [
+            "172",
+            "18",
+            "30",
+            "37"
+          ],
+          "port": "7004",
+          "path": [
+            "loyalty",
+            "v1",
+            "voucher",
+            "detail"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Gạch voucher",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "609a25f0-390b-4857-b227-d713c9d891e8",
+            "exec": [
+              "if (typeof pmlib === \"undefined\") {\r",
+              "    const libCode = pm.globals.get(\"pmlib_code\");\r",
+              "    if (!libCode) {\r",
+              "        throw new Error(\"Missing global `pmlib_code`. Run request 'Lib install' first.\");\r",
+              "    }\r",
+              "    eval(libCode); // defines `pmlib` (and other helpers) in sandbox\r",
+              "    console.log(\"pmlib loaded:\", typeof pmlib);\r",
+              "}\r",
+              "\r",
+              "// Pre-request Script trong Postman\r",
+              "\r",
+              "const CryptoJS = require(\"crypto-js\");\r",
+              "\r",
+              "const privateKey = `-----BEGIN PRIVATE KEY-----\r",
+              "MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDVosS84zufweB5\r",
+              "CWCDPpNPm0r+Nf+aQMv1VKOXKSfzhHujd48CVsRVaQtEZtCbTVLyqOLbmI1vHkAN\r",
+              "epJSmimcaXBlkyLmzehIpL7qOjOCDCl4zrBR9nwQaQnuh5duc4acZ59QK8oMV4MT\r",
+              "bBOsu0O+PUOMGhEKBONOs1RDZyOB3i9+VS8NtG7fZaimLI3S12YVnDOlZgmXr3fA\r",
+              "poPuhhSGMNm6NcylmM9I18xn6kYAoKZcJXj/mqRl7jcqNOCRP2IAvINrcefQHS8B\r",
+              "XvBwLuIFYvHS7/OLANtYMpNNg/PfnuBVsyULWIN1mXWl07fuBB7S7/jWthRzxe9W\r",
+              "uwG81y9rAgMBAAECggEADLklOWo/fOi/7l8NS4br1A2Xt+MazKK34u3X0YlaDHbW\r",
+              "VdDcu5/T3cUkFPGz0jcwZ1/nWHrrgkCNdQZyddvuxxanSU1fHA4LgipzOlTqbpmi\r",
+              "oKpcNho70k7HKiV5WQXyI7Ku+mHZP/nreW0lRAZh5vZHS+FDix+DM1ObAzak/Tdu\r",
+              "RVsYQN8v7YPdnPrj2wIitCtvDdkm40AQl9tuat6OTqEzDyzDahNINHMrnmBx4ATh\r",
+              "CsoRG0HYbZY8hzrV5uwPhzTb/niAT6tPQIJX4NasUTVcBIPc1F2Xzr6DsbLRtcqG\r",
+              "tDrjObONaGfwGdh58oUqXPOm+zG82pGo1e26LPXODQKBgQD/CpN7khF4sx6zdaP2\r",
+              "FiWVRRgn2AN/C00xsGgyNCswYz/hQoTijZlyJSxPiEyUI2MaykkyTZlsHHWbexj6\r",
+              "VhJGcKdSpTgRyvGj+qlBsN2lJPKqitdbbsmifACE/OY3f5d9w/3VzAYvKy0tBRPc\r",
+              "MKq4STni3s5PmP7LzAHXtQeFrQKBgQDWcFkoiqkKrrUqOMV09kM2W+Bp0zwtCBZv\r",
+              "3J+VKplcDAs09I7Gr7LDjDheREILRVOQ4MNnthFgGOsB3f6KJ1g1mpCQLY4SsR3X\r",
+              "FPS23/81a6OxHhZyTYzZpG4vb7sMBN77i4YU+OuBRIsQaatcvyVAfRqlAGeIcLM5\r",
+              "yljSBIG8dwKBgQDU70KVcC3wJTSjxrt/EZyNVSPG2F6K6qenrc5A5DeO7b5+1yfV\r",
+              "cz3DBHBLctPk9uqeine0bP+EOPqkNpFzKPuXHiVFJjZ6/ILlUrmP5BgZ8pA8fTEy\r",
+              "4HuuknNolTGs8nVMBp/eqbocFaNhLBUZyPQwasrOtRFxeZ56DrkXHMjL/QKBgFEi\r",
+              "GNm5/NNJ3smmyS7DrhJ3GKVxgqcXFEYml0p836Fv/R2AGjUabOyHtRwVf1d8V23N\r",
+              "XKF0xYYyZ1hBgfkLgdhmLqQeWE7CLKQgDabTgV/Y5goxdBSzOsNt7zKLd53IigVq\r",
+              "eMSemZxDLsp68JcayyFnNBmR2ZpJ6cXHxWtQwTVpAoGBAJhJdJywCuAVDAWIFFdd\r",
+              "T+fZE+ptL8GYrqe6CDqOCZ3Jg8cMjDdRAGzm3ucQeH+vQpCSt+W4h18wBQ5EGKYs\r",
+              "8TCHqu7dvVt9HnX2yWKBDWxQ4YPLCoyOkUt2UKIAzyxk5zkJobUDOj5hEGvXihAD\r",
+              "/4JBhu4usa++TKjvE+FVWSSO\r",
+              "-----END PRIVATE KEY-----`\r",
+              "\r",
+              "// Hàm lấy dữ liệu để ký (từ headers và body)\r",
+              "getRawData = () => {\r",
+              "    const merchantCode = pm.request.headers.get(\"MerchantCode\");\r",
+              "    const timestamp = pm.request.headers.get(\"TimeStamp\");\r",
+              "\r",
+              "    const body = pm.request.body?.raw || \"{}\";\r",
+              "    const jsonBody = JSON.parse(body);\r",
+              "\r",
+              "    const requestId = jsonBody?.requestId;\r",
+              "    const voucherCode = jsonBody?.voucherCode;\r",
+              "    const voucherStatus = jsonBody?.voucherStatus;\r",
+              "    const campaignCode = jsonBody?.campaignCode;\r",
+              "\r",
+              "    if (!merchantCode) throw new Error(\"Missing header MerchantCode\");\r",
+              "    if (!timestamp) throw new Error(\"Missing header TimeStamp\");\r",
+              "    if (!requestId) throw new Error(\"Missing body requestId\");\r",
+              "    if (!voucherCode) throw new Error(\"Missing body voucherCode\");\r",
+              "    if (voucherStatus === undefined || voucherStatus === null) throw new Error(\"Missing body voucherStatus\");\r",
+              "    if (!campaignCode) throw new Error(\"Missing body campaignCode\");\r",
+              "\r",
+              "    return `${merchantCode}|${requestId}|${voucherCode}|${voucherStatus}|${campaignCode}|${timestamp}`;\r",
+              "}\r",
+              "\r",
+              "signData = (data, privateKey) => {\r",
+              "    // sign with jsrsasign-js library\r",
+              "    const sig = new pmlib.rs.KJUR.crypto.Signature({\"alg\": \"SHA256withRSA\"});\r",
+              "    sig.init(privateKey);\r",
+              "    const encrypted = sig.signString(data);\r",
+              "    const signedEncoded = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Hex.parse(encrypted));\r",
+              "\r",
+              "    return signedEncoded;\r",
+              "}\r",
+              "\r",
+              "try {\r",
+              "    // Tạo dữ liệu thô để ký\r",
+              "    const rawData = getRawData();\r",
+              "    console.log(\"Raw data to sign:\", rawData);\r",
+              "    \r",
+              "    // Tạo chữ ký\r",
+              "    const signature = signData(rawData, privateKey);\r",
+              "    console.log(\"Generated signature:\", signature);\r",
+              "    \r",
+              "    // Cập nhật header Signature\r",
+              "    pm.request.headers.upsert({\r",
+              "        key: \"Signature\",\r",
+              "        value: signature\r",
+              "    });\r",
+              "    \r",
+              "    // Kiểm tra và đảm bảo các header khác tồn tại\r",
+              "    if (!pm.request.headers.get(\"MerchantCode\")) {\r",
+              "        pm.request.headers.add({\r",
+              "            key: \"MerchantCode\",\r",
+              "            value: \"MERCHANT001\"\r",
+              "        });\r",
+              "    }\r",
+              "    \r",
+              "    if (!pm.request.headers.get(\"TimeStamp\")) {\r",
+              "        // Tạo timestamp hiện tại nếu chưa có\r",
+              "        const now = new Date();\r",
+              "        const timestamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;\r",
+              "        \r",
+              "        pm.request.headers.add({\r",
+              "            key: \"TimeStamp\",\r",
+              "            value: timestamp\r",
+              "        });\r",
+              "    }\r",
+              "    \r",
+              "} catch (error) {\r",
+              "    console.error(\"Error in signature generation:\", error.message);\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "id": "eec01922-b91b-4ca6-9028-c2dd2d1904df",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "1149cec5-7d25-41e1-b3e4-4edbcb653209",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwiaWF0IjoxNzcyNTIwNjE4LCJtZXJjaGFudEluZm8iOiJ7XCJtZXJjaGFudElkXCI6MSxcIm1lcmNoYW50Q29kZVwiOlwiTUVSQ0hBTlQwMDFcIn0iLCJleHAiOjE3NzI1MjQyMTh9.vOneMnfDd7N1fIx17U3coMJfsJbHS7NofxiS90XFgoU",
+            "type": "text",
+            "uuid": "bebab618-3ab6-4fef-9e1b-1ae880e43c7b"
+          },
+          {
+            "key": "MerchantCode",
+            "value": "MERCHANT001",
+            "type": "text",
+            "uuid": "ee56b76c-75c2-4f0d-b8b5-43d74bd92189"
+          },
+          {
+            "key": "TimeStamp",
+            "value": "2026-01-28 15:00:00",
+            "type": "text",
+            "uuid": "c9d06391-a18c-4022-8618-a470f7e5ec6f"
+          },
+          {
+            "key": "Signature",
+            "value": "0R5p7SAX3UloINA1iFuqPqnnRa7/OiOSXkODU/wTXkyuU/GAR3bWRl2mWAM3nWyfgXVBjg/2liQ+I3Cp4H3e12MXwmiUAcd9GVvdnL45jgts3uBWM4DSzt4TDMSI4PQ1IMVwa7HzT8VdMKNoc4aymepLiwA/Y29r2Mz4BEiG0Ris9MkkKId8JVtBMkQulftot4t35wbNXfK43mvPWY0hSIYbu6lh2Uj8zEOB0uUnJjZfkxIWyAeUiZa8mrA9PaO7jJS0ac4htFYqIxxf5vadKRlk786C22rbGIz6drK6KYsZ2FiY2TZHjmSwyINLMYjI/X3pFbCKo7HGGL8AKLCyWA==",
+            "type": "text",
+            "uuid": "0bdfd081-193a-4bc6-b144-de5e5428551c"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"requestId\": \"REQ123456789\",\r\n  \"voucherCode\": \"VC004\",\r\n  \"voucherStatus\":1,\r\n  \"campaignCode\": \"CMP002\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://172.18.30.37:7004/loyalty/v1/voucher/redeem",
+          "protocol": "http",
+          "host": [
+            "172",
+            "18",
+            "30",
+            "37"
+          ],
+          "port": "7004",
+          "path": [
+            "loyalty",
+            "v1",
+            "voucher",
+            "redeem"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Đóng chiến dịch",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "c914ba26-a241-4ef6-afe9-fa0bc0fcb251",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "70536cae-a0d2-42d4-b705-3e75acae7ec1",
+            "exec": [
+              "if (typeof pmlib === \"undefined\") {\r",
+              "    const libCode = pm.globals.get(\"pmlib_code\");\r",
+              "    if (!libCode) {\r",
+              "        throw new Error(\"Missing global `pmlib_code`. Run request 'Lib install' first.\");\r",
+              "    }\r",
+              "    eval(libCode); // defines `pmlib` (and other helpers) in sandbox\r",
+              "    console.log(\"pmlib loaded:\", typeof pmlib);\r",
+              "}\r",
+              "\r",
+              "// Pre-request Script trong Postman\r",
+              "\r",
+              "const CryptoJS = require(\"crypto-js\");\r",
+              "\r",
+              "const privateKey = `-----BEGIN PRIVATE KEY-----\r",
+              "MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDVosS84zufweB5\r",
+              "CWCDPpNPm0r+Nf+aQMv1VKOXKSfzhHujd48CVsRVaQtEZtCbTVLyqOLbmI1vHkAN\r",
+              "epJSmimcaXBlkyLmzehIpL7qOjOCDCl4zrBR9nwQaQnuh5duc4acZ59QK8oMV4MT\r",
+              "bBOsu0O+PUOMGhEKBONOs1RDZyOB3i9+VS8NtG7fZaimLI3S12YVnDOlZgmXr3fA\r",
+              "poPuhhSGMNm6NcylmM9I18xn6kYAoKZcJXj/mqRl7jcqNOCRP2IAvINrcefQHS8B\r",
+              "XvBwLuIFYvHS7/OLANtYMpNNg/PfnuBVsyULWIN1mXWl07fuBB7S7/jWthRzxe9W\r",
+              "uwG81y9rAgMBAAECggEADLklOWo/fOi/7l8NS4br1A2Xt+MazKK34u3X0YlaDHbW\r",
+              "VdDcu5/T3cUkFPGz0jcwZ1/nWHrrgkCNdQZyddvuxxanSU1fHA4LgipzOlTqbpmi\r",
+              "oKpcNho70k7HKiV5WQXyI7Ku+mHZP/nreW0lRAZh5vZHS+FDix+DM1ObAzak/Tdu\r",
+              "RVsYQN8v7YPdnPrj2wIitCtvDdkm40AQl9tuat6OTqEzDyzDahNINHMrnmBx4ATh\r",
+              "CsoRG0HYbZY8hzrV5uwPhzTb/niAT6tPQIJX4NasUTVcBIPc1F2Xzr6DsbLRtcqG\r",
+              "tDrjObONaGfwGdh58oUqXPOm+zG82pGo1e26LPXODQKBgQD/CpN7khF4sx6zdaP2\r",
+              "FiWVRRgn2AN/C00xsGgyNCswYz/hQoTijZlyJSxPiEyUI2MaykkyTZlsHHWbexj6\r",
+              "VhJGcKdSpTgRyvGj+qlBsN2lJPKqitdbbsmifACE/OY3f5d9w/3VzAYvKy0tBRPc\r",
+              "MKq4STni3s5PmP7LzAHXtQeFrQKBgQDWcFkoiqkKrrUqOMV09kM2W+Bp0zwtCBZv\r",
+              "3J+VKplcDAs09I7Gr7LDjDheREILRVOQ4MNnthFgGOsB3f6KJ1g1mpCQLY4SsR3X\r",
+              "FPS23/81a6OxHhZyTYzZpG4vb7sMBN77i4YU+OuBRIsQaatcvyVAfRqlAGeIcLM5\r",
+              "yljSBIG8dwKBgQDU70KVcC3wJTSjxrt/EZyNVSPG2F6K6qenrc5A5DeO7b5+1yfV\r",
+              "cz3DBHBLctPk9uqeine0bP+EOPqkNpFzKPuXHiVFJjZ6/ILlUrmP5BgZ8pA8fTEy\r",
+              "4HuuknNolTGs8nVMBp/eqbocFaNhLBUZyPQwasrOtRFxeZ56DrkXHMjL/QKBgFEi\r",
+              "GNm5/NNJ3smmyS7DrhJ3GKVxgqcXFEYml0p836Fv/R2AGjUabOyHtRwVf1d8V23N\r",
+              "XKF0xYYyZ1hBgfkLgdhmLqQeWE7CLKQgDabTgV/Y5goxdBSzOsNt7zKLd53IigVq\r",
+              "eMSemZxDLsp68JcayyFnNBmR2ZpJ6cXHxWtQwTVpAoGBAJhJdJywCuAVDAWIFFdd\r",
+              "T+fZE+ptL8GYrqe6CDqOCZ3Jg8cMjDdRAGzm3ucQeH+vQpCSt+W4h18wBQ5EGKYs\r",
+              "8TCHqu7dvVt9HnX2yWKBDWxQ4YPLCoyOkUt2UKIAzyxk5zkJobUDOj5hEGvXihAD\r",
+              "/4JBhu4usa++TKjvE+FVWSSO\r",
+              "-----END PRIVATE KEY-----`\r",
+              "\r",
+              "// Hàm lấy dữ liệu để ký (từ headers và body)\r",
+              "getRawData = () => {\r",
+              "    const merchantCode = pm.request.headers.get(\"MerchantCode\");\r",
+              "    const timestamp = pm.request.headers.get(\"TimeStamp\");\r",
+              "\r",
+              "    const body = pm.request.body?.raw || \"{}\";\r",
+              "    const jsonBody = JSON.parse(body);\r",
+              "\r",
+              "    // campaignCode can be at root (e.g. {campaignCode:\"CMP001\"}) or inside requestSearch\r",
+              "    const campaignCode = jsonBody?.campaignCode || jsonBody?.requestSearch?.campaignCode;\r",
+              "\r",
+              "    if (!merchantCode) throw new Error(\"Missing header MerchantCode\");\r",
+              "    if (!timestamp) throw new Error(\"Missing header TimeStamp\");\r",
+              "    if (!campaignCode) throw new Error(\"Missing body campaignCode (or requestSearch.campaignCode)\");\r",
+              "\r",
+              "    return `${merchantCode}|${campaignCode}|${timestamp}`;\r",
+              "}\r",
+              "\r",
+              "signData = (data, privateKey) => {\r",
+              "    // sign with jsrsasign-js library\r",
+              "    const sig = new pmlib.rs.KJUR.crypto.Signature({\"alg\": \"SHA256withRSA\"});\r",
+              "    sig.init(privateKey);\r",
+              "    const encrypted = sig.signString(data);\r",
+              "    const signedEncoded = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Hex.parse(encrypted));\r",
+              "\r",
+              "    return signedEncoded;\r",
+              "}\r",
+              "\r",
+              "try {\r",
+              "    // Tạo dữ liệu thô để ký\r",
+              "    const rawData = getRawData();\r",
+              "    console.log(\"Raw data to sign:\", rawData);\r",
+              "    \r",
+              "    // Tạo chữ ký\r",
+              "    const signature = signData(rawData, privateKey);\r",
+              "    console.log(\"Generated signature:\", signature);\r",
+              "    \r",
+              "    // Cập nhật header Signature\r",
+              "    pm.request.headers.upsert({\r",
+              "        key: \"Signature\",\r",
+              "        value: signature\r",
+              "    });\r",
+              "    \r",
+              "    // Kiểm tra và đảm bảo các header khác tồn tại\r",
+              "    if (!pm.request.headers.get(\"MerchantCode\")) {\r",
+              "        pm.request.headers.add({\r",
+              "            key: \"MerchantCode\",\r",
+              "            value: \"MERCHANT001\"\r",
+              "        });\r",
+              "    }\r",
+              "    \r",
+              "    if (!pm.request.headers.get(\"TimeStamp\")) {\r",
+              "        // Tạo timestamp hiện tại nếu chưa có\r",
+              "        const now = new Date();\r",
+              "        const timestamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;\r",
+              "        \r",
+              "        pm.request.headers.add({\r",
+              "            key: \"TimeStamp\",\r",
+              "            value: timestamp\r",
+              "        });\r",
+              "    }\r",
+              "    \r",
+              "} catch (error) {\r",
+              "    console.error(\"Error in signature generation:\", error.message);\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "e2bd8dc7-8f52-4661-b4a9-dfbd45483ab3",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwiaWF0IjoxNzcyNTIwNjE4LCJtZXJjaGFudEluZm8iOiJ7XCJtZXJjaGFudElkXCI6MSxcIm1lcmNoYW50Q29kZVwiOlwiTUVSQ0hBTlQwMDFcIn0iLCJleHAiOjE3NzI1MjQyMTh9.vOneMnfDd7N1fIx17U3coMJfsJbHS7NofxiS90XFgoU",
+            "type": "text",
+            "uuid": "a8f34650-edc6-4865-99ed-422d2994d69a"
+          },
+          {
+            "key": "MerchantCode",
+            "value": "MERCHANT001",
+            "type": "text",
+            "uuid": "bc57eafc-0a90-4576-b55e-339d98d19cb9"
+          },
+          {
+            "key": "TimeStamp",
+            "value": "2026-01-28 15:00:00",
+            "type": "text",
+            "uuid": "96333a14-7d83-417f-9a58-4db55d4c7b41"
+          },
+          {
+            "key": "Signature",
+            "value": "Hukl9Nl9bCvYy4/1kZMf/JKUpQRidQQaFxEtM2yiaTkZe+XrS8gv5Y0IKkDvRA9xOrUgOO9bm+T6rEG4yASxXRoUpHfWR3FDEaSOeWBK+fLBIuNH/lNF+jMgK9jLN0av+kRQjXytK0EhtGI8Zf1OEwPs1RbIjoa0oVpPrtQS0gA0Z+JLGgzfcyfRyCizKhd2Kr59E0/qeDoSLj9cd2UNLy2lQVnd7zXkmVB9cowA317ZbIL18SNxjZ2IqD+Nx74UJnZ8S6g3HleCv/V+DYSTnTsu88Vl4drP/W2j0buHsiRRTxv1auJjIvMvWlh45OUcGN8/BzX0g6uitA+6Lj3frw==",
+            "type": "text",
+            "uuid": "36200127-8eaf-43f1-8b10-99d2897158b0"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"campaignCode\": \"CMP001\",\r\n  \"reason\": \"Dừng chiến dịch do hết ngân sách\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://172.18.30.37:7004/loyalty/v1/campaign/close",
+          "protocol": "http",
+          "host": [
+            "172",
+            "18",
+            "30",
+            "37"
+          ],
+          "port": "7004",
+          "path": [
+            "loyalty",
+            "v1",
+            "campaign",
+            "close"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

@@ -1,0 +1,1287 @@
+{
+  "info": {
+    "_postman_id": "ad14183f-4f41-4f3d-86fd-5efead66f99a",
+    "name": "TKHM",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Status",
+      "id": "da544020-3ad2-4f86-b272-cfa2a44fe73a",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"token\": \"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMDAwMDMiLCJpYXQiOjE3NzM4MjQyMDcsInBhcnRuZXJJbmZvIjoie1wicGFydG5lckNvZGVcIjpcIlZMUFwiLFwicGFydG5lckFjY05vXCI6XCIwNjg3MDQxMDIwOTcyXCIsXCJwcm9kdWN0SWRcIjoyMzQsXCJwYXJ0bmVyT2dJZFwiOjEwMDAwMyxcInBvQ29kZVwiOlwiMTgwMDAwXCJ9IiwiZXhwIjoxNzczODI1MTA3fQ.dklb0WF2kG-p6VeM2o1fLfICluGkIQuXSEVpoRmuq54\",\r\n  \"phoneNumber\": \"0345712341\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-bdvn-dev.postpay.vn/og-001/account-limit/v1/account/status",
+          "protocol": "https",
+          "host": [
+            "api-bdvn-dev",
+            "postpay",
+            "vn"
+          ],
+          "path": [
+            "og-001",
+            "account-limit",
+            "v1",
+            "account",
+            "status"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Send otp",
+      "id": "24a102f0-4ef1-479c-bbb2-2f306a6a5b43",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"token\": \"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMDAwMDMiLCJpYXQiOjE3NzQzMjYzODAsInBhcnRuZXJJbmZvIjoie1wicGFydG5lckNvZGVcIjpcIlZMUFwiLFwicGFydG5lckFjY05vXCI6XCIwNjg3MDQxMDIwOTcyXCIsXCJwcm9kdWN0SWRcIjoyMzQsXCJwYXJ0bmVyT2dJZFwiOjEwMDAwMyxcInBvQ29kZVwiOlwiMTgwMDAwXCJ9IiwiZXhwIjoxNzc0MzI3MjgwfQ.6z2P4r1UiAiAeHv14bvhCK_piMPD2n8eWLn2gL9kWuY\",\r\n  \"phoneNumber\": \"0345553266\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-bdvn-dev.postpay.vn/og-001/account-limit/v1/otp/send",
+          "protocol": "https",
+          "host": [
+            "api-bdvn-dev",
+            "postpay",
+            "vn"
+          ],
+          "path": [
+            "og-001",
+            "account-limit",
+            "v1",
+            "otp",
+            "send"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Verify otp",
+      "id": "7756f42c-e13c-4c56-90af-90615d37447c",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"token\": \"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMDAwMDMiLCJpYXQiOjE3NzM1NDI4ODksInBhcnRuZXJJbmZvIjoie1wicGFydG5lckNvZGVcIjpcIlZMUFwiLFwicGFydG5lckFjY05vXCI6XCIwNjg3MDQxMDIwOTcyXCIsXCJwcm9kdWN0SWRcIjoyMzQsXCJwYXJ0bmVyT2dJZFwiOjEwMDAwMyxcInBvQ29kZVwiOlwiMTgwMDAwXCJ9IiwiZXhwIjoxNzczNTQzNzg5fQ.c4axMKYO1EJMlYPtRDkNB3WmMfKwrFGeThXhoohSOY4\",\r\n  \"phoneNumber\": \"0345553256\",\r\n  \"otpCode\": \"123456\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-bdvn-dev.postpay.vn/og-001/account-limit/v1/otp/verify",
+          "protocol": "https",
+          "host": [
+            "api-bdvn-dev",
+            "postpay",
+            "vn"
+          ],
+          "path": [
+            "og-001",
+            "account-limit",
+            "v1",
+            "otp",
+            "verify"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Register",
+      "id": "975c38f9-82f3-4ce4-ba96-dda844cf4950",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "accept-language",
+            "value": "en,vi-VN;q=0.9,vi;q=0.8,en-US;q=0.7"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          },
+          {
+            "key": "origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "priority",
+            "value": "u=1, i"
+          },
+          {
+            "key": "referer",
+            "value": "http://localhost:5173/"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"macOS\""
+          },
+          {
+            "key": "sec-fetch-dest",
+            "value": "empty"
+          },
+          {
+            "key": "sec-fetch-mode",
+            "value": "cors"
+          },
+          {
+            "key": "sec-fetch-site",
+            "value": "cross-site"
+          },
+          {
+            "key": "user-agent",
+            "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"token\":\"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMDAwMDMiLCJpYXQiOjE3NzM5Nzk0MzYsInBhcnRuZXJJbmZvIjoie1wicGFydG5lckNvZGVcIjpcIlZMUFwiLFwicGFydG5lckFjY05vXCI6XCIwNjg3MDQxMDIwOTcyXCIsXCJwcm9kdWN0SWRcIjoyMzQsXCJwYXJ0bmVyT2dJZFwiOjEwMDAwMyxcInBvQ29kZVwiOlwiMTgwMDAwXCJ9IiwiZXhwIjoxNzczOTgwMzM2fQ.CvlQi0BrrTLyuMtbi86_bJYsBZ9NE5oHZcCcIPkq3-Q\",\"fullName\":\"123\",\"phoneNumber\":\"0345553256999999\",\"email\":\"123\",\"gender\":\"0\",\"birthday\":\"06/03/2026\",\"province\":\"\",\"commune\":\"\",\"address\":\"123123\",\"identity\":\"123123\",\"provideDate\":\"03/03/2026\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-bdvn-dev.postpay.vn/og-001/account-limit/v1/account/register",
+          "protocol": "https",
+          "host": [
+            "api-bdvn-dev",
+            "postpay",
+            "vn"
+          ],
+          "path": [
+            "og-001",
+            "account-limit",
+            "v1",
+            "account",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Gate",
+      "id": "240636ad-5f1a-463e-8987-e04b316b8e31",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"account_number\": \"222222000001087\",\n  \"account_name\": \"Tan\",\n  \"description\": \"string\",\n  \"type\": \"TKNV_HANMUC\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://172.18.30.43:14009/api/v1/wallets/create",
+          "protocol": "http",
+          "host": [
+            "172",
+            "18",
+            "30",
+            "43"
+          ],
+          "port": "14009",
+          "path": [
+            "api",
+            "v1",
+            "wallets",
+            "create"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Require payment",
+      "id": "4b936487-0047-4fc6-b8a7-b0161855307c",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "accept-language",
+            "value": "en,vi-VN;q=0.9,vi;q=0.8,en-US;q=0.7"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          },
+          {
+            "key": "origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "priority",
+            "value": "u=1, i"
+          },
+          {
+            "key": "referer",
+            "value": "http://localhost:5173/"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"macOS\""
+          },
+          {
+            "key": "sec-fetch-dest",
+            "value": "empty"
+          },
+          {
+            "key": "sec-fetch-mode",
+            "value": "cors"
+          },
+          {
+            "key": "sec-fetch-site",
+            "value": "cross-site"
+          },
+          {
+            "key": "user-agent",
+            "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"token\": \"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMDAwMDMiLCJpYXQiOjE3NzQ0MjY5NTUsInBhcnRuZXJJbmZvIjoie1wicGFydG5lckNvZGVcIjpcIlZMUFwiLFwicGFydG5lckFjY05vXCI6XCIwNjg3MDQxMDIwOTcyXCIsXCJwcm9kdWN0SWRcIjoyMzQsXCJwYXJ0bmVyT2dJZFwiOjEwMDAwMyxcInBvQ29kZVwiOlwiMTgwMDAwXCJ9IiwiZXhwIjoxNzc0NDI3ODU1fQ.LKcudpzBT2Ji5e-YMtfDGK8dupzDcq-DywRJBwd7eiE\",\r\n    \"phoneNub\": \"0395056647\",\r\n    \"walletId\":\"71843be9-fe3f-48b0-9a2b-7b220de1b0b5\",\r\n    \"amount\": 200000,\r\n    \"password\": \"Vnpd1234@\",\r\n    \"requestId\": \"faff930b-9cba-4346-8c4e-6bfed49730013224121342124\",\r\n    \"description\": \"note_charge_postpay_limit\",\r\n    \"type\": \"1\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:5010/account-limit/v1/request",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "account-limit",
+            "v1",
+            "request"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Confirm payment",
+      "id": "c297ba8a-b9a2-4ea3-88cb-5e15feff779b",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"token\": \"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMDAwMDMiLCJpYXQiOjE3NzQzMjA5NzAsInBhcnRuZXJJbmZvIjoie1wicGFydG5lckNvZGVcIjpcIlZMUFwiLFwicGFydG5lckFjY05vXCI6XCIwNjg3MDQxMDIwOTcyXCIsXCJwcm9kdWN0SWRcIjoyMzQsXCJwYXJ0bmVyT2dJZFwiOjEwMDAwMyxcInBvQ29kZVwiOlwiMTgwMDAwXCJ9IiwiZXhwIjoxNzc0MzIxODcwfQ.gru2Yw57WI7N3sqYAJF_GbFs439LrbIrbQLrlnWKHNg\",\r\n  \"otp\": \"123456\",\r\n  \"transId\": \"1000011171\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:5010/account-limit/v1/verify",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "account-limit",
+            "v1",
+            "verify"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Hạch toán core tài khoản nghiệp vụ",
+      "id": "8e7e2863-0ae4-458d-bb69-cc39d1300c2d",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reference_id\": \"8c1e4f72-6a9d-4b3f-95e2-1d7a0c6b3f84\",\n\"accounting_reference_id\": \"3f9b2a6d-7c1e-4d8a-b5f0-2a6e9c1d7b35\",\n  \"memo\": \"TKHM\",\n  \"accounting_code\": null,\n  \"wallet_id\": \"2808bec1-261d-49d4-b9af-075f00ecb251\",\n  \"amount\": 30000,\n  \"amount_vat\": 0,\n  \"amount_fee\": 0,\n  \"productEntries\": [\n    {\n      \"type\": \"C\",\n      \"src_account_number\": \"\",\n      \"dst_account_number\": \"222222176844492\",\n      \"amount\": 30000\n    }\n  ],\n  \"sandboxEntries\": []\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://172.18.30.43:14009/api/v1/master-accounting/run-manual",
+          "protocol": "http",
+          "host": [
+            "172",
+            "18",
+            "30",
+            "43"
+          ],
+          "port": "14009",
+          "path": [
+            "api",
+            "v1",
+            "master-accounting",
+            "run-manual"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "9957e3a1-e694-4a8e-899f-0d95fc43456f",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "accept-language",
+            "value": "en,vi-VN;q=0.9,vi;q=0.8,en-US;q=0.7"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          },
+          {
+            "key": "origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "priority",
+            "value": "u=1, i"
+          },
+          {
+            "key": "referer",
+            "value": "http://localhost:5173/"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"macOS\""
+          },
+          {
+            "key": "sec-fetch-dest",
+            "value": "empty"
+          },
+          {
+            "key": "sec-fetch-mode",
+            "value": "cors"
+          },
+          {
+            "key": "sec-fetch-site",
+            "value": "cross-site"
+          },
+          {
+            "key": "user-agent",
+            "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"token\": \"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMDAwMDMiLCJpYXQiOjE3NzMzNjYyNjIsInBhcnRuZXJJbmZvIjoie1wicGFydG5lckNvZGVcIjpcIlZMUFwiLFwicGFydG5lckFjY05vXCI6XCIwNjg3MDQxMDIwOTcyXCIsXCJwcm9kdWN0SWRcIjoyMzQsXCJwYXJ0bmVyT2dJZFwiOjEwMDAwMyxcInBvQ29kZVwiOlwiMTgwMDAwXCJ9IiwiZXhwIjoxNzczMzY3MTYyfQ.X7Zc1kQjUh4sDgpsddKDUGVmOmbTC1YCUel9t6KCAFA\",\r\n    \"walletLoginPhone\": \"0395056645\",\r\n    \"registerPhone\":\"\",\r\n    \"amount\": 200000,\r\n    \"password\": \"thang123\",\r\n    \"requestId\": \"0b2548ed-6bd7-4c98-8dcb-261e8c6b8212d\",\r\n    \"description\": \"note_charge_postpay_limit\",\r\n    \"type\": \"1\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-bdvn-dev.postpay.vn/og-001/account-limit/v1/request",
+          "protocol": "https",
+          "host": [
+            "api-bdvn-dev",
+            "postpay",
+            "vn"
+          ],
+          "path": [
+            "og-001",
+            "account-limit",
+            "v1",
+            "request"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "de132114-31e3-4db6-8018-626c7f7d835a",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "accept-language",
+            "value": "en,vi-VN;q=0.9,vi;q=0.8,en-US;q=0.7"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          },
+          {
+            "key": "origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "priority",
+            "value": "u=1, i"
+          },
+          {
+            "key": "referer",
+            "value": "http://localhost:5173/"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"macOS\""
+          },
+          {
+            "key": "sec-fetch-dest",
+            "value": "empty"
+          },
+          {
+            "key": "sec-fetch-mode",
+            "value": "cors"
+          },
+          {
+            "key": "sec-fetch-site",
+            "value": "cross-site"
+          },
+          {
+            "key": "user-agent",
+            "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"token\":\"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMDAwMDMiLCJpYXQiOjE3NzMzOTU0OTgsInBhcnRuZXJJbmZvIjoie1wicGFydG5lckNvZGVcIjpcIlZMUFwiLFwicGFydG5lckFjY05vXCI6XCIwNjg3MDQxMDIwOTcyXCIsXCJwcm9kdWN0SWRcIjoyMzQsXCJwYXJ0bmVyT2dJZFwiOjEwMDAwMyxcInBvQ29kZVwiOlwiMTgwMDAwXCJ9IiwiZXhwIjoxNzczMzk2Mzk4fQ.uq5mSWNuecs-hYyNBgbnoxJcNLedVFVimnXpZUVEkjE\",\"phoneNumber\":\"0345553248\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-bdvn-dev.postpay.vn/og-001/account-limit/v1/account/status",
+          "protocol": "https",
+          "host": [
+            "api-bdvn-dev",
+            "postpay",
+            "vn"
+          ],
+          "path": [
+            "og-001",
+            "account-limit",
+            "v1",
+            "account",
+            "status"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "9f81fd8f-4222-44fc-8a37-781ba69593cd",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "accept-language",
+            "value": "en,vi-VN;q=0.9,vi;q=0.8,en-US;q=0.7"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          },
+          {
+            "key": "origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "priority",
+            "value": "u=1, i"
+          },
+          {
+            "key": "referer",
+            "value": "http://localhost:5173/"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"macOS\""
+          },
+          {
+            "key": "sec-fetch-dest",
+            "value": "empty"
+          },
+          {
+            "key": "sec-fetch-mode",
+            "value": "cors"
+          },
+          {
+            "key": "sec-fetch-site",
+            "value": "cross-site"
+          },
+          {
+            "key": "user-agent",
+            "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"token\":\"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMDAwMDMiLCJpYXQiOjE3NzMzODYwNjksInBhcnRuZXJJbmZvIjoie1wicGFydG5lckNvZGVcIjpcIlZMUFwiLFwicGFydG5lckFjY05vXCI6XCIwNjg3MDQxMDIwOTcyXCIsXCJwcm9kdWN0SWRcIjoyMzQsXCJwYXJ0bmVyT2dJZFwiOjEwMDAwMyxcInBvQ29kZVwiOlwiMTgwMDAwXCJ9IiwiZXhwIjoxNzczMzg2OTY5fQ.5796WXjaFU94K5k6Y6e92iGB6nToc_rQzi4a_qZs_zI\",\"phoneNub\":\"0395056645\",\"password\":\"thang123\",\"amount\":\"200000\",\"type\":\"1\",\"requestId\":\"PPSDK-requestId-0sdvk94itq0d\",\"description\":\"Thanh%20toan%20qua%20sdk\",\"bankName\":\"\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-bdvn-dev.postpay.vn/og-001/account-limit/v1/request",
+          "protocol": "https",
+          "host": [
+            "api-bdvn-dev",
+            "postpay",
+            "vn"
+          ],
+          "path": [
+            "og-001",
+            "account-limit",
+            "v1",
+            "request"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "40223718-5742-49eb-a4b8-5ee52d7c693f",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "accept-language",
+            "value": "en,vi-VN;q=0.9,vi;q=0.8,en-US;q=0.7"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          },
+          {
+            "key": "origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "priority",
+            "value": "u=1, i"
+          },
+          {
+            "key": "referer",
+            "value": "http://localhost:5173/"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"macOS\""
+          },
+          {
+            "key": "sec-fetch-dest",
+            "value": "empty"
+          },
+          {
+            "key": "sec-fetch-mode",
+            "value": "cors"
+          },
+          {
+            "key": "sec-fetch-site",
+            "value": "cross-site"
+          },
+          {
+            "key": "user-agent",
+            "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"otp\":\"347707\",\"transId\":\"1000009849\",\"token\":\"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMDAwMDMiLCJpYXQiOjE3NzMzOTA1NTAsInBhcnRuZXJJbmZvIjoie1wicGFydG5lckNvZGVcIjpcIlZMUFwiLFwicGFydG5lckFjY05vXCI6XCIwNjg3MDQxMDIwOTcyXCIsXCJwcm9kdWN0SWRcIjoyMzQsXCJwYXJ0bmVyT2dJZFwiOjEwMDAwMyxcInBvQ29kZVwiOlwiMTgwMDAwXCJ9IiwiZXhwIjoxNzczMzkxNDUwfQ.cz9cOieZlqK7_i7DAoJa54NpdFcj4UtyvZp3__b1ct4\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-bdvn-dev.postpay.vn/og-001/account-limit/v1/verify",
+          "protocol": "https",
+          "host": [
+            "api-bdvn-dev",
+            "postpay",
+            "vn"
+          ],
+          "path": [
+            "og-001",
+            "account-limit",
+            "v1",
+            "verify"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "41759b9e-df67-415a-81e5-046423731c85",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "application/json, text/plain, */*"
+          },
+          {
+            "key": "accept-language",
+            "value": "vi,en;q=0.9,en-GB;q=0.8,en-US;q=0.7"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          },
+          {
+            "key": "origin",
+            "value": "https://vnpostpayment-dev.postpay.vn"
+          },
+          {
+            "key": "priority",
+            "value": "u=1, i"
+          },
+          {
+            "key": "referer",
+            "value": "https://vnpostpayment-dev.postpay.vn/"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Not:A-Brand\";v=\"99\", \"Microsoft Edge\";v=\"145\", \"Chromium\";v=\"145\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "key": "sec-fetch-dest",
+            "value": "empty"
+          },
+          {
+            "key": "sec-fetch-mode",
+            "value": "cors"
+          },
+          {
+            "key": "sec-fetch-site",
+            "value": "same-site"
+          },
+          {
+            "key": "user-agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"partnerCode\":\"VLP\",\"requestId\":\"PPSDK-requestId-rwr19qko09\",\"signature\":\"I+e/SxzwBvKr+DwIfb6hnovOJtNoy+24xdG9eS1KA+S7heNtjP3y43S2DsbpAZnWbh+xSyo2m2RhpBIqghjA6B+fl60boNm0hccyjXVeArt8TAFLb5HT5XinPaKNGa8pUsVY0Lg8w1orWJHm3mBf7VnLegI50o6ubQx3mMSQdaN/yq6LxC7pLC9MIwU+T9MKNM6TeTKIAfwtJIyNTmRoj3r4678xo6rZdVwXoSs0kVBqGRtcgxZlVg9UZQItFtLFKjIs0lOTIF2KtS+ykd9paK8N8UCO3WbpCUVpOgEKM5aMUx2tnh9q0RKMKf8VxdBYVyVdvx7J6BPaL1iSTz383w==\",\"username\":\"test001\",\"password\":\"1yh2RgkiKIDqexT\",\"serviceCode\":\"VLP001\",\"partnerAccNo\":\"0687041020972\",\"POCode\":\"180000\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-bdvn-dev.postpay.vn/og-001/partner/v1/auth",
+          "protocol": "https",
+          "host": [
+            "api-bdvn-dev",
+            "postpay",
+            "vn"
+          ],
+          "path": [
+            "og-001",
+            "partner",
+            "v1",
+            "auth"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "eebd6aec-b3d1-4cf1-9f2f-153a1a73ecdf",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "accept-language",
+            "value": "en,vi-VN;q=0.9,vi;q=0.8,en-US;q=0.7"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          },
+          {
+            "key": "origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "priority",
+            "value": "u=1, i"
+          },
+          {
+            "key": "referer",
+            "value": "http://localhost:5173/"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"macOS\""
+          },
+          {
+            "key": "sec-fetch-dest",
+            "value": "empty"
+          },
+          {
+            "key": "sec-fetch-mode",
+            "value": "cors"
+          },
+          {
+            "key": "sec-fetch-site",
+            "value": "cross-site"
+          },
+          {
+            "key": "user-agent",
+            "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"token\":\"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMDAwMDMiLCJpYXQiOjE3NzMzOTY3NTEsInBhcnRuZXJJbmZvIjoie1wicGFydG5lckNvZGVcIjpcIlZMUFwiLFwicGFydG5lckFjY05vXCI6XCIwNjg3MDQxMDIwOTcyXCIsXCJwcm9kdWN0SWRcIjoyMzQsXCJwYXJ0bmVyT2dJZFwiOjEwMDAwMyxcInBvQ29kZVwiOlwiMTgwMDAwXCJ9IiwiZXhwIjoxNzczMzk3NjUxfQ.FEQBVnOwk9fuhKPmFE9u0x80FUFpKQa4It3qnlRKklE\",\"phoneNub\":\"0395056645\",\"password\":\"thang123\",\"amount\":\"20000\",\"type\":\"1\",\"requestId\":\"499de23a-16a6-438b-b6bf-b8e514f482cesdse\",\"description\":\"Thanh%20toan%20qua%20sdk\",\"walletId\":\"751389e6-f737-45a1-836e-a85bc1abb1d3\",\"bankName\":\"\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:5010/account-limit/v1/request",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "account-limit",
+            "v1",
+            "request"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "ad3e0900-9389-47b0-84b9-427a5ca6d088",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "accept-language",
+            "value": "en,vi-VN;q=0.9,vi;q=0.8,en-US;q=0.7"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          },
+          {
+            "key": "origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "priority",
+            "value": "u=1, i"
+          },
+          {
+            "key": "referer",
+            "value": "http://localhost:5173/"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"macOS\""
+          },
+          {
+            "key": "sec-fetch-dest",
+            "value": "empty"
+          },
+          {
+            "key": "sec-fetch-mode",
+            "value": "cors"
+          },
+          {
+            "key": "sec-fetch-site",
+            "value": "cross-site"
+          },
+          {
+            "key": "user-agent",
+            "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{  \r\n  \"requestId\": \"VNPE26010500000045101373\",\r\n  \"type\": 6,\r\n  \"amount\": 9999,\r\n  \"dateTime\": \"30/12/1111 10:10:10\",\r\n  \"note\": \"note             NOTE\",\r\n  \"signature\": \"dWDJbl15/xUr9uPSwz4G4LaXrwQFQv5WsRwyd4lXvQbgoOS35zPF2lhAP1ty0eER9RcWQV4fqDCuSanoGT9hW5TDcBMJulMBLa/oxLynubox7qOkGo+3C2qaBJcWvzdX3J/14uq6QfrE3DA/googYegG0CzFqhDOWZLuyAJO5nKU4/H7W6Dl2PHN+OvNVhlKg43K+Xa4UZmZJCJL4auynmmIwDZMaljX6LlLuZO6IYy83YfKGzpOnkqtQZBxvq1+MD/iKUeQ3xMpmbOjjW5qAo6lKl4RxQNzN2LZZHPe/egm+e7G5LKsGIOaRk+VGfwgPiPHP2OmPQlxeosgSf2gUg==\",\r\n  \"token\": \"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMDAwMDMiLCJpYXQiOjE3NzQyNTc2MDEsInBhcnRuZXJJbmZvIjoie1wicGFydG5lckNvZGVcIjpcIlZMUFwiLFwicGFydG5lckFjY05vXCI6XCIwNjg3MDQxMDIwOTcyXCIsXCJwcm9kdWN0SWRcIjoyMzQsXCJwYXJ0bmVyT2dJZFwiOjEwMDAwMyxcInBvQ29kZVwiOlwiMTgwMDAwXCJ9IiwiZXhwIjoxNzc0MjU4NTAxfQ.wnvj-LQOSMgvYsVpsKKZrDr5Lx_KGZHD75NI_SBpq-c\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:5010/partner/v1/pob/payment",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "partner",
+            "v1",
+            "pob",
+            "payment"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "f33998d4-9be5-48fb-8402-d666674fae92",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "key": "Referer",
+            "value": "https://vnpostpayment-dev.postpay.vn/"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Not A(Brand\";v=\"8\", \"Chromium\";v=\"132\", \"Google Chrome\";v=\"132\""
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"token\": \"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMDAwMDMiLCJpYXQiOjE3NzM4MzA3NDQsInBhcnRuZXJJbmZvIjoie1wicGFydG5lckNvZGVcIjpcIlZMUFwiLFwicGFydG5lckFjY05vXCI6XCIwNjg3MDQxMDIwOTcyXCIsXCJwcm9kdWN0SWRcIjoyMzQsXCJwYXJ0bmVyT2dJZFwiOjEwMDAwMyxcInBvQ29kZVwiOlwiMTgwMDAwXCJ9IiwiZXhwIjoxNzczODMxNjQ0fQ.SYpw0uKKpcBcmvw-TdEKi_Frp_o5LEaclL5i5mPQ1yE\",\r\n    \"fullName\": \"Huy\",\r\n    \"phoneNumber\": \"0375746863\",\r\n    \"email\": \"bright77@gmail.com\",\r\n    \"gender\": \"0\",\r\n    \"birthday\": \"05/05/2004\",\r\n    \"address\": \"số 7, Minh Khai, Hoàng Mai, Hà Nội\",\r\n    \"identity\": \"034200003340\",\r\n    \"provideDate\": \"12/11/2025\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:5010/account-limit/v1/account/register",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "account-limit",
+            "v1",
+            "account",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Gate Copy",
+      "id": "9cb7c928-8218-4f7c-9cf3-9624c4b37789",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"wallet_id\": \"83177414-f9aa-4f3e-948f-9bbb267d4a30\",\n  \"type\": \"BOTH\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://172.18.30.43:14009/api/v1/wallets/block",
+          "protocol": "http",
+          "host": [
+            "172",
+            "18",
+            "30",
+            "43"
+          ],
+          "port": "14009",
+          "path": [
+            "api",
+            "v1",
+            "wallets",
+            "block"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Register Copy",
+      "id": "6a035bc1-231e-41f9-859f-1bb7ab9bf836",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMDAwMDMiLCJpYXQiOjE3NzMxMzYwNjAsInBhcnRuZXJJbmZvIjoie1wicGFydG5lckNvZGVcIjpcIlZMUFwiLFwicGFydG5lckFjY05vXCI6XCIwNjg3MDQxMDIwOTcyXCIsXCJwcm9kdWN0SWRcIjoyMzQsXCJwYXJ0bmVyT2dJZFwiOjEwMDAwMyxcInBvQ29kZVwiOlwiMTgwMDAwXCJ9IiwiZXhwIjoxNzczMTM2OTYwfQ.8h_SsvkyqoB4sc0CcryVG7veslyjVsW4BkJPxxoQ8Eg",
+            "type": "text",
+            "uuid": "29bb3afe-978f-4937-b6f4-93d6178514b3"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"token\":\"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMDAwMDMiLCJpYXQiOjE3NzM2NTA1NjcsInBhcnRuZXJJbmZvIjoie1wicGFydG5lckNvZGVcIjpcIlZMUFwiLFwicGFydG5lckFjY05vXCI6XCIwNjg3MDQxMDIwOTcyXCIsXCJwcm9kdWN0SWRcIjoyMzQsXCJwYXJ0bmVyT2dJZFwiOjEwMDAwMyxcInBvQ29kZVwiOlwiMTgwMDAwXCJ9IiwiZXhwIjoxNzczNjUxNDY3fQ.ASgGtH8ZBMK9TArhDQTKCdM5KSZhds2HaH8Hcj4xbnI\",\r\n    \"wallet_id\":\"db51b41c-9546-4a72-9888-6f24fd3f81c1\",\r\n    \"type\":\"BOTH\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:5010/account-limit/v1/account/block",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "account-limit",
+            "v1",
+            "account",
+            "block"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "f0d0af21-9024-47c1-b2c4-e3dbdbf00e79",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"referenceId\": \"5ef61d46-0135-4497-adff-6f2dc4bf11ec\",\r\n  \"date\": \"2026-03-23\",\r\n  \"transTime\": \"2026-03-23 16:20:07\",\r\n  \"code\": \"T201357\",\r\n  \"amount\": 9999,\r\n  \"currency\": \"VND\",\r\n  \"orgUnitCode\": \"180000\",\r\n  \"partnerCode\": \"VNPD_SDK\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://172.18.30.43:8104/cash-flow/request",
+          "protocol": "http",
+          "host": [
+            "172",
+            "18",
+            "30",
+            "43"
+          ],
+          "port": "8104",
+          "path": [
+            "cash-flow",
+            "request"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "42d4de7e-9404-4b4c-a791-e63519effcec",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{  \n  \"requestId\": \"VNPE260105000000455612568\",\n  \"type\": 6,\n  \"amount\": 70000,\n  \"dateTime\": \"26/03/2026 10:10:10\",\n  \"note\": \"note             NOTE\",\n  \"signature\": \"niFt1Pp1Rd7clTj4+Jo/dqEldhgUthebzGJNr989Rx5oLMxmKsh+I+dsmdfv67KkzpBOcXJ06r5TAgCnEySPMN8x9IFAeX1D0sOpD4ZDiLejIhEnz1XsF9zPRAjn8Uz4NTc9XmDe/99HOXKng3aTgpbbMe5kIdtihxVfbpjdNmkPacfHYR8ZirJ77DeSCgGEYn5yNGmdMVvc0V6CIH7fLVGKUhUG7pXgzHdY6YZaomL2ZirLNT77olrpwC7MUQEgwwz0nxxUQoRj64ZZGQAn+0vbloA5GlIeAPFHdxJDOb1wVZWt5SS0H2ulgeufRemg3bgK8tFG4Jz95gh6eM0JSA==\",\n  \"token\": \"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMDAwMDMiLCJpYXQiOjE3NzQ0OTIzNDMsInBhcnRuZXJJbmZvIjoie1wicGFydG5lckNvZGVcIjpcIlZMUFwiLFwicGFydG5lckFjY05vXCI6XCIwNjg3MDQxMDIwOTcyXCIsXCJwcm9kdWN0SWRcIjoyMzQsXCJwYXJ0bmVyT2dJZFwiOjEwMDAwMyxcInBvQ29kZVwiOlwiMTgwMDAwXCJ9IiwiZXhwIjoxNzc0NDkzMjQzfQ.SRzDcFQwPGa64jUX_5Fvhxbt4ca8HeanRnp65DJPLy4\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:5010/partner/v1/pob/payment",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "partner",
+            "v1",
+            "pob",
+            "payment"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "262e48de-e834-42f8-9f77-6e70a5d50abb",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "accept-language",
+            "value": "vi,en;q=0.9,en-GB;q=0.8,en-US;q=0.7"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          },
+          {
+            "key": "origin",
+            "value": "https://vnpostpayment-dev.postpay.vn"
+          },
+          {
+            "key": "priority",
+            "value": "u=1, i"
+          },
+          {
+            "key": "referer",
+            "value": "https://vnpostpayment-dev.postpay.vn/"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Chromium\";v=\"146\", \"Not-A.Brand\";v=\"24\", \"Microsoft Edge\";v=\"146\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "key": "sec-fetch-dest",
+            "value": "empty"
+          },
+          {
+            "key": "sec-fetch-mode",
+            "value": "cors"
+          },
+          {
+            "key": "sec-fetch-site",
+            "value": "same-site"
+          },
+          {
+            "key": "user-agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"token\":\"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMDAwMDMiLCJpYXQiOjE3NzQ1MTIwMzQsInBhcnRuZXJJbmZvIjoie1wicGFydG5lckNvZGVcIjpcIlZMUFwiLFwicGFydG5lckFjY05vXCI6XCIwNjg3MDQxMDIwOTcyXCIsXCJwcm9kdWN0SWRcIjoyMzQsXCJwYXJ0bmVyT2dJZFwiOjEwMDAwMyxcInBvQ29kZVwiOlwiMTgwMDAwXCJ9IiwiZXhwIjoxNzc0NTEyOTM0fQ.izx6ziqeYZSbFc0U51h4eaa_1_dZc6TRhC4mSkL0wgg\",\"type\":\"6\",\"requestId\":\"PPSDK-requestId-hyi5t05qw9o6yru\",\"userId\":\"0012\",\"amount\":100000,\"description\":\"Thanh toan qua sdk\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:5010/app/v1/payment",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "app",
+            "v1",
+            "payment"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

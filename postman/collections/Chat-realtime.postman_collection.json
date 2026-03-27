@@ -1,0 +1,75 @@
+{
+  "info": {
+    "_postman_id": "21b84665-1fee-4989-b8d5-8ff7468ff245",
+    "name": "Chat-realtime",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Dang ki",
+      "id": "07836e39-e3ec-4abe-8a21-f89f31d51321",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"username\":\"hieu123\",\r\n    \"password\":\"12345\",\r\n    \"email\":\"hieu123@gmail.com\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8080/api/auth/register",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Dang nhap",
+      "id": "841220cc-c9e7-4ea5-82f0-60d61805ea08",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Change Infor",
+      "id": "50f93a21-5d10-4878-a832-f1206a0724b5",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "4fd18852-f365-420a-adec-06b7880ade2f",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    }
+  ]
+}

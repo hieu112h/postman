@@ -1,0 +1,176 @@
+{
+  "info": {
+    "_postman_id": "d53049f4-8537-4171-83c8-4ae7172f7668",
+    "name": "PVCB BTXH_LH",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Khởi tạo giao dịch",
+      "id": "556779e4-0c6b-4b57-a7a0-59de0211391f",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"accountId\":\"108003137459\",\r\n    \"idCard\": \"079014005543\",\r\n    \"amount\":\"123\",\r\n    \"branchCode\":\"74\",\r\n    \"requestId\":\"2000011811qaaa1s\",\r\n    \"customerType\":\"1082\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:6403/pob/2224/v1/verify-acct",
+          "host": [
+            "localhost"
+          ],
+          "port": "6403",
+          "path": [
+            "pob",
+            "2224",
+            "v1",
+            "verify-acct"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Xác thực otp và xác nhận giao dịch",
+      "id": "4df0d8bc-1875-424d-8e25-daf1e9688455",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"requestId\":\"\",\r\n    \"verifyRequestId\":\"2000011888881111\",\r\n    \"otp\":\"306260\",\r\n    \"verifyByBank\":\"\",\r\n    \"execUserID\":\"\",\r\n    \"verifyMethod\":\"\",\r\n    \"verifyInfor\":\"\",\r\n    \"clientIP\":\"\",\r\n    \"language\":\"\",\r\n    \"partnerModel\":\"\",\r\n    \"addInfor1\":\"\",\r\n    \"addInfor2\":\"\",\r\n    \"tranType\":\"\",\r\n    \"transId\":\"31354\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:6403/pob/pvcb_btxh_lh/v1/payment-acct",
+          "host": [
+            "localhost"
+          ],
+          "port": "6403",
+          "path": [
+            "pob",
+            "pvcb_btxh_lh",
+            "v1",
+            "payment-acct"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Truy vấn kết quả giao dịch",
+      "id": "421b1921-e472-4468-8151-ecdb649230b6",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"transId\":\"2000011811qaaa1s\",\r\n    \"requestId\":\"\",\r\n    \"originalRequestId\":\"\",\r\n    \"language\":\"\",\r\n    \"clientIP\":\"\",\r\n    \"partnerModel\":\"\",\r\n    \"tranType\":\"\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:6403/pob/pvcb_btxh_lh/v2/payment-inq",
+          "host": [
+            "localhost"
+          ],
+          "port": "6403",
+          "path": [
+            "pob",
+            "pvcb_btxh_lh",
+            "v2",
+            "payment-inq"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "be96cbee-9b21-4dcd-8b31-3e01675149dd",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "staffId",
+            "value": "1595",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"accIddNo\": \"077013602945\",\r\n  \"accNo\": \"106002706534\",\r\n  \"withdrawAmount\": \"999977777\",\r\n  \"custPhoneCard\": \"077013602945\",\r\n  \"custPhoneNub\": \"0266448952\",\r\n  \"custName\": \"Nguyen Van Test\",\r\n  \"custDob\": \"03/11/2025\",\r\n  \"custGender\": 0,\r\n  \"custIddType\": 2,\r\n  \"custIddNo\": \"077013602945\",\r\n  \"iddEffectiveDate\": \"26/10/2025\",\r\n  \"custIddPlace\": \"aaa\",\r\n  \"countryCode\": \"vn\",\r\n  \"provinceCode\": 20,\r\n  \"districtCode\": null,\r\n  \"communeCode\": 20504,\r\n  \"custAddress\": null,\r\n  \"content\": \"Ứng lương hưu trí tháng 12/2025\",\r\n  \"new\": true,\r\n  \"customerType\": 2,\r\n  \"transType\": 5,\r\n  \"productId\": 230\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:6201/bank/v1/2224/submit-data",
+          "host": [
+            "localhost"
+          ],
+          "port": "6201",
+          "path": [
+            "bank",
+            "v1",
+            "2224",
+            "submit-data"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "7be88fab-32bb-4f1f-9f9c-63c35dc9d5e0",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "staffId",
+            "value": "1595",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"orderBaseId\":100028246,\r\n    \"otp\":\"23434\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:6201/bank/v1/2224/otp",
+          "host": [
+            "localhost"
+          ],
+          "port": "6201",
+          "path": [
+            "bank",
+            "v1",
+            "2224",
+            "otp"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
